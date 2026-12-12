@@ -31,7 +31,8 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   the repository; no third-party runtime requests.
 - Per-route title, description, canonical, Open Graph and Twitter metadata, plus
   Organization/MusicGroup structured data.
-- Build-time `404.html`, `sitemap.xml` and `robots.txt` generation.
+- Build-time `404.html`, per-route shell copies (HTTP 200 deep links),
+  `sitemap.xml` and `robots.txt` generation.
 - Brand favicon, app icons, web manifest and a 1200×630 social image.
 - Vitest unit tests for validation, event filtering/formatting and inquiry
   serialisation.

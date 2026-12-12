@@ -192,6 +192,8 @@ After `npm run build`, confirm:
 ```text
 dist/index.html
 dist/404.html
+dist/about/index.html
+dist/membership/index.html
 dist/sitemap.xml
 dist/robots.txt            # contains the absolute sitemap URL
 dist/documents/safac-constitution.pdf
@@ -204,6 +206,7 @@ Then `npm run preview` and check:
 - `/` renders with fonts and images.
 - `/membership#alumni` scrolls to the alumni card.
 - `/unknown` renders the 404.
+- `/about` and `/membership#alumni` return 200 and render the correct page.
 - The JS console has no errors or failed requests.
 
 ---

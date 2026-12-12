@@ -62,18 +62,18 @@ npm run preview      # http://localhost:4173
 
 ## Scripts
 
-| Command                | What it does                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------- |
-| `npm run dev`          | Start the Vite dev server                                                     |
-| `npm run build`        | Typecheck, build to `dist/`, generate `404.html`, `sitemap.xml`, `robots.txt` |
-| `npm run preview`      | Serve the production build                                                    |
-| `npm run typecheck`    | TypeScript, strict, no emit                                                   |
-| `npm run lint`         | ESLint, including React Hooks rules                                           |
-| `npm run lint:fix`     | ESLint with automatic fixes                                                   |
-| `npm run format`       | Prettier write                                                                |
-| `npm run format:check` | Prettier verification                                                         |
-| `npm test`             | Vitest unit tests                                                             |
-| `npm run test:watch`   | Vitest watch mode                                                             |
+| Command                | What it does                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server                                                                   |
+| `npm run build`        | Typecheck, build to `dist/`, generate route shells, `404.html`, `sitemap.xml`, `robots.txt` |
+| `npm run preview`      | Serve the production build                                                                  |
+| `npm run typecheck`    | TypeScript, strict, no emit                                                                 |
+| `npm run lint`         | ESLint, including React Hooks rules                                                         |
+| `npm run lint:fix`     | ESLint with automatic fixes                                                                 |
+| `npm run format`       | Prettier write                                                                              |
+| `npm run format:check` | Prettier verification                                                                       |
+| `npm test`             | Vitest unit tests                                                                           |
+| `npm run test:watch`   | Vitest watch mode                                                                           |
 
 ---
 
@@ -163,7 +163,7 @@ before presenting the site as a documentary record of the choir. See
 
 The site deploys to GitHub Pages from `main` via
 `.github/workflows/deploy.yml`. The base path switches to `/safac-website/`
-automatically under GitHub Actions, and `dist/404.html` makes deep links work.
+automatically under GitHub Actions. Each known route gets its own shell copy so deep links return HTTP 200; `dist/404.html` covers unknown paths.
 
 Full instructions, custom domains, other static hosts and troubleshooting:
 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).

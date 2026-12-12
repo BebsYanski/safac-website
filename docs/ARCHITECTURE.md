@@ -98,7 +98,7 @@ safac-website/
 │   ├── robots.txt
 │   └── site.webmanifest
 ├── scripts/
-│   └── postbuild.mjs            # 404.html, sitemap, robots
+│   └── postbuild.mjs            # route shells, 404.html, sitemap, robots
 ├── src/
 │   ├── assets/images/           # self-hosted WebP imagery
 │   ├── components/
@@ -347,9 +347,10 @@ without mapping each form field.
   cards, icons, manifest and `MusicGroup` JSON-LD.
 - **Per route:** `useDocumentMeta` sets title, description, robots, canonical,
   Open Graph and Twitter tags.
-- **Build output:** `scripts/postbuild.mjs` writes `404.html` (SPA fallback),
-  `sitemap.xml` (with the configured host) and fills the sitemap URL into
-  `robots.txt`.
+- **Build output:** `scripts/postbuild.mjs` writes a shell copy for every known
+  route (`dist/about/index.html`, …) so direct visits return HTTP 200, plus
+  `404.html` for unknown paths, `sitemap.xml` (with the configured host) and the
+  sitemap URL in `robots.txt`.
 - **Social image:** `public/og-image.jpg`, 1200×630, generated from the hero and
   the brand type.
 - **No server rendering:** social crawlers that do not execute JavaScript still
@@ -426,9 +427,11 @@ On push to `main` or manual dispatch:
 
 ### SPA fallback
 
-`postbuild.mjs` copies `dist/index.html` to `dist/404.html`. GitHub Pages serves
-that file for unknown paths, and React Router renders the right page. This makes
-`/about`, `/membership#alumni` and other deep links work.
+`postbuild.mjs` copies `dist/index.html` into a directory per route
+(`dist/about/index.html`, `dist/membership/index.html`, …) so direct visits
+return HTTP 200, and to `dist/404.html` for unknown paths. React Router renders
+the page named by the pathname, so `/about`, `/membership#alumni` and shared links
+work on GitHub Pages.
 
 See `docs/DEPLOYMENT.md` for setup, custom domain and form backend details.
 

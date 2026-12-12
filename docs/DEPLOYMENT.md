@@ -30,7 +30,15 @@ npm run preview    # http://localhost:4173
 ```text
 dist/
 ├── index.html
-├── 404.html                 # copy of index.html for SPA deep links
+├── 404.html                 # SPA shell for unknown paths
+├── about/index.html         # one shell per known route → HTTP 200
+├── ministry/index.html
+├── membership/index.html
+├── events/index.html
+├── invite/index.html
+├── contact/index.html
+├── constitution/index.html
+├── privacy/index.html
 ├── sitemap.xml              # generated from the route table
 ├── robots.txt               # sitemap URL injected
 ├── documents/safac-constitution.pdf
@@ -106,9 +114,15 @@ This works because:
 
 ### 4.3 SPA deep links
 
-GitHub Pages serves `404.html` for unknown paths. `scripts/postbuild.mjs` copies
-`index.html` to `404.html`, so `/about`, `/membership#alumni` and other links
-return the app shell and the router renders the right page.
+`scripts/postbuild.mjs` emits a shell copy for every known route
+(`dist/about/index.html`, `dist/membership/index.html`, …). GitHub Pages redirects
+`/about` to `/about/` and serves that file with **HTTP 200**, so direct visits,
+crawlers and link previews see a valid page. The router reads the pathname and
+renders the correct page.
+
+Genuinely unknown paths are served `404.html`, which is also a copy of the shell,
+so the SPA shows its branded not-found page. That response keeps the 404 status,
+which is correct for an unknown URL.
 
 **Verify after every deploy:** open `/membership#alumni` directly in a private
 window. It must render the Membership page, not a host 404.

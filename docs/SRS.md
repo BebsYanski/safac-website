@@ -546,7 +546,8 @@ stateDiagram-v2
 ```
 
 The router uses `BrowserRouter` with a base path derived from Vite’s `BASE_URL`.
-On GitHub Pages, `404.html` is a copy of the shell so deep links work.
+The build emits a shell copy for every known route, so deep links such as
+`/membership#alumni` return HTTP 200; `404.html` covers unknown paths.
 
 ### 7.2 Inquiry submission sequence
 

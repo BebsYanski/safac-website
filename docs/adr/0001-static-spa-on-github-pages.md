@@ -14,7 +14,7 @@ Rebuild the site as a single-page React application:
 - React 18 + TypeScript + Vite.
 - `react-router-dom` with `BrowserRouter` and a shared layout route.
 - Static output deployed to GitHub Pages.
-- `404.html` copy of `index.html` for deep links.
+- A shell copy per known route for HTTP 200 deep links, plus `404.html` for unknown paths.
 
 ## Alternatives considered
 

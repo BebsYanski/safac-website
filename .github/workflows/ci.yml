@@ -48,6 +48,8 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/404.html
+          test -f dist/about/index.html
+          test -f dist/membership/index.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
           test -f dist/documents/safac-constitution.pdf
