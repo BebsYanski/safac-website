@@ -11,6 +11,9 @@ get in touch — without a server, a database or a paid platform.
 
 **Live:** <https://bebsyanski.github.io/safac-website/>
 
+[![CI](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml)
+[![Deploy](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml)
+
 ---
 
 ## Highlights
