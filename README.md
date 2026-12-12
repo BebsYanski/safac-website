@@ -1,0 +1,219 @@
+# SAFAC — St. Francis of Assisi Choir, Buea Town
+
+The official website of the **St. Francis of Assisi Choir (SAFAC)**, a Catholic
+music ministry of St. Anthony of Padua Parish, Buea Town, Cameroon.
+
+> United in Faith. Inspired by Music. Called to Serve.
+
+A calm, fast, accessible site that tells the choir’s story, explains membership
+and invitations, publishes the Constitution, and gives visitors an honest way to
+get in touch — without a server, a database or a paid platform.
+
+**Live:** <https://bebsyanski.github.io/safac-website/>
+
+---
+
+## Highlights
+
+- **Nine routes**, one shared layout, client-side navigation and a branded 404.
+- **Content grounded in the Constitution**, with every fee, policy and rehearsal
+  time traceable to an article.
+- **Three inquiry forms** with shared validation and a delivery pipeline that
+  never claims a message was sent unless a backend confirmed it.
+- **Publishable Constitution**: full PDF plus plain-language summaries of all 22
+  articles.
+- **Events and a filterable gallery** with keyboard-accessible lightbox, plus
+  honest empty states when nothing is announced.
+- **Self-hosted assets**: fonts and WebP imagery ship with the site; no runtime
+  font or image CDN.
+- **Accessible by design**: skip link, landmarks, focus management, reduced
+  motion, labelled controls and announced status messages.
+- **Static and safe**: no secrets, no analytics, no cookies, deployable to any
+  static host.
+
+---
+
+## Quick start
+
+Requirements: **Node.js 22.12+** and **npm 10+**.
+
+```bash
+git clone https://github.com/BebsYanski/safac-website.git
+cd safac-website
+npm ci
+npm run dev          # http://localhost:5173
+```
+
+Optional configuration:
+
+```bash
+cp .env.example .env.local
+# Fill in only what the choir has confirmed.
+```
+
+Production build:
+
+```bash
+npm run build        # typecheck + Vite build + 404/sitemap/robots
+npm run preview      # http://localhost:4173
+```
+
+---
+
+## Scripts
+
+| Command                | What it does                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server                                                     |
+| `npm run build`        | Typecheck, build to `dist/`, generate `404.html`, `sitemap.xml`, `robots.txt` |
+| `npm run preview`      | Serve the production build                                                    |
+| `npm run typecheck`    | TypeScript, strict, no emit                                                   |
+| `npm run lint`         | ESLint, including React Hooks rules                                           |
+| `npm run lint:fix`     | ESLint with automatic fixes                                                   |
+| `npm run format`       | Prettier write                                                                |
+| `npm run format:check` | Prettier verification                                                         |
+| `npm test`             | Vitest unit tests                                                             |
+| `npm run test:watch`   | Vitest watch mode                                                             |
+
+---
+
+## Project structure
+
+```text
+src/
+├── assets/images/     # self-hosted WebP imagery
+├── components/
+│   ├── events/        # upcoming events list
+│   ├── forms/         # fields, notices, the three inquiry forms
+│   ├── gallery/       # filterable gallery + lightbox
+│   ├── layout/        # shell, header, footer, scroll, error boundary
+│   └── ui/            # Button, PageHero, SectionHeading, Notice, …
+├── content/           # typed content: identity, fees, events, Constitution
+├── hooks/             # inquiry form state, document meta, scroll lock
+├── lib/               # validation, event dates, submission, clipboard
+├── pages/             # one component per route
+├── styles/index.css   # Tailwind 4 theme + base styles
+├── App.tsx            # route table
+└── main.tsx           # fonts, router, root render
+```
+
+Content is deliberately separated from presentation: components never contain
+fees, dates, names or policy. See `docs/ARCHITECTURE.md` §6.
+
+---
+
+## Configuration
+
+All values are optional and read at build time. Missing values produce visible
+placeholders, never invented data.
+
+| Variable                                                      | Purpose                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `VITE_SITE_URL`                                               | Canonical public URL for canonical links, OG tags and sitemap |
+| `VITE_LOGO_URL`                                               | Official emblem; falls back to a monogram                     |
+| `VITE_FORM_ENDPOINT`                                          | JSON `POST` endpoint for inquiries                            |
+| `VITE_CONTACT_EMAIL`                                          | Email row and `mailto:` fallback                              |
+| `VITE_CONTACT_PHONE`                                          | Phone row                                                     |
+| `VITE_WHATSAPP_NUMBER`                                        | WhatsApp card and form fallbacks (digits only)                |
+| `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL`, `VITE_INSTAGRAM_URL` | Social rows                                                   |
+| `VITE_MAPS_EMBED_URL`                                         | Map embed; falls back to a Google Maps search link            |
+
+`VITE_*` values are compiled into the public bundle. **Never put secrets there.**
+
+---
+
+## Forms behave honestly
+
+| Configuration          | On submit                                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| Endpoint set           | `POST` JSON, 15 s timeout. “Received” only on HTTP 2xx.                                       |
+| No endpoint, email set | Opens a `mailto:` draft. UI says nothing has been sent yet.                                   |
+| Neither                | Saves up to 25 inquiries in `localStorage` and offers a copy. UI says it was not transmitted. |
+
+A failed endpoint falls through to email or manual mode so the visitor’s text is
+never lost. See ADR-0003.
+
+---
+
+## Content accuracy
+
+The **SAFAC Constitution** is the source of truth:
+
+- Published at [`/documents/safac-constitution.pdf`](public/documents/safac-constitution.pdf).
+- Summarised at `/constitution`.
+- Mapped to site copy in `docs/CONTENT.md` and `docs/SRS.md` §12.3.
+
+Fees, governance and rehearsal claims were corrected against the Constitution
+during the rebuild; the changes are listed in `docs/AUDIT.md` §3.
+
+Officer names, the founding year, membership counts and event dates are **not**
+published because the choir has not supplied verified values.
+
+### Illustrative imagery
+
+The photographs in `src/assets/images/` are AI-generated placeholders from the
+original design. **They do not depict SAFAC members or events.** Every surface
+that shows them carries a disclosure. Replace them with official photographs
+before presenting the site as a documentary record of the choir. See
+`NOTICE.md`.
+
+---
+
+## Deployment
+
+The site deploys to GitHub Pages from `main` via
+`.github/workflows/deploy.yml`. The base path switches to `/safac-website/`
+automatically under GitHub Actions, and `dist/404.html` makes deep links work.
+
+Full instructions, custom domains, other static hosts and troubleshooting:
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+---
+
+## Documentation
+
+| Document                                         | Contents                                                              |
+| ------------------------------------------------ | --------------------------------------------------------------------- |
+| [`docs/SRS.md`](docs/SRS.md)                     | Full software requirements specification, traceability and acceptance |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   | System design, data flow, component taxonomy, extension guides        |
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Colour, type, layout, motion, components, voice                       |
+| [`docs/AUDIT.md`](docs/AUDIT.md)                 | What the Magic Patterns export contained and what changed             |
+| [`docs/CONTENT.md`](docs/CONTENT.md)             | Content sources, editorial rules, placeholder register                |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)       | Hosting, configuration, form backends, release checklist              |
+| [`docs/TESTING.md`](docs/TESTING.md)             | Automated tests and manual QA scripts                                 |
+| [`docs/SECURITY.md`](docs/SECURITY.md)           | Threat model, disclosure, hardening                                   |
+| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)   | Workflow, standards, review checklist                                 |
+| [`docs/adr/`](docs/adr/)                         | Architecture Decision Records 0001–0008                               |
+
+---
+
+## Tech stack
+
+React 18 · TypeScript 5.9 (strict) · Vite 8 · React Router 6 · Tailwind CSS 4 ·
+Lucide icons · Fontsource · Vitest · ESLint 9 · Prettier · GitHub Actions.
+
+No server, database, CMS, analytics, cookies or third-party runtime scripts.
+
+---
+
+## Contributing
+
+Read [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md). In short: keep facts sourced,
+run lint/typecheck/test/build, and do not invent data.
+
+Security reports: follow [`docs/SECURITY.md`](docs/SECURITY.md), not a public
+issue.
+
+---
+
+## Licence
+
+- **Source code:** MIT — see [`LICENSE`](LICENSE).
+- **SAFAC name, Constitution, emblem and organisational content:** all rights
+  reserved — see [`NOTICE.md`](NOTICE.md).
+- **Fonts:** SIL Open Font License 1.1, via Fontsource.
+
+---
+
+Maintained for the St. Francis of Assisi Choir, Buea Town.
+_I will use my voice to praise the Lord._

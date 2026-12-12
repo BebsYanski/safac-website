@@ -1,0 +1,55 @@
+name: Feature request
+description: Suggest an improvement to the website
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing a feature, check `docs/SRS.md` §2.7 (out of scope) and
+        the ADRs. The site deliberately avoids servers, accounts and analytics.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the visitor or choir need, not the implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How do you imagine it working?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Could this be solved with content or configuration instead of code?
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Does this require a backend or a new dependency?
+      options:
+        - 'No — static content or UI only'
+        - 'Yes — form endpoint or serverless function'
+        - 'Yes — new npm dependency'
+        - 'Unsure'
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: It does not invent facts about the choir.
+          required: true
+        - label: It works without a server, or states clearly what backend is required.
+          required: true
+        - label: It is keyboard accessible and respects reduced motion.

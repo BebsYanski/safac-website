@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a broken page, interaction or incorrect content
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. For security issues, do **not** open a public issue — follow `SECURITY.md`.
+
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: The exact URL where the problem occurs.
+      placeholder: https://bebsyanski.github.io/safac-website/membership
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, in order?
+      placeholder: |
+        1. Open /membership
+        2. Submit the form with an empty name
+        3. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Include console errors if any.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Android 14 / Safari 18 on iPhone 15
+    validations:
+      required: true
+
+  - type: dropdown
+    id: content
+    attributes:
+      label: Is this a content accuracy issue?
+      description: Content must trace to the Constitution or a written instruction from the choir.
+      options:
+        - 'No — behaviour or layout'
+        - 'Yes — wrong or missing fact'
+        - 'Unsure'
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: Source for a content correction
+      description: If this is a content issue, cite the Constitution article or the instruction that supports the correct wording.
+      placeholder: 'Constitution Article IV: yearly renewal is 300 FCFA.'

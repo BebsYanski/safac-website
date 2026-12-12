@@ -1,0 +1,21 @@
+{
+  "name": "SAFAC — St. Francis of Assisi Choir, Buea Town",
+  "short_name": "SAFAC",
+  "description": "The official website of the St. Francis of Assisi Choir (SAFAC), Buea Town, Cameroon.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdfbf6",
+  "theme_color": "#08122a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
