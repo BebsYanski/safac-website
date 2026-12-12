@@ -80,6 +80,9 @@ Constitution wins and this table is updated in the same pull request.
 Everything below is intentionally missing. Each item is visible to visitors as
 either a placeholder or an honest empty state.
 
+The full asset request — photographs, video, audio, documents, text and decisions
+needed from the choir — is in [`docs/PROGRESS.md`](PROGRESS.md) §4.
+
 | #    | Item                       | Where it appears                                               | How to supply                                                              | Launch blocker                        |
 | ---- | -------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------- |
 | P-1  | Official emblem            | Header, footer, About, 404 (`Emblem` falls back to a monogram) | `VITE_LOGO_URL`                                                            | Yes                                   |

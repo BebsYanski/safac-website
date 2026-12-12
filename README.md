@@ -14,6 +14,10 @@ get in touch — without a server, a database or a paid platform.
 [![CI](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml)
 [![Deploy](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml)
 
+**Project status:** live preview; contact channels, official imagery, logo and
+form delivery are still being supplied by the choir. See
+[`docs/PROGRESS.md`](docs/PROGRESS.md) for the full handover and asset request.
+
 ---
 
 ## Highlights
@@ -175,18 +179,19 @@ Full instructions, custom domains, other static hosts and troubleshooting:
 
 ## Documentation
 
-| Document                                         | Contents                                                              |
-| ------------------------------------------------ | --------------------------------------------------------------------- |
-| [`docs/SRS.md`](docs/SRS.md)                     | Full software requirements specification, traceability and acceptance |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   | System design, data flow, component taxonomy, extension guides        |
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Colour, type, layout, motion, components, voice                       |
-| [`docs/AUDIT.md`](docs/AUDIT.md)                 | What the Magic Patterns export contained and what changed             |
-| [`docs/CONTENT.md`](docs/CONTENT.md)             | Content sources, editorial rules, placeholder register                |
-| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)       | Hosting, configuration, form backends, release checklist              |
-| [`docs/TESTING.md`](docs/TESTING.md)             | Automated tests and manual QA scripts                                 |
-| [`docs/SECURITY.md`](docs/SECURITY.md)           | Threat model, disclosure, hardening                                   |
-| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)   | Workflow, standards, review checklist                                 |
-| [`docs/adr/`](docs/adr/)                         | Architecture Decision Records 0001–0008                               |
+| Document                                         | Contents                                                                   |
+| ------------------------------------------------ | -------------------------------------------------------------------------- |
+| [`docs/PROGRESS.md`](docs/PROGRESS.md)           | What is done, what remains, and every asset/decision needed from the choir |
+| [`docs/SRS.md`](docs/SRS.md)                     | Full software requirements specification, traceability and acceptance      |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   | System design, data flow, component taxonomy, extension guides             |
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Colour, type, layout, motion, components, voice                            |
+| [`docs/AUDIT.md`](docs/AUDIT.md)                 | What the Magic Patterns export contained and what changed                  |
+| [`docs/CONTENT.md`](docs/CONTENT.md)             | Content sources, editorial rules, placeholder register                     |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)       | Hosting, configuration, form backends, release checklist                   |
+| [`docs/TESTING.md`](docs/TESTING.md)             | Automated tests and manual QA scripts                                      |
+| [`docs/SECURITY.md`](docs/SECURITY.md)           | Threat model, disclosure, hardening                                        |
+| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)   | Workflow, standards, review checklist                                      |
+| [`docs/adr/`](docs/adr/)                         | Architecture Decision Records 0001–0008                                    |
 
 ---
 

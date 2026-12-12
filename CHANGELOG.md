@@ -7,6 +7,11 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `docs/PROGRESS.md`: delivery status, remaining work, and the full photograph,
+  video, audio, document, text and decision request for the choir.
+
 ## [1.0.0] — 2026-12-12
 
 ### Added
