@@ -152,7 +152,7 @@ export function ContactPage() {
             referrerPolicy="no-referrer-when-downgrade"
           />
         ) : (
-          <div className="flex flex-col items-start justify-between gap-6 rounded-sm border border-line bg-ivory-100 p-8 sm:flex-row sm:items-center sm:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-sm border border-line bg-ivory-100 p-6 sm:p-10 md:flex-row md:items-center">
             <div className="flex gap-4">
               <MapPin className="mt-1 shrink-0 text-gold-700" size={22} aria-hidden="true" />
               <div>

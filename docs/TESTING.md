@@ -158,12 +158,19 @@ Tab through the home page from the top.
 **Expected:** skip link appears first; every link and button is reachable; the
 focus ring is visible; the order follows the visual order.
 
-### MT-12 — Small viewport
+### MT-12 — Responsive sweep
 
-Check 320 px, 768 px and 1440 px.
+Check 280, 320, 360, 375, 414, 640, 768, 1024, 1280, 1440, 1920 and 2560 px.
 
-**Expected:** no horizontal scrolling; text does not overlap; the mosaic and
-footer stack cleanly.
+**Expected:** no horizontal scrolling; no element extends past the viewport;
+text does not clip; navigation switches to the menu below 1280 px; the mottos,
+five-step and four-step grids wrap cleanly; gallery filters and long button
+labels wrap on narrow screens; the lightbox controls stay usable at 320 px; the
+mosaic and footer stack cleanly.
+
+Open the mobile menu, a gallery lightbox, form validation errors, all widened
+disclosure panels and the 404 page at 320 px and 375 px, and repeat the overflow
+check in those states.
 
 ### MT-13 — Constitution
 

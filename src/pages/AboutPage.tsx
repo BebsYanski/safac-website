@@ -56,7 +56,7 @@ export function AboutPage() {
             <h3 className="font-serif text-2xl font-semibold text-navy-900">Our identity</h3>
             <dl className="mt-6 divide-y divide-line">
               {IDENTITY_ROWS.map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3.5 text-[15px]">
+                <div key={label} className="grid gap-0.5 py-3.5 text-[15px] sm:grid-cols-[8.5rem_1fr] sm:gap-4">
                   <dt className="text-muted">{label}</dt>
                   <dd className="text-navy-900">{value}</dd>
                 </div>
@@ -165,9 +165,9 @@ export function AboutPage() {
           </div>
           <div>
             <p className="text-sm text-gold-300">Our motto</p>
-            <p className="mt-4 font-serif text-4xl font-semibold tracking-[0.12em] uppercase sm:text-5xl lg:text-6xl">
-              Peace<span className="mx-3 text-gold-400">·</span>Goodness<span className="mx-3 text-gold-400">·</span>
-              Fraternity
+            <p className="mt-4 font-serif text-3xl font-semibold tracking-[0.1em] uppercase sm:text-5xl xl:text-6xl">
+              Peace&nbsp;<span className="text-gold-400">·</span> Goodness&nbsp;
+              <span className="text-gold-400">·</span> Fraternity
             </p>
             <div className="mt-12 border-t border-white/15 pt-8">
               <p className="text-sm text-gold-300">Our salutation</p>

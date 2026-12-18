@@ -88,7 +88,7 @@ export function InvitePage() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24">
         <SectionHeading kicker="What happens next" title="From enquiry to celebration." />
-        <ol className="mt-12 grid gap-8 md:grid-cols-4">
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {NEXT_STEPS.map((step, index) => (
             <li key={step.title} className="border-t border-line pt-5">
               <span className="font-serif text-xl text-gold-700 italic">0{index + 1}</span>

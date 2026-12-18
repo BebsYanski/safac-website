@@ -34,7 +34,7 @@ export function MinistryPage() {
             <a
               key={ministry.id}
               href={`#${ministry.id}`}
-              className="rounded-full border border-white/20 px-4 py-2 text-sm whitespace-nowrap text-ivory-50/85 transition-colors duration-150 hover:border-gold-400 hover:text-gold-300"
+              className="max-w-full rounded-full border border-white/20 px-4 py-2 text-center text-sm text-ivory-50/85 transition-colors duration-150 hover:border-gold-400 hover:text-gold-300"
             >
               {ministry.short}
             </a>

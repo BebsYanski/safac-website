@@ -45,7 +45,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-950/95 backdrop-blur supports-[backdrop-filter]:bg-navy-950/85">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-5 sm:gap-6 sm:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-3 text-left" aria-label="SAFAC home">
           <Emblem size={42} />
           <span className="min-w-0 leading-tight">

@@ -22,7 +22,7 @@ type ButtonProps = CommonProps & {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-medium transition-[background-color,color,border-color,transform,box-shadow] duration-150 ease-[var(--ease-out-soft)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex max-w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-sm font-medium transition-[background-color,color,border-color,transform,box-shadow] duration-150 ease-[var(--ease-out-soft)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60'
 
 const variants: Record<Variant, string> = {
   gold: 'bg-gold-500 text-navy-950 hover:bg-gold-400',

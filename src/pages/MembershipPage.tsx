@@ -128,10 +128,10 @@ export function MembershipPage() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
         <SectionHeading kicker="How to join" title="Five steps into the SAFAC family." />
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-5 md:gap-6">
-          <span aria-hidden="true" className="absolute top-6 right-[10%] left-[10%] hidden h-px bg-line md:block" />
+        <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+          <span aria-hidden="true" className="absolute top-6 right-[10%] left-[10%] hidden h-px bg-line lg:block" />
           {STEPS.map((step, index) => (
-            <li key={step.title} className="relative flex gap-5 md:block">
+            <li key={step.title} className="relative flex gap-5 lg:block">
               <span
                 className={`relative z-10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-serif text-xl font-semibold ${
                   index === STEPS.length - 1
@@ -141,7 +141,7 @@ export function MembershipPage() {
               >
                 {index + 1}
               </span>
-              <div className="md:mt-6">
+              <div className="lg:mt-6">
                 <h3 className="font-serif text-2xl leading-tight font-semibold text-navy-900">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
               </div>

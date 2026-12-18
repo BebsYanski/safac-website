@@ -106,7 +106,7 @@ export function Lightbox({
       </div>
 
       <div
-        className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20"
+        className="relative flex min-h-0 flex-1 items-center justify-center px-10 sm:px-20"
         onClick={(event) => event.stopPropagation()}
       >
         <img
@@ -118,14 +118,14 @@ export function Lightbox({
         <button
           onClick={() => onMove((index - 1 + photos.length) % photos.length)}
           aria-label="Previous image"
-          className="absolute left-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 sm:left-6"
+          className="absolute left-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 sm:left-6"
         >
           <ChevronLeft size={22} aria-hidden="true" />
         </button>
         <button
           onClick={() => onMove((index + 1) % photos.length)}
           aria-label="Next image"
-          className="absolute right-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 sm:right-6"
+          className="absolute right-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-ivory-50 hover:bg-white/20 sm:right-6"
         >
           <ChevronRight size={22} aria-hidden="true" />
         </button>

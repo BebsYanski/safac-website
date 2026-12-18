@@ -12,6 +12,14 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - `docs/PROGRESS.md`: delivery status, remaining work, and the full photograph,
   video, audio, document, text and decision request for the choir.
 
+### Fixed
+
+- Responsive layout bugs across 280 px–2560 px viewports: the About motto no
+  longer forces horizontal scrolling, long gallery filter pills and button
+  labels wrap instead of overflowing, identity rows and step grids reflow at
+  tablet widths, the lightbox image stays usable at 320 px, the contact map card
+  stacks cleanly on narrow screens, and the header subtitle fits at 320 px.
+
 ## [1.0.0] — 2026-12-12
 
 ### Added

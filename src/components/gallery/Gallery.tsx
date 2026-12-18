@@ -28,7 +28,7 @@ export function Gallery() {
               setOpenIndex(null)
             }}
             aria-pressed={filter === category}
-            className={`shrink-0 rounded-full border px-4 py-2 text-sm whitespace-nowrap transition-colors duration-150 ${
+            className={`max-w-full rounded-full border px-4 py-2 text-center text-sm transition-colors duration-150 ${
               filter === category
                 ? 'border-navy-900 bg-navy-900 text-ivory-50'
                 : 'border-line bg-ivory-50 text-navy-900 hover:border-navy-900/40'
