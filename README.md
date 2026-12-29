@@ -21,6 +21,14 @@ Facebook/Instagram profiles, form delivery and written media-consent
 confirmation are still needed from the choir. See
 [`docs/PROGRESS.md`](docs/PROGRESS.md) for the full handover and asset request.
 
+**Still pending from the choir:** email/phone/WhatsApp contact details, a form
+endpoint or email-only decision, Facebook and Instagram profile URLs, event
+dates (or confirmation there are none), a verified officer list/founding
+year/history, and written consent/rights confirmation for the published media.
+A vector or higher-resolution emblem is optional. These items are tracked in
+[`docs/PROGRESS.md`](docs/PROGRESS.md) §3 and
+[`docs/CONTENT.md`](docs/CONTENT.md) §4.
+
 ---
 
 ## Highlights

@@ -5,8 +5,8 @@
 **Last updated:** 29 December 2026  
 **Repository:** <https://github.com/BebsYanski/safac-website>  
 **Live site:** <https://bebsyanski.github.io/safac-website/>  
-**Latest commit at time of writing:** see `git log -1` (media integration, 29 Dec 2026)  
-**Deployment:** GitHub Pages; media integration verified locally before push (update after deploy check)
+**Latest feature commit:** `1bc54e1` — official choir emblem, social profiles and 10th-anniversary playlist (29 Dec 2026)  
+**Deployment:** GitHub Pages; CI and deploy workflows passed for `1bc54e1`; live site verified 29 Dec 2026
 
 This document records exactly what has been built, what has been verified, what
 remains, and what the choir must supply — pictures, video, audio, documents,
@@ -28,6 +28,8 @@ presence of SAFAC.
 | Contact channels (email, phone, WhatsApp)     | **Waiting for the choir**                                                                                |
 | Form delivery endpoint                        | **Waiting for the choir**                                                                                |
 | Official emblem / logo                        | **Supplied and integrated** — transparent WebP emblem; optional `VITE_LOGO_URL` override                 |
+| Social profiles                               | **YouTube and TikTok linked** (`@SAFACBueatown`, `@safac101`); **waiting** for Facebook and Instagram    |
+| 10th-anniversary playlist                     | **Supplied and linked** from Music Library — external YouTube link only; no embed                        |
 | Official photographs                          | **Supplied and integrated** — 23 WebP files (22 gallery photos + hero); consent confirmation recommended |
 | Event dates                                   | **Waiting for the choir** — events list is intentionally empty                                           |
 | Officer names / founding year / history       | **Waiting for the choir** — intentionally omitted                                                        |
@@ -57,6 +59,11 @@ presence of SAFAC.
   song PDFs; removed all AI placeholders and illustrative disclosures. Curation
   details and exclusions are in §2.13, `docs/CONTENT.md` §7 and
   `docs/media-manifest.md`.
+- **29 December 2026 emblem and social pass:** converted the supplied choir
+  logo to a transparent WebP emblem and installed it across the site; linked
+  the official YouTube channel, TikTok profile and 10th-anniversary YouTube
+  playlist; updated configuration, workflow, handover docs and manifest. See
+  §2.14.
 - Recorded every finding and correction in `docs/AUDIT.md`.
 
 ### 2.2 Application
@@ -214,12 +221,19 @@ never lost. No screen claims delivery without backend confirmation.
   autoplay; all play with metadata 960×540 (30 s, 46 s, 30 s).
 - Empty membership form shows errors, focuses the first invalid field, and makes
   no delivery claim.
+- Official emblem loads in header, footer, About and 404; footer and Contact
+  link YouTube `@SAFACBueatown` and TikTok `@safac101` with accessible labels;
+  Music Library links the supplied 10th-anniversary playlist and channel; no
+  third-party player is embedded.
 - Headless Chromium checks across all ten routes at 280, 320, 375, 414, 768,
   1024, 1280, 1440, 1920 and 2560 px found no horizontal overflow, no broken
   images, no missing alt labels, no unnamed links/unlabelled inputs and no
   console errors. (Three lazy images flagged on first pass loaded correctly on
   re-check with network idle.)
-- Live deployment re-check is recorded below once the media commit is deployed.
+- Live site re-check after deployment of `1bc54e1` (29 Dec 2026): emblem asset
+  loads (HTTP 200), footer YouTube/TikTok links resolve to the exact supplied
+  profiles, Music page playlist link matches the supplied URL, and no console
+  errors occur.
 
 ### 2.11 Documentation
 
@@ -249,8 +263,12 @@ never lost. No screen claims delivery without backend confirmation.
   3. `ac3c9f7` — CI and deploy badges.
   4. `bfa7181` — responsive fixes across 280–2560 px (last pre-media commit).
 - GitHub Pages enabled with **Source: GitHub Actions**.
-- Media integration (29 December 2026) adds `public/media/` and the new photo
-  assets; deploy is verified after push.
+- Media integration (29 December 2026):
+  - `11be4a7` — supplied photographs, videos, audio, sheet-music image and 165
+    PDF song library; CI and deploy passed.
+  - `1bc54e1` — official choir emblem, YouTube/TikTok profiles and
+    10th-anniversary playlist; CI and deploy passed and the live site was
+    re-checked.
 - Repository description, homepage URL and topics configured.
 
 ### 2.13 Media integration, curation and exclusions (29 December 2026)
@@ -286,6 +304,40 @@ photos/videos (guardian consent for anyone under 18), rights confirmation for
 the sheet music and recording, and a decision on the withheld talk clips. Raw
 originals are gitignored and should be backed up separately.
 
+### 2.14 Official emblem, social profiles and anniversary playlist (29 December 2026)
+
+- **Official emblem:** preserved the supplied `safac logo.jpeg` (323×269 JPEG)
+  in gitignored `media-source/Logo/safac-logo-original.jpeg`; converted it to
+  `src/assets/images/safac-emblem.webp` with the dark area outside the badge
+  made transparent. The raw file was removed from `public/`. `Emblem` now uses
+  the bundled asset in the header, footer, About and 404 pages; `VITE_LOGO_URL`
+  remains an optional override.
+- **Social profiles:** added default YouTube
+  (`https://www.youtube.com/@SAFACBueatown`, `@SAFACBueatown`) and TikTok
+  (`https://www.tiktok.com/@safac101`, `@safac101`) links to the footer and
+  Contact page with accessible labels and a matching TikTok icon.
+  `VITE_YOUTUBE_URL` and `VITE_TIKTOK_URL` remain optional overrides; both were
+  added to `.env.example`, `src/vite-env.d.ts` and the deploy workflow.
+  Facebook and Instagram remain visible “to be added” placeholders.
+- **10th-anniversary playlist:** added an external link to
+  `https://www.youtube.com/playlist?list=PLhgfGRQ99oNViniehkqmzb8rZQBCdTuxZ` on
+  `/music` as the “10th Anniversary playlist”, plus a channel link. The section
+  describes it only as choir song renditions from the 10th anniversary on the
+  choir’s YouTube channel; no track list, credits or dates were invented and no
+  third-party player is embedded.
+- **Docs and provenance:** updated README, CHANGELOG, NOTICE, SRS, deployment,
+  design-system, testing, content, audit and progress docs plus
+  `docs/media-manifest.md`.
+- **Verification:** format, lint, typecheck, 28 Vitest tests and production
+  build passed. Full browser QA passed with 0 issues on all ten routes from
+  280–2560 px; targeted checks verified emblem loading, exact social URLs,
+  playlist link/rel/target, placeholders and 280 px overflow. CI and deploy
+  passed for `1bc54e1`, and the live site was verified.
+- **Still pending after this pass:** the items in §3.1 and §3.2 below —
+  especially contact channels, form delivery, Facebook/Instagram URLs, event
+  dates, verified officers/history, and written consent/rights confirmation. A
+  vector or higher-resolution logo would be optional polish only.
+
 ---
 
 ## 3. What remains
@@ -293,14 +345,16 @@ originals are gitignored and should be backed up separately.
 ### 3.1 Launch blockers — required from the choir
 
 These are the items without which the site should not be promoted as an official
-contact channel.
+contact channel. **Already resolved:** B-4 (official emblem supplied, converted
+to transparent WebP and installed); supplied photographs, videos, audio, sheet
+music and song PDFs; and the YouTube/TikTok profiles and 10th-anniversary
+playlist (see §2.14).
 
 | #   | Item                                                  | Why it blocks launch                                                                                                                            | Current state                                               |
 | --- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | B-1 | Confirmed **email address**                           | Contact page and email fallback are empty                                                                                                       | Placeholder “to be added”                                   |
 | B-2 | Confirmed **phone / WhatsApp number**                 | Quickest contact route is missing                                                                                                               | WhatsApp card explains that no number is connected          |
 | B-3 | **Form delivery decision** (endpoint or email)        | Without it, forms only save on the visitor’s device                                                                                             | Manual fallback active                                      |
-| B-4 | **Official emblem / logo**                            | **Resolved** — supplied JPEG converted to transparent WebP and bundled across the site                                                          | Supplied and integrated; optional `VITE_LOGO_URL` override  |
 | B-5 | **Written consent for published photos and videos**   | 23 photos and 3 clips are live from supplied files; explicit consent for identifiable people (guardian consent for minors) is still recommended | Supplied media integrated; consent confirmation pending     |
 | B-6 | **Approval to publish the Constitution**              | PDF and summaries are already public                                                                                                            | Published; written confirmation still desirable             |
 | B-7 | **Event dates, or confirmation that none are public** | Events page is intentionally empty                                                                                                              | Empty, honest state                                         |
@@ -382,8 +436,8 @@ contact channel.
 ## 4. What is needed from you
 
 This is the complete asset and decision request. You do not need to supply
-everything at once. The **minimum launch package** is B-1 to B-5 plus B-3; §4.9
-lists it separately.
+everything at once. The **minimum launch package** is B-1, B-2, B-3, B-5 and
+B-7; §4.9 lists it separately.
 
 ### 4.1 Contact details and technical decisions
 
@@ -414,17 +468,18 @@ The names are listed in `.env.example` and `docs/DEPLOYMENT.md` §3.
 
 ### 4.2 Brand assets
 
-| Asset                   | Format                                                           | Notes                                                                                  |
-| ----------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Official emblem / logo  | **SVG preferred**, or PNG with transparency at 1024 px or larger | Full-colour version for the header                                                     |
-| Monochrome logo         | SVG or PNG                                                       | For dark backgrounds and favicons                                                      |
-| Logo mark only          | SVG/PNG                                                          | For the 32 px favicon and app icons                                                    |
-| Brand guidelines        | PDF, if they exist                                               | Colours, type, clear space, misuse rules                                               |
-| Official letterhead     | PDF, optional                                                    | Useful for downloadable forms, not necessarily the website                             |
-| Confirmation of colours | Hex values, optional                                             | Current palette is navy `#08122a`, gold `#c49a3f`, ivory `#fdfbf6`; confirm or correct |
+| Asset                   | Format                                                           | Notes                                                                                                     |
+| ----------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Official emblem / logo  | **SVG preferred**, or PNG with transparency at 1024 px or larger | **Supplied:** 323×269 JPEG converted to transparent WebP and installed; higher-resolution/vector optional |
+| Monochrome logo         | SVG or PNG                                                       | For dark backgrounds and favicons                                                                         |
+| Logo mark only          | SVG/PNG                                                          | For the 32 px favicon and app icons                                                                       |
+| Brand guidelines        | PDF, if they exist                                               | Colours, type, clear space, misuse rules                                                                  |
+| Official letterhead     | PDF, optional                                                    | Useful for downloadable forms, not necessarily the website                                                |
+| Confirmation of colours | Hex values, optional                                             | Current palette is navy `#08122a`, gold `#c49a3f`, ivory `#fdfbf6`; confirm or correct                    |
 
-If no vector logo exists, send the highest-resolution original available. Do not
-send a screenshot of the logo.
+The supplied raster emblem is already installed. A vector or higher-resolution
+original (not a screenshot) is optional and would improve quality if a much
+larger version is ever needed.
 
 ### 4.3 Photographs
 
@@ -535,17 +590,20 @@ Please provide or confirm:
 
 ### 4.9 Minimum launch package
 
-Photographs, video, audio and song files have been supplied and integrated. The
-remaining items unblock a credible launch:
+Photographs, video, audio, song files, the official emblem, and the YouTube/
+TikTok profiles and 10th-anniversary playlist have been supplied and integrated.
+The remaining items unblock a credible launch:
 
-1. **Logo** (SVG or high-resolution PNG).
-2. **Email address** and/or **WhatsApp number**.
-3. **Form decision**: endpoint URL or “use email only”.
-4. **Event dates**, or a clear “no public events yet”.
-5. **Confirmation** that the Constitution may remain published.
-6. **One named person** responsible for answering inquiries.
-7. **Written consent and rights confirmation** for the published photos, videos,
+1. **Email address** and/or **WhatsApp number**.
+2. **Form decision**: endpoint URL or “use email only”.
+3. **Event dates**, or a clear “no public events yet”.
+4. **Confirmation** that the Constitution may remain published.
+5. **One named person** responsible for answering inquiries.
+6. **Written consent and rights confirmation** for the published photos, videos,
    audio and song PDFs (recommended before active promotion).
+
+Optional polish: a vector or higher-resolution logo and Facebook/Instagram
+profile URLs.
 
 ### 4.10 How to send the assets
 
