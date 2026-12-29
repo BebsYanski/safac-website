@@ -157,13 +157,19 @@ illustrative imagery left on the site.
   Events & Gallery, with native controls, `preload="metadata"`, no autoplay and
   a note that no transcript/captions were supplied.
 - **Music Library (`/music`):** audio player for `Seigneur de la Danse`, the
-  `I Believe in God` sheet-music image and a searchable A–Z catalogue of 165
-  deduplicated song PDFs with pagination and file metadata.
+  `I Believe in God` sheet-music image, a link to the 10th-anniversary YouTube
+  playlist and a searchable A–Z catalogue of 165 deduplicated song PDFs with
+  pagination and file metadata.
+- **Official emblem and social profiles:** the supplied choir JPEG was converted
+  to a transparent WebP emblem (`src/assets/images/safac-emblem.webp`) used in
+  the header, footer, About and 404 pages. YouTube (`@SAFACBueatown`) and TikTok
+  (`@safac101`) are linked from the footer and Contact page; Facebook and
+  Instagram remain honest placeholders.
 - **Curation:** raw uploads moved to gitignored `media-source/`; private,
   unrelated or non-PDF files and the unverified Doctor Wantim Mabel clips were
   excluded. Provenance is recorded in `docs/media-manifest.md` and
   `docs/CONTENT.md` §7.
-- **Still pending from the choir:** official logo, contact channels, form
-  endpoint, verified event dates/officers, and written consent/rights
-  confirmation for published media. The site remains an honest preview and does
-  not claim to be contact-complete.
+- **Still pending from the choir:** email/phone/WhatsApp contact channels,
+  Facebook/Instagram profile URLs, form endpoint, verified event dates/officers,
+  and written consent/rights confirmation for published media. The site remains
+  an honest preview and does not claim to be contact-complete.

@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   readonly VITE_FACEBOOK_URL?: string
   readonly VITE_YOUTUBE_URL?: string
   readonly VITE_INSTAGRAM_URL?: string
+  readonly VITE_TIKTOK_URL?: string
   readonly VITE_MAPS_EMBED_URL?: string
 }
 

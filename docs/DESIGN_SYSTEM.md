@@ -232,8 +232,9 @@ dialog with focus trap, arrow-key navigation, Escape and focus restoration.
 ### Header and Footer
 
 Header: sticky, navy, 72 px, emblem + wordmark, desktop nav at `xl`, mobile menu
-below. Footer: four columns, social placeholders, Constitution and Privacy
-links, salutation, image disclosure.
+below. Footer: four columns, social links (YouTube and TikTok configured;
+Facebook and Instagram show placeholders until supplied), Constitution and
+Privacy links, salutation.
 
 ---
 

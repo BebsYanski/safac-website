@@ -1,14 +1,16 @@
 import { Facebook, Instagram, Youtube } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-import { CONTACT, DOCUMENTS, NAV, SITE } from '../../content/site'
+import { CONTACT, DOCUMENTS, NAV, SITE, TIKTOK_HANDLE, YOUTUBE_HANDLE } from '../../content/site'
 import { Emblem } from '../ui/Emblem'
 import { Placeholder } from '../ui/Placeholder'
+import { TikTokIcon } from '../ui/SocialIcons'
 
 const socialConfig = [
   { label: 'Facebook', href: CONTACT.facebook, Icon: Facebook },
-  { label: 'YouTube', href: CONTACT.youtube, Icon: Youtube },
+  { label: 'YouTube', href: CONTACT.youtube, Icon: Youtube, handle: YOUTUBE_HANDLE },
   { label: 'Instagram', href: CONTACT.instagram, Icon: Instagram },
+  { label: 'TikTok', href: CONTACT.tiktok, Icon: TikTokIcon, handle: TIKTOK_HANDLE },
 ]
 
 export function SiteFooter() {
@@ -86,14 +88,15 @@ export function SiteFooter() {
               <p>{CONTACT.email ?? <Placeholder dark>Email to be added</Placeholder>}</p>
             </address>
             <div className="mt-5 flex gap-2">
-              {socialConfig.map(({ label, href, Icon }) =>
+              {socialConfig.map(({ label, href, Icon, handle }) =>
                 href ? (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    aria-label={`${label} (opens in a new tab)`}
+                    aria-label={`${label}${handle ? ` ${handle}` : ''} (opens in a new tab)`}
+                    title={handle ? `${label} ${handle}` : label}
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-ivory-50/80 hover:border-gold-400 hover:text-gold-300"
                   >
                     <Icon size={16} />

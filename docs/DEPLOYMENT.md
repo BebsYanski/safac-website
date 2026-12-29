@@ -58,14 +58,15 @@ requires a rebuild and redeploy.
 | Variable               | Example                                  | Effect when empty                                             |
 | ---------------------- | ---------------------------------------- | ------------------------------------------------------------- |
 | `VITE_SITE_URL`        | `https://safac.org`                      | Uses the deployed origin; sitemap falls back to the Pages URL |
-| `VITE_LOGO_URL`        | `https://…/emblem.svg`                   | Monogram placeholder                                          |
+| `VITE_LOGO_URL`        | `https://…/emblem.svg`                   | Uses bundled official emblem                                  |
 | `VITE_FORM_ENDPOINT`   | `https://formspree.io/f/xxxx`            | Email or on-device fallback                                   |
 | `VITE_CONTACT_EMAIL`   | `choir@example.com`                      | Placeholder; mail fallback unavailable                        |
 | `VITE_CONTACT_PHONE`   | `+237 6 71 23 45 67`                     | Placeholder                                                   |
 | `VITE_WHATSAPP_NUMBER` | `237671234567`                           | WhatsApp card shows an explanation                            |
 | `VITE_FACEBOOK_URL`    | `https://facebook.com/…`                 | Dashed placeholder                                            |
-| `VITE_YOUTUBE_URL`     | `https://youtube.com/@…`                 | Dashed placeholder                                            |
+| `VITE_YOUTUBE_URL`     | `https://youtube.com/@…`                 | Defaults to `https://www.youtube.com/@SAFACBueatown`          |
 | `VITE_INSTAGRAM_URL`   | `https://instagram.com/…`                | Dashed placeholder                                            |
+| `VITE_TIKTOK_URL`      | `https://tiktok.com/@…`                  | Defaults to `https://www.tiktok.com/@safac101`                |
 | `VITE_MAPS_EMBED_URL`  | `https://www.google.com/maps/embed?pb=…` | Google Maps search link                                       |
 
 For local development, copy `.env.example` to `.env.local` and fill in what you

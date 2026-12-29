@@ -27,6 +27,17 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - `docs/CONTENT.md` §7: media curation record, including private/unrelated
   document exclusions, duplicate removal and the withheld Talk with Doctor
   Wantim Mabel clips.
+- **Official choir emblem** supplied and integrated: `src/assets/images/safac-emblem.webp`
+  (323×269, transparent outside the badge) is used in the header, footer,
+  About and 404 pages; the generated monogram placeholder was removed.
+  `VITE_LOGO_URL` remains an optional override.
+- **Social profiles and YouTube playlist:** YouTube (`@SAFACBueatown`) and
+  TikTok (`@safac101`) links added to the footer and Contact page, with
+  `VITE_TIKTOK_URL` added as an optional override. The Music Library now links
+  the supplied 10th-anniversary YouTube playlist and channel; no third-party
+  player is embedded.
+- `docs/media-manifest.md` records the emblem provenance and supplied social/
+  playlist links.
 
 ### Changed
 
@@ -36,7 +47,7 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Gallery categories and captions now describe the real supplied photographs;
   Events & Gallery and all page hero/editorial imagery use the real photos.
 - Updated social sharing image, page copy, progress/handover docs and test/QA
-  documentation for the media library.
+  documentation for the media library, emblem, social profiles and playlist.
 
 ### Removed
 

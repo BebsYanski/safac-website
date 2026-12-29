@@ -27,7 +27,7 @@ presence of SAFAC.
 | GitHub Pages deployment                       | Complete and verified                                                                                    |
 | Contact channels (email, phone, WhatsApp)     | **Waiting for the choir**                                                                                |
 | Form delivery endpoint                        | **Waiting for the choir**                                                                                |
-| Official emblem / logo                        | **Waiting for the choir**                                                                                |
+| Official emblem / logo                        | **Supplied and integrated** — transparent WebP emblem; optional `VITE_LOGO_URL` override                 |
 | Official photographs                          | **Supplied and integrated** — 23 WebP files (22 gallery photos + hero); consent confirmation recommended |
 | Event dates                                   | **Waiting for the choir** — events list is intentionally empty                                           |
 | Officer names / founding year / history       | **Waiting for the choir** — intentionally omitted                                                        |
@@ -81,18 +81,18 @@ presence of SAFAC.
 
 ### 2.3 Pages and features
 
-| Page                 | Delivered                                                                                                                                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home**             | Real hero photo, motto, welcome, four identity threads, five constitutional aims, six activity tiles, rehearsal card, event preview, gallery preview, Music Library promo, final call to action                      |
-| **About**            | Identity table, mission, vision (labelled editorial), eight values, governance facts, eleven Executive Committee offices with duties, motto and salutation, parish section                                           |
-| **Our Ministry**     | Six ministries with anchor navigation, explanations, supporting points, rehearsal schedule and caveat                                                                                                                |
-| **Membership**       | Regular/distant/alumni categories, fees, alumni benefits and conditions, six benefits, five-step joining process, commitments, six FAQs, inquiry form                                                                |
-| **Events & Gallery** | Featured event area, upcoming list with honest empty state, four-category filterable gallery of 22 real photos, keyboard-accessible lightbox, video gallery with 3 self-hosted clips and posters                     |
-| **Music Library**    | “Listen” audio card (`Seigneur de la Danse`, 1:47), sheet-music image (`I Believe in God`), searchable A–Z catalogue of 165 song PDFs with result count, 24-per-page “Show more” pagination and accessible PDF links |
-| **Invite SAFAC**     | Five occasion types, fee range and determining factors, transport condition, free member/patron occasions, four-step process, invitation form                                                                        |
-| **Contact**          | WhatsApp card, phone/email/social rows with placeholders, rehearsal schedule, contact form, map embed or search-link fallback, salutation                                                                            |
-| **Constitution**     | Six key facts, PDF download/open, all 22 articles with summaries, authoritative-text disclaimer                                                                                                                      |
-| **Privacy**          | Plain-language notice describing each form mode, storage, cookies, third parties and user choices                                                                                                                    |
+| Page                 | Delivered                                                                                                                                                                                                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home**             | Real hero photo, motto, welcome, four identity threads, five constitutional aims, six activity tiles, rehearsal card, event preview, gallery preview, Music Library promo, final call to action                                                                               |
+| **About**            | Identity table, mission, vision (labelled editorial), eight values, governance facts, eleven Executive Committee offices with duties, motto and salutation, parish section                                                                                                    |
+| **Our Ministry**     | Six ministries with anchor navigation, explanations, supporting points, rehearsal schedule and caveat                                                                                                                                                                         |
+| **Membership**       | Regular/distant/alumni categories, fees, alumni benefits and conditions, six benefits, five-step joining process, commitments, six FAQs, inquiry form                                                                                                                         |
+| **Events & Gallery** | Featured event area, upcoming list with honest empty state, four-category filterable gallery of 22 real photos, keyboard-accessible lightbox, video gallery with 3 self-hosted clips and posters                                                                              |
+| **Music Library**    | “Listen” audio card (`Seigneur de la Danse`, 1:47), sheet-music image (`I Believe in God`), 10th-anniversary YouTube playlist link and channel link, searchable A–Z catalogue of 165 song PDFs with result count, 24-per-page “Show more” pagination and accessible PDF links |
+| **Invite SAFAC**     | Five occasion types, fee range and determining factors, transport condition, free member/patron occasions, four-step process, invitation form                                                                                                                                 |
+| **Contact**          | WhatsApp card, phone/email/social rows (YouTube and TikTok linked, Facebook/Instagram placeholders), rehearsal schedule, contact form, map embed or search-link fallback, salutation                                                                                          |
+| **Constitution**     | Six key facts, PDF download/open, all 22 articles with summaries, authoritative-text disclaimer                                                                                                                                                                               |
+| **Privacy**          | Plain-language notice describing each form mode, storage, cookies, third parties and user choices                                                                                                                                                                             |
 
 ### 2.4 Content grounded in the Constitution
 
@@ -300,7 +300,7 @@ contact channel.
 | B-1 | Confirmed **email address**                           | Contact page and email fallback are empty                                                                                                       | Placeholder “to be added”                                   |
 | B-2 | Confirmed **phone / WhatsApp number**                 | Quickest contact route is missing                                                                                                               | WhatsApp card explains that no number is connected          |
 | B-3 | **Form delivery decision** (endpoint or email)        | Without it, forms only save on the visitor’s device                                                                                             | Manual fallback active                                      |
-| B-4 | **Official emblem / logo**                            | The header currently uses a generated monogram                                                                                                  | Monogram placeholder                                        |
+| B-4 | **Official emblem / logo**                            | **Resolved** — supplied JPEG converted to transparent WebP and bundled across the site                                                          | Supplied and integrated; optional `VITE_LOGO_URL` override  |
 | B-5 | **Written consent for published photos and videos**   | 23 photos and 3 clips are live from supplied files; explicit consent for identifiable people (guardian consent for minors) is still recommended | Supplied media integrated; consent confirmation pending     |
 | B-6 | **Approval to publish the Constitution**              | PDF and summaries are already public                                                                                                            | Published; written confirmation still desirable             |
 | B-7 | **Event dates, or confirmation that none are public** | Events page is intentionally empty                                                                                                              | Empty, honest state                                         |
@@ -309,16 +309,16 @@ contact channel.
 
 ### 3.2 Recommended before promotion — from the choir
 
-| #   | Item                                                                  | Benefit                                               |
-| --- | --------------------------------------------------------------------- | ----------------------------------------------------- |
-| R-1 | Social profile URLs (Facebook, YouTube, Instagram)                    | Replaces three dashed placeholders                    |
-| R-2 | Parish map embed URL or exact coordinates                             | Replaces the Google Maps search fallback              |
-| R-3 | Founding year and a short verified history                            | Allows a real “Our story” section instead of omission |
-| R-4 | Current officer names, with consent                                   | Allows the governance section to name the committee   |
-| R-5 | Mass schedule and which Masses the choir sings                        | Helps visitors find the choir                         |
-| R-6 | Patron feast date and how it is celebrated                            | Enriches identity and events                          |
-| R-7 | Confirmation of the official name, parish, town, motto and salutation | Removes any doubt about identity details              |
-| R-8 | Language decision (English only, or English + French)                 | Determines whether translation work is scheduled      |
+| #   | Item                                                                  | Benefit                                                          |
+| --- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| R-1 | Social profile URLs (Facebook, Instagram)                             | YouTube and TikTok supplied; replaces remaining two placeholders |
+| R-2 | Parish map embed URL or exact coordinates                             | Replaces the Google Maps search fallback                         |
+| R-3 | Founding year and a short verified history                            | Allows a real “Our story” section instead of omission            |
+| R-4 | Current officer names, with consent                                   | Allows the governance section to name the committee              |
+| R-5 | Mass schedule and which Masses the choir sings                        | Helps visitors find the choir                                    |
+| R-6 | Patron feast date and how it is celebrated                            | Enriches identity and events                                     |
+| R-7 | Confirmation of the official name, parish, town, motto and salutation | Removes any doubt about identity details                         |
+| R-8 | Language decision (English only, or English + French)                 | Determines whether translation work is scheduled                 |
 
 ### 3.3 Optional enrichment — from the choir
 
@@ -389,22 +389,23 @@ lists it separately.
 
 Please provide or decide:
 
-| Item                      | What to send                                                                   | Where it is used                                    |
-| ------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------- |
-| **Email**                 | The address that should receive website inquiries                              | Contact page, email fallback, privacy requests      |
-| **Phone**                 | Public phone number, with country code                                         | Contact page                                        |
-| **WhatsApp**              | International number, digits only (e.g. `2376XXXXXXXX`)                        | Contact card, form fallbacks                        |
-| **Inquiry inbox owner**   | Who monitors the inbox and how quickly                                         | Operational, not displayed                          |
-| **Form provider**         | Formspree, Basin, your own function, or “email only”                           | `VITE_FORM_ENDPOINT`                                |
-| **Form provider account** | Create it under the choir’s ownership, not a volunteer’s personal account      | So the choir retains control                        |
-| **Data retention**        | How long inquiry messages should be kept                                       | Privacy notice and provider settings                |
-| **Map**                   | Google Maps embed URL, or exact address/coordinates                            | Contact page                                        |
-| **Facebook URL**          | Full profile/page URL                                                          | Contact page, footer                                |
-| **YouTube URL**           | Channel or playlist URL                                                        | Contact page, footer                                |
-| **Instagram URL**         | Full profile URL                                                               | Contact page, footer                                |
-| **Custom domain**         | Domain name, if you own one                                                    | Canonical URLs, OG tags, sitemap                    |
-| **GitHub ownership**      | Should the repository stay under `BebsYanski` or move to a choir organisation? | Long-term maintenance and access                    |
-| **Maintainer access**     | Who should have admin/write access                                             | Continuity if the current maintainer is unavailable |
+| Item                      | What to send                                                                   | Where it is used                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| **Email**                 | The address that should receive website inquiries                              | Contact page, email fallback, privacy requests                                               |
+| **Phone**                 | Public phone number, with country code                                         | Contact page                                                                                 |
+| **WhatsApp**              | International number, digits only (e.g. `2376XXXXXXXX`)                        | Contact card, form fallbacks                                                                 |
+| **Inquiry inbox owner**   | Who monitors the inbox and how quickly                                         | Operational, not displayed                                                                   |
+| **Form provider**         | Formspree, Basin, your own function, or “email only”                           | `VITE_FORM_ENDPOINT`                                                                         |
+| **Form provider account** | Create it under the choir’s ownership, not a volunteer’s personal account      | So the choir retains control                                                                 |
+| **Data retention**        | How long inquiry messages should be kept                                       | Privacy notice and provider settings                                                         |
+| **Map**                   | Google Maps embed URL, or exact address/coordinates                            | Contact page                                                                                 |
+| **Facebook URL**          | Full profile/page URL                                                          | Contact page, footer                                                                         |
+| **YouTube URL**           | Channel or playlist URL                                                        | **Supplied:** `https://www.youtube.com/@SAFACBueatown`; optional `VITE_YOUTUBE_URL` override |
+| **Instagram URL**         | Full profile URL                                                               | Contact page, footer                                                                         |
+| **TikTok URL**            | Full profile URL                                                               | **Supplied:** `https://www.tiktok.com/@safac101`; optional `VITE_TIKTOK_URL` override        |
+| **Custom domain**         | Domain name, if you own one                                                    | Canonical URLs, OG tags, sitemap                                                             |
+| **GitHub ownership**      | Should the repository stay under `BebsYanski` or move to a choir organisation? | Long-term maintenance and access                                                             |
+| **Maintainer access**     | Who should have admin/write access                                             | Continuity if the current maintainer is unavailable                                          |
 
 **How configuration is applied:** these values are build-time variables. They are
 entered under **GitHub → Settings → Secrets and variables → Actions →
@@ -601,7 +602,7 @@ remaining items unblock a credible launch:
 | 1   | Code, pages, tests, CI and deployment                   | Maintainer             | Done                 |
 | 2   | Constitution published and summarised                   | Maintainer             | Done                 |
 | 3   | Privacy notice written                                  | Maintainer             | Done                 |
-| 4   | Official logo supplied and installed                    | **Choir**              | Waiting              |
+| 4   | Official logo supplied and installed                    | **Choir**              | Done (29 Dec 2026)   |
 | 5   | Email / phone / WhatsApp supplied and configured        | **Choir**              | Waiting              |
 | 6   | Form endpoint created and configured                    | **Choir + maintainer** | Waiting              |
 | 7   | Official photographs supplied, optimised and installed  | **Choir + maintainer** | Done (29 Dec 2026)   |
@@ -628,7 +629,7 @@ Please answer these directly; each has a default if you have no preference:
 3. **Inbox owner:** Who will monitor and answer inquiries, and within what time?
 4. **Photo and video consent:** Who can confirm written permission for the
    identifiable members in the photos and videos already supplied?
-5. **Logo:** Do you have an official vector logo?
+5. **Logo:** The supplied JPEG has been installed as a transparent WebP; do you also have an official vector or higher-resolution original?
 6. **Events:** Are there any dates to announce now?
 7. **Officers:** Should current officer names be published?
 8. **History:** Should the founding year and history be published? If so, send

@@ -157,8 +157,9 @@ the menu still opens and closes.
 Build with every `VITE_*` value empty.
 
 **Expected:** contact rows show “to be added”; WhatsApp explains the missing
-number; the map offers a search link; the emblem shows the monogram; nothing
-crashes.
+number; the map offers a search link; the bundled official emblem still shows;
+Facebook and Instagram show placeholders; YouTube and TikTok keep their supplied
+defaults; nothing crashes.
 
 ### MT-11 — Keyboard sweep
 

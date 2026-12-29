@@ -245,6 +245,27 @@ Encoded H.264 High (level 3.1) + AAC LC 128 kbps, 960×540, 25 fps, `+faststart`
 
 ---
 
+## 4a. Official emblem
+
+| Output file                                     | Source in `media-source/`                      | Size (px) |  Bytes | Usage                      |
+| ----------------------------------------------- | ---------------------------------------------- | --------- | -----: | -------------------------- |
+| `src/assets/images/safac-emblem.webp` (no EXIF) | `Logo/safac-logo-original.jpeg` (323×269 JPEG) | 323×269   | 34,460 | Header, footer, About, 404 |
+
+The supplied JPEG's dark corners outside the badge were made transparent so the
+emblem sits cleanly on the ivory and navy surfaces; the artwork inside the badge
+is unchanged.
+
+## 4b. Supplied social profiles and playlist
+
+| Label                     | URL                                                                        | Usage                  |
+| ------------------------- | -------------------------------------------------------------------------- | ---------------------- |
+| YouTube channel           | `https://www.youtube.com/@SAFACBueatown`                                   | Footer, Contact, Music |
+| TikTok profile            | `https://www.tiktok.com/@safac101`                                         | Footer, Contact        |
+| 10th Anniversary playlist | `https://www.youtube.com/playlist?list=PLhgfGRQ99oNViniehkqmzb8rZQBCdTuxZ` | Music                  |
+
+All three are external links (no embedded third-party players). Only the
+supplied descriptions are used; no track list, credits or dates were invented.
+
 ## 5. Verification
 
 - `media-source/` is in `.gitignore`; no raw uploads are tracked or copied into `dist/`.

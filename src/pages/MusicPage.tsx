@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Music2, Search, X } from 'lucide-react'
+import { ArrowUpRight, FileText, Music2, Search, X, Youtube } from 'lucide-react'
 import { useDeferredValue, useMemo, useState } from 'react'
 
 import { Button } from '../components/ui/Button'
@@ -6,7 +6,7 @@ import { PageHero } from '../components/ui/PageHero'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { IMG } from '../content/images'
 import { AUDIO_TRACK, SHEET_MUSIC_IMAGE, SONGS } from '../content/songs'
-import { assetUrl } from '../content/site'
+import { CONTACT, YOUTUBE_HANDLE, YOUTUBE_PLAYLIST, assetUrl } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { filterSongs, formatDuration, formatFileSize } from '../lib/media'
 
@@ -16,7 +16,7 @@ export function MusicPage() {
   useDocumentMeta({
     title: 'Music Library',
     description:
-      'Browse sheet music, songbooks and an audio recording shared with St. Francis of Assisi Choir (SAFAC), Buea Town.',
+      'Browse sheet music, songbooks, an audio recording and a YouTube playlist shared with St. Francis of Assisi Choir (SAFAC), Buea Town.',
     path: '/music',
   })
 
@@ -113,6 +113,28 @@ export function MusicPage() {
                 View sheet music image <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-6 rounded-sm border border-line bg-ivory-50 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm text-gold-700">
+              <Youtube size={16} aria-hidden="true" /> On YouTube
+            </p>
+            <h2 className="mt-2 font-serif text-3xl leading-tight font-semibold text-navy-900">
+              {YOUTUBE_PLAYLIST.title}
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              Choir song renditions from the choir’s 10th anniversary, shared on its YouTube channel ({YOUTUBE_HANDLE}).
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button href={YOUTUBE_PLAYLIST.url}>
+              Open playlist <ArrowUpRight size={16} aria-hidden="true" />
+            </Button>
+            <Button variant="outline-dark" href={CONTACT.youtube}>
+              YouTube channel
+            </Button>
           </div>
         </div>
       </section>

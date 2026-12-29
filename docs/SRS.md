@@ -133,8 +133,9 @@ navigable with no server. Forms degrade through three explicitly labelled modes
 - JavaScript enabled. A `<noscript>` message points to the Constitution PDF.
 - Viewports from 280 px to 2560 px; touch and keyboard input.
 - Hosted as static files on GitHub Pages (or any static host).
-- Optional environment variables provide contact details, logo, map and form
-  endpoint at build time.
+- Optional environment variables provide contact details, a logo override, map
+  and form endpoint at build time; the supplied emblem, YouTube channel and
+  TikTok profile are bundled defaults.
 
 ### 2.5 Design and implementation constraints
 
@@ -152,9 +153,9 @@ navigable with no server. Forms degrade through three explicitly labelled modes
   curated into published outputs. AI-generated illustrative placeholders and
   their on-page disclosures have been removed; captions and alt text describe
   only what is visible and never identify members.
-- **C-7:** Contact details, the emblem, event dates, officer names and founding
-  year are supplied by the choir or omitted; engineering must not fill them with
-  guesses.
+- **C-7:** Contact details, event dates, officer names and founding year are
+  supplied by the choir or omitted; engineering must not fill them with guesses.
+  The supplied emblem and social profiles are used as provided.
 - **C-8:** Only curated, optimised media outputs are committed and built. Raw
   uploads stay outside Git in `media-source/`; private/unrelated documents and
   media whose relation to SAFAC is unverified (the Talk with Doctor Wantim Mabel
@@ -790,14 +791,15 @@ A release is acceptable when:
 | Variable               | Required | Effect when empty                                       |
 | ---------------------- | -------- | ------------------------------------------------------- |
 | `VITE_SITE_URL`        | No       | Falls back to the deployed origin                       |
-| `VITE_LOGO_URL`        | No       | Placeholder roundel                                     |
+| `VITE_LOGO_URL`        | No       | Uses bundled official emblem                            |
 | `VITE_FORM_ENDPOINT`   | No       | Email or local fallback                                 |
 | `VITE_CONTACT_EMAIL`   | No       | Email rows show placeholders; mail fallback unavailable |
 | `VITE_CONTACT_PHONE`   | No       | Phone row shows placeholder                             |
 | `VITE_WHATSAPP_NUMBER` | No       | WhatsApp card shows explanation                         |
 | `VITE_FACEBOOK_URL`    | No       | Dashed social placeholder                               |
-| `VITE_YOUTUBE_URL`     | No       | Dashed social placeholder                               |
+| `VITE_YOUTUBE_URL`     | No       | Defaults to `@SAFACBueatown` channel                    |
 | `VITE_INSTAGRAM_URL`   | No       | Dashed social placeholder                               |
+| `VITE_TIKTOK_URL`      | No       | Defaults to `@safac101` profile                         |
 | `VITE_MAPS_EMBED_URL`  | No       | Maps search fallback                                    |
 
 ### 12.3 Content source map

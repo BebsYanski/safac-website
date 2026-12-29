@@ -7,15 +7,17 @@ import { Notice } from '../components/ui/Notice'
 import { Placeholder } from '../components/ui/Placeholder'
 import { RehearsalNote } from '../components/ui/RehearsalNote'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { CONTACT, FORM_ENDPOINT, SITE, whatsappHref } from '../content/site'
+import { CONTACT, FORM_ENDPOINT, SITE, TIKTOK_HANDLE, YOUTUBE_HANDLE, whatsappHref } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { TikTokIcon } from '../components/ui/SocialIcons'
 
 const MAPS_SEARCH = 'https://www.google.com/maps/search/?api=1&query=St.+Anthony+of+Padua+Parish+Buea+Town+Cameroon'
 
 const socialLinks = [
   { label: 'Facebook', href: CONTACT.facebook, Icon: Facebook },
-  { label: 'YouTube', href: CONTACT.youtube, Icon: Youtube },
+  { label: 'YouTube', href: CONTACT.youtube, Icon: Youtube, handle: YOUTUBE_HANDLE },
   { label: 'Instagram', href: CONTACT.instagram, Icon: Instagram },
+  { label: 'TikTok', href: CONTACT.tiktok, Icon: TikTokIcon, handle: TIKTOK_HANDLE },
 ]
 
 function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
@@ -104,7 +106,7 @@ export function ContactPage() {
               </Row>
               <Row icon={<Facebook size={17} aria-hidden="true" />} label="Social media">
                 <span className="flex flex-wrap gap-2">
-                  {socialLinks.map(({ label, href, Icon }) =>
+                  {socialLinks.map(({ label, href, Icon, handle }) =>
                     href ? (
                       <a
                         key={label}
@@ -114,6 +116,7 @@ export function ContactPage() {
                         className="text-link inline-flex items-center gap-1.5"
                       >
                         <Icon size={14} aria-hidden="true" /> {label}
+                        {handle ? <span className="text-muted"> {handle}</span> : null}
                       </a>
                     ) : (
                       <Placeholder key={label}>{label} — to be added</Placeholder>

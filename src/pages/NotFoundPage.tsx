@@ -14,7 +14,7 @@ export function NotFoundPage() {
 
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-5 py-20 text-center sm:px-8">
-      <Emblem size={72} tone="dark" />
+      <Emblem size={72} />
       <p className="mt-8 text-sm font-medium tracking-[0.2em] text-gold-700 uppercase">404</p>
       <h1 className="mt-3 font-serif text-5xl font-semibold text-navy-900 sm:text-6xl">
         This page is not in the programme.

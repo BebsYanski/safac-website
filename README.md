@@ -14,11 +14,12 @@ get in touch — without a server, a database or a paid platform.
 [![CI](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml)
 [![Deploy](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml)
 
-**Project status:** live preview with supplied photographs, videos, an audio
-recording and a 165-title music library integrated. Contact channels, the
-official logo, form delivery and written media-consent confirmation are still
-needed from the choir. See [`docs/PROGRESS.md`](docs/PROGRESS.md) for the full
-handover and asset request.
+**Project status:** live preview with supplied photographs, videos, audio, the
+official emblem, linked YouTube/TikTok profiles, a 10th-anniversary YouTube
+playlist and a 165-title music library integrated. Contact channels,
+Facebook/Instagram profiles, form delivery and written media-consent
+confirmation are still needed from the choir. See
+[`docs/PROGRESS.md`](docs/PROGRESS.md) for the full handover and asset request.
 
 ---
 
@@ -36,7 +37,11 @@ handover and asset request.
   click-to-play clips with native controls and posters. Events keep honest
   empty states when nothing is announced.
 - **Music Library** at `/music`: searchable A–Z catalogue of 165 sheet-music
-  and songbook PDFs, a 1:47 audio recording and a sheet-music image.
+  and songbook PDFs, a 1:47 audio recording, a sheet-music image and a link to
+  the choir’s 10th-anniversary YouTube playlist.
+- **Official emblem and social profiles**: the supplied choir emblem is bundled
+  in the header, footer, About and 404 pages; YouTube (`@SAFACBueatown`) and
+  TikTok (`@safac101`) are linked in the footer and Contact page.
 - **Self-hosted assets**: fonts, WebP imagery, MP4 video, MP3 audio and PDFs
   ship with the site; no runtime font, media or image CDN.
 - **Accessible by design**: skip link, landmarks, focus management, reduced
@@ -94,7 +99,7 @@ npm run preview      # http://localhost:4173
 
 ```text
 src/
-├── assets/images/     # self-hosted WebP imagery
+├── assets/images/     # self-hosted WebP photographs + official emblem
 ├── components/
 │   ├── events/        # upcoming events list
 │   ├── forms/         # fields, notices, the three inquiry forms
@@ -106,12 +111,12 @@ src/
 ├── hooks/             # inquiry form state, document meta, scroll lock
 ├── lib/               # validation, event dates, submission, song search/formatting
 ├── pages/             # one component per route
+│   ├── styles/index.css # Tailwind 4 theme + base styles
+│   ├── App.tsx          # route table
+│   └── main.tsx         # fonts, router, root render
 public/
-├── media/             # self-hosted songs, audio and video (+ poster images)
-└── documents/         # published Constitution PDF
-├── styles/index.css   # Tailwind 4 theme + base styles
-├── App.tsx            # route table
-└── main.tsx           # fonts, router, root render
+├── media/               # self-hosted songs, audio and video (+ poster images)
+└── documents/           # published Constitution PDF
 ```
 
 Content is deliberately separated from presentation: components never contain
@@ -124,16 +129,16 @@ fees, dates, names or policy. See `docs/ARCHITECTURE.md` §6.
 All values are optional and read at build time. Missing values produce visible
 placeholders, never invented data.
 
-| Variable                                                      | Purpose                                                       |
-| ------------------------------------------------------------- | ------------------------------------------------------------- |
-| `VITE_SITE_URL`                                               | Canonical public URL for canonical links, OG tags and sitemap |
-| `VITE_LOGO_URL`                                               | Official emblem; falls back to a monogram                     |
-| `VITE_FORM_ENDPOINT`                                          | JSON `POST` endpoint for inquiries                            |
-| `VITE_CONTACT_EMAIL`                                          | Email row and `mailto:` fallback                              |
-| `VITE_CONTACT_PHONE`                                          | Phone row                                                     |
-| `VITE_WHATSAPP_NUMBER`                                        | WhatsApp card and form fallbacks (digits only)                |
-| `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL`, `VITE_INSTAGRAM_URL` | Social rows                                                   |
-| `VITE_MAPS_EMBED_URL`                                         | Map embed; falls back to a Google Maps search link            |
+| Variable                                                                         | Purpose                                                                                       |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `VITE_SITE_URL`                                                                  | Canonical public URL for canonical links, OG tags and sitemap                                 |
+| `VITE_LOGO_URL`                                                                  | Optional emblem override; the supplied emblem is bundled                                      |
+| `VITE_FORM_ENDPOINT`                                                             | JSON `POST` endpoint for inquiries                                                            |
+| `VITE_CONTACT_EMAIL`                                                             | Email row and `mailto:` fallback                                                              |
+| `VITE_CONTACT_PHONE`                                                             | Phone row                                                                                     |
+| `VITE_WHATSAPP_NUMBER`                                                           | WhatsApp card and form fallbacks (digits only)                                                |
+| `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL`, `VITE_INSTAGRAM_URL`, `VITE_TIKTOK_URL` | Social rows; YouTube (`@SAFACBueatown`) and TikTok (`@safac101`) default to supplied profiles |
+| `VITE_MAPS_EMBED_URL`                                                            | Map embed; falls back to a Google Maps search link                                            |
 
 `VITE_*` values are compiled into the public bundle. **Never put secrets there.**
 
@@ -166,16 +171,20 @@ during the rebuild; the changes are listed in `docs/AUDIT.md` §3.
 Officer names, the founding year, membership counts and event dates are **not**
 published because the choir has not supplied verified values.
 
-### Photographs and media
+### Photographs, emblem and media
 
 The nine AI-generated placeholders from the original design have been removed.
 `src/assets/images/` now holds 23 WebP photographs optimised from the media
-supplied by the choir (22 gallery photos plus a dedicated hero image), and the
-social sharing image is built from a real choir photograph. The Events page
-embeds three short clips from the Christmas uniform launch footage; `/music`
-publishes 165 deduplicated song PDFs, one audio recording and one sheet-music
-image. Alt text and captions describe only what is visible and never identify
-members.
+supplied by the choir (22 gallery photos plus a dedicated hero image) and the
+official choir emblem (`safac-emblem.webp`), converted from the supplied JPEG
+with the area outside the badge made transparent. The social sharing image is
+built from a real choir photograph. The Events page embeds three short clips
+from the Christmas uniform launch footage; `/music` publishes 165 deduplicated
+song PDFs, one audio recording, one sheet-music image and a link to the choir’s
+10th-anniversary YouTube playlist. Alt text and captions describe only what is
+visible and never identify members. YouTube (`@SAFACBueatown`) and TikTok
+(`@safac101`) are linked from the footer and Contact page; no third-party video
+is embedded.
 
 Raw uploads are kept outside Git in the gitignored `media-source/` folder; only
 the curated, optimised outputs under `src/assets/images/` and `public/media/`

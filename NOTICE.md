@@ -15,7 +15,8 @@ Town, and are **not** covered by the MIT licence:
 - The names “St. Francis of Assisi Choir”, “SAFAC” and associated marks.
 - The SAFAC Constitution (`public/documents/safac-constitution.pdf`,
   `docs/reference/safac-constitution.pdf`).
-- Any official emblem or logo supplied through `VITE_LOGO_URL`.
+- The official SAFAC emblem (`src/assets/images/safac-emblem.webp`) and any
+  alternative emblem supplied through `VITE_LOGO_URL`.
 - Any official photographs, recordings or documents supplied by the choir.
 - The descriptive content about the choir, its ministry, membership and
   governance.
@@ -24,10 +25,10 @@ They are included in this repository so the choir’s own website can be built
 and maintained. They may not be reused to represent another organisation or
 in a way that suggests endorsement.
 
-## Photographs, videos, audio and song files
+## Photographs, emblem, videos, audio and song files
 
-The photographs in `src/assets/images/`, the social sharing image, the video
-clips and posters in `public/media/videos/`, the recording in
+The photographs and official emblem in `src/assets/images/`, the social sharing
+image, the video clips and posters in `public/media/videos/`, the recording in
 `public/media/audio/` and the song files in `public/media/songs/` were supplied
 to the project for use on the choir’s website. They replaced the original
 AI-generated illustrative placeholders in December 2026.
@@ -45,6 +46,13 @@ choir before the site is actively promoted. Raw uploads are preserved locally in
 the gitignored `media-source/` folder and are not committed to the repository.
 Unrelated private documents and media whose connection to SAFAC could not be
 verified were excluded; the curation record is in `docs/CONTENT.md` §7.
+
+## External profiles and playlist
+
+Links to the choir’s YouTube channel (`@SAFACBueatown`), TikTok profile
+(`@safac101`) and YouTube playlist open on those third-party platforms and are
+governed by their terms. The site links to them without embedding third-party
+players or copying their content.
 
 ## Fonts
 

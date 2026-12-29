@@ -10,21 +10,21 @@ The Constitution is authoritative. See `docs/SRS.md` §2.5.
 
 ## 1. Where content lives
 
-| File                          | Contains                                                                                              | Edit when                        |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `src/content/site.ts`         | Name, parish, town, motto, salutation, navigation, contact configuration, fees, rehearsals, documents | Identity, contact or fee changes |
-| `src/content/home.ts`         | Identity threads, the five aims, activity tiles, Roman numerals                                       | Home page messaging              |
-| `src/content/about.ts`        | Mission, vision, values, identity rows, governance facts                                              | About page                       |
-| `src/content/officers.ts`     | The eleven Executive Committee offices and duties                                                     | Governance structure changes     |
-| `src/content/ministry.ts`     | Six ministries with points and images                                                                 | Ministry descriptions            |
-| `src/content/membership.ts`   | Membership categories, offers, five steps, commitments, FAQs                                          | Membership policy changes        |
-| `src/content/invite.ts`       | Occasions, terms, next steps                                                                          | Invitation policy changes        |
-| `src/content/events.ts`       | Event type and `EVENTS` array                                                                         | A date is announced              |
-| `src/content/gallery.ts`      | Gallery categories and `PHOTOS`                                                                       | New photographs                  |
-| `src/content/constitution.ts` | Key facts and 22 article summaries                                                                    | The Constitution is amended      |
-| `src/content/images.ts`       | Image imports and descriptive alt text                                                                | A photograph is replaced         |
-| `src/content/videos.ts`       | Video titles, descriptions, files, posters, durations                                                 | A clip is added or replaced      |
-| `src/content/songs.ts`        | Song PDF titles, files, page counts, sizes, audio track and sheet-music image                         | The music library changes        |
+| File                          | Contains                                                                                                                                 | Edit when                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `src/content/site.ts`         | Name, parish, town, motto, salutation, navigation, contact configuration, social profiles, YouTube playlist, fees, rehearsals, documents | Identity, contact, social or fee changes |
+| `src/content/home.ts`         | Identity threads, the five aims, activity tiles, Roman numerals                                                                          | Home page messaging                      |
+| `src/content/about.ts`        | Mission, vision, values, identity rows, governance facts                                                                                 | About page                               |
+| `src/content/officers.ts`     | The eleven Executive Committee offices and duties                                                                                        | Governance structure changes             |
+| `src/content/ministry.ts`     | Six ministries with points and images                                                                                                    | Ministry descriptions                    |
+| `src/content/membership.ts`   | Membership categories, offers, five steps, commitments, FAQs                                                                             | Membership policy changes                |
+| `src/content/invite.ts`       | Occasions, terms, next steps                                                                                                             | Invitation policy changes                |
+| `src/content/events.ts`       | Event type and `EVENTS` array                                                                                                            | A date is announced                      |
+| `src/content/gallery.ts`      | Gallery categories and `PHOTOS`                                                                                                          | New photographs                          |
+| `src/content/constitution.ts` | Key facts and 22 article summaries                                                                                                       | The Constitution is amended              |
+| `src/content/images.ts`       | Image imports and descriptive alt text                                                                                                   | A photograph is replaced                 |
+| `src/content/videos.ts`       | Video titles, descriptions, files, posters, durations                                                                                    | A clip is added or replaced              |
+| `src/content/songs.ts`        | Song PDF titles, files, page counts, sizes, audio track and sheet-music image                                                            | The music library changes                |
 
 Components never contain policy, fees, dates or names. If you find yourself
 typing “FCFA” inside a component, stop and move it to `site.ts`.
@@ -91,29 +91,30 @@ here and in `docs/PROGRESS.md`.
 The full asset request — contact details, documents, text and decisions still
 needed from the choir — is in [`docs/PROGRESS.md`](PROGRESS.md) §4.
 
-| #    | Item                       | Where it appears                                               | How to supply                                                                                | Launch blocker                   |
-| ---- | -------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------- |
-| P-1  | Official emblem            | Header, footer, About, 404 (`Emblem` falls back to a monogram) | `VITE_LOGO_URL`                                                                              | Yes                              |
-| P-2  | Email address              | Contact rows, mail fallback                                    | `VITE_CONTACT_EMAIL`                                                                         | Yes                              |
-| P-3  | Phone number               | Contact rows                                                   | `VITE_CONTACT_PHONE`                                                                         | Yes                              |
-| P-4  | WhatsApp number            | Contact card, form fallbacks                                   | `VITE_WHATSAPP_NUMBER` (digits only)                                                         | Recommended                      |
-| P-5  | Facebook URL               | Contact, footer                                                | `VITE_FACEBOOK_URL`                                                                          | No                               |
-| P-6  | YouTube URL                | Contact, footer                                                | `VITE_YOUTUBE_URL`                                                                           | No                               |
-| P-7  | Instagram URL              | Contact, footer                                                | `VITE_INSTAGRAM_URL`                                                                         | No                               |
-| P-8  | Map embed                  | Contact page                                                   | `VITE_MAPS_EMBED_URL`                                                                        | No                               |
-| P-9  | Form endpoint              | All three forms                                                | `VITE_FORM_ENDPOINT`                                                                         | Yes (or email)                   |
-| P-10 | Events                     | Home, Events                                                   | `src/content/events.ts`                                                                      | No                               |
-| P-11 | Official photographs       | Home, About, Ministry, Events, gallery                         | Supplied: 22 curated gallery photos + dedicated hero (23 WebP files in `src/assets/images/`) | Consent confirmation recommended |
-| P-12 | Officer names              | About (not rendered)                                           | `src/content/officers.ts` only if a verified list is supplied                                | No                               |
-| P-13 | Founding year              | Not rendered (`SITE.founded` is `null`)                        | `SITE.founded`                                                                               | No                               |
-| P-14 | Video recordings           | Events & Gallery video section                                 | Supplied: three excerpts from Christmas uniform launch footage (`src/content/videos.ts`)     | Consent confirmation recommended |
-| P-15 | Social handles beyond URLs | —                                                              | Not applicable                                                                               | No                               |
-| P-16 | Media consent and rights   | Not displayed; project records                                 | Written confirmation for identifiable members and for third-party song/recording rights      | Recommended before promotion     |
-| P-17 | Video captions/transcript  | Events & Gallery video note                                    | Supply text/transcript to add captions or update the note                                    | No                               |
+| #    | Item                       | Where it appears                        | How to supply                                                                                   | Launch blocker                   |
+| ---- | -------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------- |
+| P-1  | Official emblem            | Header, footer, About, 404              | Supplied and bundled (`src/assets/images/safac-emblem.webp`); `VITE_LOGO_URL` optional override | No — resolved                    |
+| P-2  | Email address              | Contact rows, mail fallback             | `VITE_CONTACT_EMAIL`                                                                            | Yes                              |
+| P-3  | Phone number               | Contact rows                            | `VITE_CONTACT_PHONE`                                                                            | Yes                              |
+| P-4  | WhatsApp number            | Contact card, form fallbacks            | `VITE_WHATSAPP_NUMBER` (digits only)                                                            | Recommended                      |
+| P-5  | Facebook URL               | Contact, footer                         | `VITE_FACEBOOK_URL`                                                                             | No                               |
+| P-6  | YouTube URL                | Contact, footer, Music                  | Default `https://www.youtube.com/@SAFACBueatown`; `VITE_YOUTUBE_URL` optional override          | No — resolved                    |
+| P-7  | Instagram URL              | Contact, footer                         | `VITE_INSTAGRAM_URL`                                                                            | No                               |
+| P-8  | Map embed                  | Contact page                            | `VITE_MAPS_EMBED_URL`                                                                           | No                               |
+| P-9  | Form endpoint              | All three forms                         | `VITE_FORM_ENDPOINT`                                                                            | Yes (or email)                   |
+| P-10 | Events                     | Home, Events                            | `src/content/events.ts`                                                                         | No                               |
+| P-11 | Official photographs       | Home, About, Ministry, Events, gallery  | Supplied: 22 curated gallery photos + dedicated hero (23 WebP files in `src/assets/images/`)    | Consent confirmation recommended |
+| P-12 | Officer names              | About (not rendered)                    | `src/content/officers.ts` only if a verified list is supplied                                   | No                               |
+| P-13 | Founding year              | Not rendered (`SITE.founded` is `null`) | `SITE.founded`                                                                                  | No                               |
+| P-14 | Video recordings           | Events & Gallery video section          | Supplied: three excerpts from Christmas uniform launch footage (`src/content/videos.ts`)        | Consent confirmation recommended |
+| P-15 | Social handles beyond URLs | —                                       | Not applicable                                                                                  | No                               |
+| P-16 | Media consent and rights   | Not displayed; project records          | Written confirmation for identifiable members and for third-party song/recording rights         | Recommended before promotion     |
+| P-17 | Video captions/transcript  | Events & Gallery video note             | Supply text/transcript to add captions or update the note                                       | No                               |
+| P-18 | TikTok profile             | Contact, footer                         | Default `https://www.tiktok.com/@safac101`; `VITE_TIKTOK_URL` optional override                 | No — resolved                    |
 
 Readiness for launch: the site is **media-rich and content-complete but not
-contact-complete**. At minimum P-1, P-2 or P-4, and P-9 (or P-2 for mail
-fallback) are needed before it should be promoted as a way to reach the choir.
+contact-complete**. At minimum P-2 or P-4, and P-9 (or P-2 for mail fallback)
+are needed before it should be promoted as a way to reach the choir.
 Media consent and rights confirmation (P-16) is recommended before active
 promotion; excluded media is listed in §7.
 
@@ -279,7 +280,31 @@ in [`docs/media-manifest.md`](media-manifest.md).
   unrelated or non-PDF items and should not be published; if the choir
   specifically wants any of them included, confirm ownership and intent first.
 
-### 7.5 Open confirmations
+### 7.5 Official emblem, social profiles and YouTube playlist
+
+- **Emblem:** the choir supplied `safac logo.jpeg` (323×269 JPEG). A copy is
+  preserved in `media-source/Logo/safac-logo-original.jpeg`; it is not published
+  raw. The badge was converted to `src/assets/images/safac-emblem.webp`
+  (323×269, 34,460 bytes) with the dark corners outside the badge made
+  transparent; the badge artwork itself is unchanged. It is used by `Emblem` in
+  the header, footer, About and 404 pages, replacing the generated monogram
+  placeholder. `VITE_LOGO_URL` can override it. The supplied raster is modest in
+  size; a vector or higher-resolution original would improve large-print quality
+  if one exists.
+- **Social profiles:** the supplied YouTube channel
+  <https://www.youtube.com/@SAFACBueatown> (`@SAFACBueatown`) and TikTok profile
+  <https://www.tiktok.com/@safac101> (`@safac101`) are defaults in
+  `src/content/site.ts` and appear in the footer and Contact page. They open in
+  a new tab with `rel="noreferrer noopener"`. Facebook and Instagram remain
+  honest “to be added” placeholders.
+- **YouTube playlist:** the supplied playlist
+  <https://www.youtube.com/playlist?list=PLhgfGRQ99oNViniehkqmzb8rZQBCdTuxZ>
+  is linked from `/music` as the “10th Anniversary playlist”, described only as
+  choir song renditions from the 10th anniversary on the choir’s YouTube channel.
+  Only an external link is used; no player is embedded and no track list,
+  credits or dates were invented.
+
+### 7.6 Open confirmations
 
 1. Written permission from the choir/photographers for identifiable members in
    the photographs and videos (guardian consent where anyone under 18 appears).

@@ -42,20 +42,30 @@ export const NAV: ReadonlyArray<{ key: PageKey; label: string; to: string }> = [
   { key: 'contact', label: 'Contact', to: '/contact' },
 ]
 
+export const YOUTUBE_HANDLE = '@SAFACBueatown'
+export const TIKTOK_HANDLE = '@safac101'
+
+export const YOUTUBE_PLAYLIST = {
+  title: '10th Anniversary playlist',
+  url: 'https://www.youtube.com/playlist?list=PLhgfGRQ99oNViniehkqmzb8rZQBCdTuxZ',
+} as const
+
 export const CONTACT = {
   email: envString(env.VITE_CONTACT_EMAIL),
   phone: envString(env.VITE_CONTACT_PHONE),
   whatsapp: envDigits(env.VITE_WHATSAPP_NUMBER),
   facebook: envString(env.VITE_FACEBOOK_URL),
-  youtube: envString(env.VITE_YOUTUBE_URL),
+  youtube: envString(env.VITE_YOUTUBE_URL) ?? `https://www.youtube.com/${YOUTUBE_HANDLE}`,
   instagram: envString(env.VITE_INSTAGRAM_URL),
+  tiktok: envString(env.VITE_TIKTOK_URL) ?? `https://www.tiktok.com/${TIKTOK_HANDLE}`,
   mapsEmbed: envString(env.VITE_MAPS_EMBED_URL),
 } as const
 
 export const SOCIALS = [
   { label: 'Facebook', href: CONTACT.facebook },
-  { label: 'YouTube', href: CONTACT.youtube },
+  { label: 'YouTube', href: CONTACT.youtube, handle: YOUTUBE_HANDLE },
   { label: 'Instagram', href: CONTACT.instagram },
+  { label: 'TikTok', href: CONTACT.tiktok, handle: TIKTOK_HANDLE },
 ] as const
 
 /** JSON POST target for all inquiry forms. `null` means no backend is connected. */
