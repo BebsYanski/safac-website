@@ -192,19 +192,22 @@ states that the PDF is authoritative.
 ### MT-14 — Music Library, search and audio
 
 1. Open `/music` from the header, footer and home page.
-2. Confirm the page shows the audio player, sheet-music image and first 24 title
-   cards, with “165 PDF titles” and the A–Z status line.
+2. Confirm the page shows the featured Choir Anthem card (3:07 audio + two-page
+   PDF), the second audio player, sheet-music image and first 24 title cards,
+   with “166 PDF titles” and the A–Z status line.
 3. Click “Show 24 more” and confirm 48 cards.
 4. Search `sanctus`; search `popes gloria`; search `zzzz nomatch`; clear search.
-5. Open any PDF card with keyboard and mouse.
-6. Play/pause the audio and use its download link.
+5. Open the anthem PDF and any PDF card with keyboard and mouse.
+6. Play/pause both audio players and use their download links.
 
 **Expected:** show-more adds 24 cards; `sanctus` returns 12 results and the
 `aria-live` status announces the count; `popes gloria` matches
 “Pope's Mass - Gloria” despite case/apostrophe; no-match shows the empty state;
 clearing restores all titles and initial 24 cards; PDF links open in a new tab
-with `rel="noreferrer noopener"` and return `application/pdf`; the audio loads
-with `preload="metadata"`, shows 1:47, plays, and downloads. No console errors.
+with `rel="noreferrer noopener"` and return `application/pdf`; the anthem MP3
+shows 3:07 and the collection MP3 shows 1:47, both load with
+`preload="metadata"`, play, and download; the anthem PDF opens as a two-page
+`application/pdf`. No console errors.
 
 ### MT-15 — Video gallery
 
@@ -222,7 +225,7 @@ without horizontal overflow. The withheld Doctor Wantim Mabel footage is absent.
 ### MT-16 — Media integrity and exclusions
 
 1. Run `npm run build`.
-2. Check that all 165 PDFs, 1 MP3, 3 MP4s and 3 WebP posters referenced in
+2. Check that all 166 PDFs, 2 MP3s, 3 MP4s and 3 WebP posters referenced in
    `src/content/` exist under `dist/media/`.
 3. Check that `media-source/` is untracked (`git check-ignore media-source`).
 4. Confirm excluded items (Company-Rules, Daniella assessment, Almanack,
@@ -262,8 +265,8 @@ dist/robots.txt            # contains the absolute sitemap URL
 dist/documents/safac-constitution.pdf
 dist/og-image.jpg
 dist/site.webmanifest
-dist/media/songs/          # 165 PDFs + i-believe-in-god-sheet.webp
-dist/media/audio/          # seigneur-de-la-danse.mp3
+dist/media/songs/          # 166 PDFs + i-believe-in-god-sheet.webp
+dist/media/audio/          # seigneur-de-la-danse.mp3, safac-buea-anthem.mp3
 dist/media/videos/         # 3 MP4s + 3 WebP posters
 ```
 

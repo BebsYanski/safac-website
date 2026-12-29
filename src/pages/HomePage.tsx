@@ -215,7 +215,7 @@ export function HomePage() {
             <SectionHeading
               kicker="Music library"
               title="Songs from our choir."
-              intro={`Browse ${SONGS.length} sheet-music PDFs, songbooks and an audio recording shared with the choir.`}
+              intro={`Browse ${SONGS.length} sheet-music PDFs, songbooks and recordings shared with the choir, including the SAFAC Buea Anthem.`}
             />
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

@@ -258,8 +258,10 @@ supplied by the choir:
 - **23 WebP photographs** in `src/assets/images/` (22 gallery photos across four
   categories plus a dedicated hero image), optimised from supplied originals.
 - **3 short self-hosted MP4 clips** on Events & Gallery, with WebP posters.
-- **1 audio recording** and **1 sheet-music image** on the Music page, alongside
-  the searchable PDF library.
+- **2 audio recordings** (`Seigneur de la Danse` and the SAFAC Buea Anthem) and
+  **1 sheet-music image** on the Music page, plus a featured Choir Anthem card
+  with its 3:07 recording and two-page PDF, alongside the searchable 166-title
+  PDF library.
 
 There is no on-page illustrative-image disclosure because no illustrative image
 remains. Written consent/rights confirmation is tracked in `docs/CONTENT.md` §7.

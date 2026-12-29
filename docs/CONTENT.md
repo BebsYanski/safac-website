@@ -24,7 +24,7 @@ The Constitution is authoritative. See `docs/SRS.md` §2.5.
 | `src/content/constitution.ts` | Key facts and 22 article summaries                                                                                                       | The Constitution is amended              |
 | `src/content/images.ts`       | Image imports and descriptive alt text                                                                                                   | A photograph is replaced                 |
 | `src/content/videos.ts`       | Video titles, descriptions, files, posters, durations                                                                                    | A clip is added or replaced              |
-| `src/content/songs.ts`        | Song PDF titles, files, page counts, sizes, audio track and sheet-music image                                                            | The music library changes                |
+| `src/content/songs.ts`        | Song/anthem PDF titles, files, page counts, sizes, audio tracks, anthem data and sheet-music image                                       | The music library changes                |
 
 Components never contain policy, fees, dates or names. If you find yourself
 typing “FCFA” inside a component, stop and move it to `site.ts`.
@@ -33,28 +33,28 @@ typing “FCFA” inside a component, stop and move it to `site.ts`.
 
 ## 2. Content source map
 
-| Claim                                                         | Source                           | Notes                                                                                                                        |
-| ------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Official name, abbreviation                                   | Constitution Articles I–II       | “St. Francis of Assisi Choir”, “SAFAC”                                                                                       |
-| Motto                                                         | Constitution Article II          | Peace, Goodness, Fraternity                                                                                                  |
-| Salutation                                                    | Constitution Article II          | “I will use my voice to praise the Lord”                                                                                     |
-| Five aims                                                     | Constitution Article III         | Reproduced in substance on Home, About and SRS                                                                               |
-| Membership categories, observation period, fees, alumni terms | Constitution Article IV          | 500 / 300 / 100 FCFA; alumni 5,000 FCFA; ≥1 month observation; distant members ≥5 activities/year                            |
-| Executive offices and duties                                  | Constitution Articles VI–VII     | Eleven offices; names not published                                                                                          |
-| Terms, elections, General Assembly, quorum                    | Articles V, VIII, IX             | Two years, December, three per year, 60% quorum                                                                              |
-| Rehearsal days and times                                      | Constitution Article XXI         | Mondays 3 PM, Saturdays 4 PM, may change                                                                                     |
-| Invitation fee range, transport, free occasions               | Articles XVIII–XIX               | 35,000–50,000 FCFA; transport extra outside Buea Deanery                                                                     |
-| Constitution review cycle                                     | Article XXII                     | Every two years                                                                                                              |
-| Parish and town                                               | Supplied with the design         | St. Anthony of Padua Parish, Buea Town                                                                                       |
-| Ministry descriptions                                         | Approved design copy             | Consistent with Article III aims                                                                                             |
-| Values, identity threads                                      | Editorial                        | Derived from the aims and motto                                                                                              |
-| Vision statement                                              | Editorial                        | **Labelled on-page** as an aspirational reading, not constitutional wording                                                  |
-| Events                                                        | `EVENTS` (currently empty)       | Must be supplied by the choir                                                                                                |
-| Photographs                                                   | Supplied by the choir (Dec 2026) | Real SAFAC imagery, curated to 23 WebP files; captions describe only what is visible; consent confirmation still recommended |
-| Videos                                                        | Supplied by the choir (Dec 2026) | Three excerpts from the Christmas uniform launch footage; neutral titles/descriptions; no transcript supplied                |
-| Audio recording                                               | Supplied song collection         | `Seigneur de la Danse` (1:47, MP3); no credits or dates invented                                                             |
-| Sheet music and songbook PDFs                                 | Supplied song collection         | 165 deduplicated files; titles derived from supplied filenames; private/unrelated files excluded                             |
-| Sheet-music image                                             | Supplied song collection         | `I Believe in God` (visible text: By Tony Dieme, Key E, 4/4 Allegretto)                                                      |
+| Claim                                                         | Source                                | Notes                                                                                                                                             |
+| ------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Official name, abbreviation                                   | Constitution Articles I–II            | “St. Francis of Assisi Choir”, “SAFAC”                                                                                                            |
+| Motto                                                         | Constitution Article II               | Peace, Goodness, Fraternity                                                                                                                       |
+| Salutation                                                    | Constitution Article II               | “I will use my voice to praise the Lord”                                                                                                          |
+| Five aims                                                     | Constitution Article III              | Reproduced in substance on Home, About and SRS                                                                                                    |
+| Membership categories, observation period, fees, alumni terms | Constitution Article IV               | 500 / 300 / 100 FCFA; alumni 5,000 FCFA; ≥1 month observation; distant members ≥5 activities/year                                                 |
+| Executive offices and duties                                  | Constitution Articles VI–VII          | Eleven offices; names not published                                                                                                               |
+| Terms, elections, General Assembly, quorum                    | Articles V, VIII, IX                  | Two years, December, three per year, 60% quorum                                                                                                   |
+| Rehearsal days and times                                      | Constitution Article XXI              | Mondays 3 PM, Saturdays 4 PM, may change                                                                                                          |
+| Invitation fee range, transport, free occasions               | Articles XVIII–XIX                    | 35,000–50,000 FCFA; transport extra outside Buea Deanery                                                                                          |
+| Constitution review cycle                                     | Article XXII                          | Every two years                                                                                                                                   |
+| Parish and town                                               | Supplied with the design              | St. Anthony of Padua Parish, Buea Town                                                                                                            |
+| Ministry descriptions                                         | Approved design copy                  | Consistent with Article III aims                                                                                                                  |
+| Values, identity threads                                      | Editorial                             | Derived from the aims and motto                                                                                                                   |
+| Vision statement                                              | Editorial                             | **Labelled on-page** as an aspirational reading, not constitutional wording                                                                       |
+| Events                                                        | `EVENTS` (currently empty)            | Must be supplied by the choir                                                                                                                     |
+| Photographs                                                   | Supplied by the choir (Dec 2026)      | Real SAFAC imagery, curated to 23 WebP files; captions describe only what is visible; consent confirmation still recommended                      |
+| Videos                                                        | Supplied by the choir (Dec 2026)      | Three excerpts from the Christmas uniform launch footage; neutral titles/descriptions; no transcript supplied                                     |
+| Audio recordings                                              | Supplied by the choir/song collection | `Seigneur de la Danse` (1:47, MP3); `We See God's love in All we Do` (SAFAC Buea Anthem, 3:07, MP3). No unprinted credits or dates invented       |
+| Sheet music and songbook PDFs                                 | Supplied by the choir/song collection | 166 deduplicated files (165 collection titles + the anthem sheet); titles from supplied filenames/visible sheet; private/unrelated files excluded |
+| Sheet-music image                                             | Supplied song collection              | `I Believe in God` (visible text: By Tony Dieme, Key E, 4/4 Allegretto)                                                                           |
 
 If a future change to the Constitution conflicts with this table, the
 Constitution wins and this table is updated in the same pull request.
@@ -243,13 +243,25 @@ in [`docs/media-manifest.md`](media-manifest.md).
   medical/emergency-advice context is unclear. They remain in `media-source/`
   pending guidance from the choir.
 
-### 7.3 Audio and sheet-music image
+### 7.3 Audio, anthem and sheet-music image
 
 - `Seigneur de la Danse.mp3` copied unchanged to
   `public/media/audio/seigneur-de-la-danse.mp3` (1.7 MB): 107.3 s (shown as
   1:47), 128 kbps, 44.1 kHz mono. The file had no title/artist tags, so the
   title comes from the filename and no composer, performer, event or date is
   claimed.
+- **SAFAC Buea Anthem (added 29 December 2026):**
+  - `media-source/safac-anthem/We see God's love in all we do ｜ St. Francis of
+Assisi Choir🪺 ⧸ Choir Anthem-Ka-iacInabM.mp3` copied unchanged to
+    `public/media/audio/safac-buea-anthem.mp3` (2.9 MB): 187.3 s (shown as 3:07),
+    126 kbps, 48 kHz stereo; no title/artist tags existed.
+  - `media-source/safac-anthem/SAFAC Anthem.pdf` copied unchanged to
+    `public/media/songs/safac-buea-anthem.pdf` (936,379 bytes, 2 pages, scanned
+    with CamScanner). The visible sheet header reads “We See God's love in All
+    we Do (SAFAC BUEA Anthem)”, “Lyrics: SAFAC”, “Music: Asong F. Zisuh”, “Key F
+    4/4”. The page shows lyrics with sol-fa notation; no extra credits or dates
+    were added to the site. The PDF and MP3 are featured together on `/music`
+    and the PDF is also listed in the searchable A–Z catalogue.
 - `WhatsApp Image 2026-12-28 at 4.53.52 PM.jpeg` converted to WebP as
   `public/media/songs/i-believe-in-god-sheet.webp`. Visible text: “I BELIEVE IN
   GOD”, “By Tony Dieme”, “Key E”, “time 4/4 Allegretto”. Published as supplied,
@@ -257,11 +269,13 @@ in [`docs/media-manifest.md`](media-manifest.md).
 
 ### 7.4 Song PDF library
 
-- **165 unique PDFs** published in `public/media/songs/` (167 MB total),
-  catalogued A–Z in `src/content/songs.ts`. Page counts were read with `pdfinfo`
-  and byte sizes from the published files. Titles are derived from the supplied
-  filenames; a small set of casing/spacing fixes were applied, but no composer,
-  date, event or attribution was added beyond what the filename contains.
+- **166 unique PDFs** published in `public/media/songs/` (about 168 MB total):
+  165 songbook/sheet titles from the collection plus the two-page SAFAC Buea
+  Anthem sheet, all catalogued A–Z in `src/content/songs.ts`. Page counts were
+  read with `pdfinfo` and byte sizes from the published files. Collection titles
+  are derived from the supplied filenames with a small set of casing/spacing
+  fixes; the anthem title/credits come from the visible sheet. No composer,
+  date, event or attribution was added beyond the source files.
 - **3 largest PDFs compressed** with Ghostscript `/ebook` after visual
   comparison showed acceptable legibility:
   - `sacred-masses-in.pdf` — 115 pages, 21 MB;

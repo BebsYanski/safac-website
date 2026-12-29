@@ -16,7 +16,8 @@ get in touch — without a server, a database or a paid platform.
 
 **Project status:** live preview with supplied photographs, videos, audio, the
 official emblem, linked YouTube/TikTok profiles, a 10th-anniversary YouTube
-playlist and a 165-title music library integrated. Contact channels,
+playlist, the SAFAC Buea Anthem (audio and sheet PDF) and a 166-title music
+library integrated. Contact channels,
 Facebook/Instagram profiles, form delivery and written media-consent
 confirmation are still needed from the choir. See
 [`docs/PROGRESS.md`](docs/PROGRESS.md) for the full handover and asset request.
@@ -44,9 +45,10 @@ A vector or higher-resolution emblem is optional. These items are tracked in
   SAFAC photos across four categories, keyboard-accessible lightbox, and three
   click-to-play clips with native controls and posters. Events keep honest
   empty states when nothing is announced.
-- **Music Library** at `/music`: searchable A–Z catalogue of 165 sheet-music
-  and songbook PDFs, a 1:47 audio recording, a sheet-music image and a link to
-  the choir’s 10th-anniversary YouTube playlist.
+- **Music Library** at `/music`: featured SAFAC Buea Anthem with a 3:07 audio
+  recording and two-page sheet PDF; searchable A–Z catalogue of 166 sheet-music
+  and songbook PDFs; a 1:47 audio recording (`Seigneur de la Danse`); a
+  sheet-music image and a link to the choir’s 10th-anniversary YouTube playlist.
 - **Official emblem and social profiles**: the supplied choir emblem is bundled
   in the header, footer, About and 404 pages; YouTube (`@SAFACBueatown`) and
   TikTok (`@safac101`) are linked in the footer and Contact page.
@@ -187,8 +189,9 @@ supplied by the choir (22 gallery photos plus a dedicated hero image) and the
 official choir emblem (`safac-emblem.webp`), converted from the supplied JPEG
 with the area outside the badge made transparent. The social sharing image is
 built from a real choir photograph. The Events page embeds three short clips
-from the Christmas uniform launch footage; `/music` publishes 165 deduplicated
-song PDFs, one audio recording, one sheet-music image and a link to the choir’s
+from the Christmas uniform launch footage; `/music` features the SAFAC Buea
+Anthem (audio and sheet PDF) and publishes 166 deduplicated song/anthem PDFs,
+two audio recordings, one sheet-music image and a link to the choir’s
 10th-anniversary YouTube playlist. Alt text and captions describe only what is
 visible and never identify members. YouTube (`@SAFACBueatown`) and TikTok
 (`@safac101`) are linked from the footer and Contact page; no third-party video

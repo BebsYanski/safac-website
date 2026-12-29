@@ -3,8 +3,9 @@
 - **Status:** Accepted
 - **Date:** 29 December 2026
 - **Deciders:** Maintainers
-- **Context:** The choir supplied photographs, videos, an audio recording, a
-  sheet-music image, 165+ song PDFs and archives (about 1 GB of raw uploads),
+- **Context:** The choir supplied photographs, videos, two audio recordings
+  (including the choir anthem), a sheet-music image, 166 song/anthem PDFs and
+  archives (about 1 GB of raw uploads),
   including private/unrelated documents and footage whose relation to SAFAC
   could not be verified. The site must publish the useful media without
   committing raw uploads, bloating the JS bundle, leaking private files or
@@ -29,9 +30,11 @@
    and an accessible label. No credits, dates or performers are added unless
    supplied.
 6. **Music library** metadata is compiled into `src/content/songs.ts`;
-   titles derive from supplied filenames with only light casing/spacing fixes.
-   The page renders 24 titles at a time and filters client-side on title with
-   `useDeferredValue`. PDF links open in a new tab with `rel="noreferrer noopener"`.
+   collection titles derive from supplied filenames with only light
+   casing/spacing fixes, while the choir anthem title and credits come from its
+   visible sheet. The page renders 24 titles at a time and filters client-side
+   on title with `useDeferredValue`. PDF links open in a new tab with
+   `rel="noreferrer noopener"`.
 7. **Exclusions:** private/unrelated documents, non-PDF items and the Talk with
    Doctor Wantim Mabel footage (unverified relation to SAFAC; unclear
    medical/emergency-advice context) are not published. The curation record is
@@ -76,7 +79,7 @@
 
 **Negative**
 
-- The repository grows by roughly 192 MB of media; future large collections
+- The repository grows by roughly 195 MiB of media; future large collections
   should consider external hosting.
 - Raw originals are gitignored and need a separate backup.
 - Media changes require a code/content update and redeploy.

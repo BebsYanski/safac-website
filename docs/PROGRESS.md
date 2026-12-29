@@ -5,8 +5,8 @@
 **Last updated:** 29 December 2026  
 **Repository:** <https://github.com/BebsYanski/safac-website>  
 **Live site:** <https://bebsyanski.github.io/safac-website/>  
-**Latest feature commit:** `1bc54e1` — official choir emblem, social profiles and 10th-anniversary playlist (29 Dec 2026)  
-**Deployment:** GitHub Pages; CI and deploy workflows passed for `1bc54e1`; live site verified 29 Dec 2026
+**Latest feature work:** choir anthem audio and PDF integrated (29 Dec 2026, see §2.15); previous feature commit `1bc54e1` — official choir emblem, social profiles and 10th-anniversary playlist  
+**Deployment:** GitHub Pages; CI and deploy workflows passed for `1bc54e1`; anthem integration verified locally before push (update after deploy check)
 
 This document records exactly what has been built, what has been verified, what
 remains, and what the choir must supply — pictures, video, audio, documents,
@@ -17,26 +17,27 @@ presence of SAFAC.
 
 ## 1. Status at a glance
 
-| Area                                          | Status                                                                                                   |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Design and engineering                        | Complete                                                                                                 |
-| All public pages and routes                   | Complete — ten routes including Music Library                                                            |
-| Constitution publication and summaries        | Complete                                                                                                 |
-| Documentation (SRS, architecture, ADRs, etc.) | Complete                                                                                                 |
-| Automated tests and CI                        | Complete                                                                                                 |
-| GitHub Pages deployment                       | Complete and verified                                                                                    |
-| Contact channels (email, phone, WhatsApp)     | **Waiting for the choir**                                                                                |
-| Form delivery endpoint                        | **Waiting for the choir**                                                                                |
-| Official emblem / logo                        | **Supplied and integrated** — transparent WebP emblem; optional `VITE_LOGO_URL` override                 |
-| Social profiles                               | **YouTube and TikTok linked** (`@SAFACBueatown`, `@safac101`); **waiting** for Facebook and Instagram    |
-| 10th-anniversary playlist                     | **Supplied and linked** from Music Library — external YouTube link only; no embed                        |
-| Official photographs                          | **Supplied and integrated** — 23 WebP files (22 gallery photos + hero); consent confirmation recommended |
-| Event dates                                   | **Waiting for the choir** — events list is intentionally empty                                           |
-| Officer names / founding year / history       | **Waiting for the choir** — intentionally omitted                                                        |
-| Video, audio and sheet music                  | **Supplied and integrated** — 3 clips, 1 recording, 1 sheet image, 165 PDFs                              |
-| Media consent and rights confirmation         | **Recommended before promotion** — pending choir confirmation (see §2.13)                                |
-| French translation                            | Not in v1 — could be added later                                                                         |
-| Custom domain                                 | Not configured — `github.io` URL currently                                                               |
+| Area                                          | Status                                                                                                      |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Design and engineering                        | Complete                                                                                                    |
+| All public pages and routes                   | Complete — ten routes including Music Library                                                               |
+| Constitution publication and summaries        | Complete                                                                                                    |
+| Documentation (SRS, architecture, ADRs, etc.) | Complete                                                                                                    |
+| Automated tests and CI                        | Complete                                                                                                    |
+| GitHub Pages deployment                       | Complete and verified                                                                                       |
+| Contact channels (email, phone, WhatsApp)     | **Waiting for the choir**                                                                                   |
+| Form delivery endpoint                        | **Waiting for the choir**                                                                                   |
+| Official emblem / logo                        | **Supplied and integrated** — transparent WebP emblem; optional `VITE_LOGO_URL` override                    |
+| Social profiles                               | **YouTube and TikTok linked** (`@SAFACBueatown`, `@safac101`); **waiting** for Facebook and Instagram       |
+| 10th-anniversary playlist                     | **Supplied and linked** from Music Library — external YouTube link only; no embed                           |
+| Official photographs                          | **Supplied and integrated** — 23 WebP files (22 gallery photos + hero); consent confirmation recommended    |
+| Event dates                                   | **Waiting for the choir** — events list is intentionally empty                                              |
+| Officer names / founding year / history       | **Waiting for the choir** — intentionally omitted                                                           |
+| Choir anthem                                  | **Supplied and integrated** — `We See God's love in All we Do` (3:07 MP3 + two-page PDF); featured on Music |
+| Video, audio and sheet music                  | **Supplied and integrated** — 3 clips, 2 recordings (incl. anthem), 1 sheet image, 166 PDFs                 |
+| Media consent and rights confirmation         | **Recommended before promotion** — pending choir confirmation (see §2.13)                                   |
+| French translation                            | Not in v1 — could be added later                                                                            |
+| Custom domain                                 | Not configured — `github.io` URL currently                                                                  |
 
 ---
 
@@ -64,6 +65,10 @@ presence of SAFAC.
   the official YouTube channel, TikTok profile and 10th-anniversary YouTube
   playlist; updated configuration, workflow, handover docs and manifest. See
   §2.14.
+- **29 December 2026 anthem pass:** added the supplied choir anthem recording
+  (`We See God's love in All we Do`) and two-page PDF sheet; featured both on
+  `/music`, added the PDF to the searchable catalogue (now 166 titles) and
+  updated documentation/manifest. See §2.15.
 - Recorded every finding and correction in `docs/AUDIT.md`.
 
 ### 2.2 Application
@@ -79,8 +84,8 @@ presence of SAFAC.
   returns focus to its trigger.
 - Self-hosted fonts (Cormorant Garamond + Inter via Fontsource). No Google Fonts
   request.
-- Self-hosted WebP imagery, MP4 video, MP3 audio and PDF song library. No image,
-  video or document CDN.
+- Self-hosted WebP imagery, MP4 video, MP3 audio and PDF song/anthem library. No
+  image, video or document CDN.
 - CSS transitions plus an IntersectionObserver reveal instead of `framer-motion`.
 - Per-route title, description, canonical, Open Graph and Twitter metadata.
 - Organization/MusicGroup structured data, favicon, PNG app icons, web manifest
@@ -88,18 +93,18 @@ presence of SAFAC.
 
 ### 2.3 Pages and features
 
-| Page                 | Delivered                                                                                                                                                                                                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home**             | Real hero photo, motto, welcome, four identity threads, five constitutional aims, six activity tiles, rehearsal card, event preview, gallery preview, Music Library promo, final call to action                                                                               |
-| **About**            | Identity table, mission, vision (labelled editorial), eight values, governance facts, eleven Executive Committee offices with duties, motto and salutation, parish section                                                                                                    |
-| **Our Ministry**     | Six ministries with anchor navigation, explanations, supporting points, rehearsal schedule and caveat                                                                                                                                                                         |
-| **Membership**       | Regular/distant/alumni categories, fees, alumni benefits and conditions, six benefits, five-step joining process, commitments, six FAQs, inquiry form                                                                                                                         |
-| **Events & Gallery** | Featured event area, upcoming list with honest empty state, four-category filterable gallery of 22 real photos, keyboard-accessible lightbox, video gallery with 3 self-hosted clips and posters                                                                              |
-| **Music Library**    | “Listen” audio card (`Seigneur de la Danse`, 1:47), sheet-music image (`I Believe in God`), 10th-anniversary YouTube playlist link and channel link, searchable A–Z catalogue of 165 song PDFs with result count, 24-per-page “Show more” pagination and accessible PDF links |
-| **Invite SAFAC**     | Five occasion types, fee range and determining factors, transport condition, free member/patron occasions, four-step process, invitation form                                                                                                                                 |
-| **Contact**          | WhatsApp card, phone/email/social rows (YouTube and TikTok linked, Facebook/Instagram placeholders), rehearsal schedule, contact form, map embed or search-link fallback, salutation                                                                                          |
-| **Constitution**     | Six key facts, PDF download/open, all 22 articles with summaries, authoritative-text disclaimer                                                                                                                                                                               |
-| **Privacy**          | Plain-language notice describing each form mode, storage, cookies, third parties and user choices                                                                                                                                                                             |
+| Page                 | Delivered                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home**             | Real hero photo, motto, welcome, four identity threads, five constitutional aims, six activity tiles, rehearsal card, event preview, gallery preview, Music Library promo, final call to action                                                                                                                                                                                                      |
+| **About**            | Identity table, mission, vision (labelled editorial), eight values, governance facts, eleven Executive Committee offices with duties, motto and salutation, parish section                                                                                                                                                                                                                           |
+| **Our Ministry**     | Six ministries with anchor navigation, explanations, supporting points, rehearsal schedule and caveat                                                                                                                                                                                                                                                                                                |
+| **Membership**       | Regular/distant/alumni categories, fees, alumni benefits and conditions, six benefits, five-step joining process, commitments, six FAQs, inquiry form                                                                                                                                                                                                                                                |
+| **Events & Gallery** | Featured event area, upcoming list with honest empty state, four-category filterable gallery of 22 real photos, keyboard-accessible lightbox, video gallery with 3 self-hosted clips and posters                                                                                                                                                                                                     |
+| **Music Library**    | Featured “Choir anthem” card (`We See God's love in All we Do`, 3:07 audio + two-page PDF, credits from sheet), “Listen” audio card (`Seigneur de la Danse`, 1:47), sheet-music image (`I Believe in God`), 10th-anniversary YouTube playlist link and channel link, searchable A–Z catalogue of 166 song/anthem PDFs with result count, 24-per-page “Show more” pagination and accessible PDF links |
+| **Invite SAFAC**     | Five occasion types, fee range and determining factors, transport condition, free member/patron occasions, four-step process, invitation form                                                                                                                                                                                                                                                        |
+| **Contact**          | WhatsApp card, phone/email/social rows (YouTube and TikTok linked, Facebook/Instagram placeholders), rehearsal schedule, contact form, map embed or search-link fallback, salutation                                                                                                                                                                                                                 |
+| **Constitution**     | Six key facts, PDF download/open, all 22 articles with summaries, authoritative-text disclaimer                                                                                                                                                                                                                                                                                                      |
+| **Privacy**          | Plain-language notice describing each form mode, storage, cookies, third parties and user choices                                                                                                                                                                                                                                                                                                    |
 
 ### 2.4 Content grounded in the Constitution
 
@@ -170,11 +175,12 @@ never lost. No screen claims delivery without backend confirmation.
 ### 2.8 Performance and security
 
 - No runtime third-party font, image, analytics or script requests.
-- Production output at 29 December 2026 build: **~104.5 KB gzipped JS**,
-  **~11.2 KB gzipped CSS**, **4.7 MB WebP photographs** (hashed under
-  `dist/assets/`) plus **~192 MB self-hosted media** in `dist/media/` (165 song
-  PDFs 167 MB, 3 videos + posters 23 MB, 1 MP3 1.7 MB, 1 sheet image). Media are
-  not fetched until opened/played; song cards are paginated 24 at a time.
+- Production output at 29 December 2026 build: **~105 KB gzipped JS**,
+  **~11.3 KB gzipped CSS**, **4.7 MB WebP photographs** (hashed under
+  `dist/assets/`) plus **~195 MB self-hosted media** in `dist/media/` (166
+  song/anthem PDFs 167 MiB, 3 videos + posters 23 MiB, 2 MP3s 4.5 MiB, 1 sheet
+  image). Media are not fetched until opened/played; song cards are paginated 24
+  at a time.
 - No secrets in the client; only public `VITE_*` configuration.
 - No `dangerouslySetInnerHTML`.
 - External links use `rel="noreferrer noopener"`.
@@ -214,9 +220,10 @@ never lost. No screen claims delivery without backend confirmation.
 - Gallery filter (“Anniversary Celebration” → 10 photos), lightbox open, arrow
   navigation, Escape close and focus return all work; no illustrative disclosure
   appears.
-- Music Library: 165 titles reported, first 24 cards, “Show more” → 48, search
+- Music Library: 166 titles reported, first 24 cards, “Show more” → 48, search
   `sanctus` → 12, `popes gloria` matches “Pope's Mass - Gloria”, no-match empty
-  state, clear resets to 24; audio plays (107.3 s) and sheet image loads.
+  state, clear resets to 24; choir anthem audio (187.3 s) and PDF (2 pages) and
+  collection audio (107.3 s) play/open; sheet image loads.
 - Video gallery: 3 MP4s with posters, native controls, `preload="metadata"`, no
   autoplay; all play with metadata 960×540 (30 s, 46 s, 30 s).
 - Empty membership form shows errors, focuses the first invalid field, and makes
@@ -279,13 +286,13 @@ optimised outputs are tracked. Full source-to-output mapping is in
 [`docs/media-manifest.md`](media-manifest.md); content rules are in
 [`docs/CONTENT.md`](CONTENT.md) §7.
 
-| Media             | Published                                                         | Notes                                                                                                                                               |
-| ----------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Photographs       | 23 WebP in `src/assets/images/` (22 gallery + hero); new OG image | Launch 8, Anniversary 10, Choir & Church 2, Greetings 2; from supplied uploads; alt/captions describe visible content only                          |
-| Videos            | 3 MP4 + 3 WebP posters in `public/media/videos/`                  | 30 s, 46 s, 30 s; 960×540 H.264/AAC faststart; native controls; metadata preload; no autoplay; no transcript supplied                               |
-| Audio             | 1 MP3 in `public/media/audio/`                                    | `Seigneur de la Danse`, 107.3 s (1:47), 128 kbps mono; copied unchanged; no title/artist tags existed                                               |
-| Sheet-music image | 1 WebP in `public/media/songs/`                                   | “I Believe in God” by Tony Dieme, Key E, 4/4 Allegretto                                                                                             |
-| Song PDFs         | 165 unique PDFs in `public/media/songs/` (167 MB)                 | Titles from supplied filenames; exact SHA-256 duplicates removed; 3 largest PDFs compressed with Ghostscript `/ebook` after visual legibility check |
+| Media             | Published                                                         | Notes                                                                                                                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Photographs       | 23 WebP in `src/assets/images/` (22 gallery + hero); new OG image | Launch 8, Anniversary 10, Choir & Church 2, Greetings 2; from supplied uploads; alt/captions describe visible content only                                                                                                                       |
+| Videos            | 3 MP4 + 3 WebP posters in `public/media/videos/`                  | 30 s, 46 s, 30 s; 960×540 H.264/AAC faststart; native controls; metadata preload; no autoplay; no transcript supplied                                                                                                                            |
+| Audio             | 2 MP3 in `public/media/audio/` (4.5 MiB)                          | `Seigneur de la Danse`, 107.3 s (1:47), 128 kbps mono; `We See God's love in All we Do` (SAFAC Buea Anthem), 187.3 s (3:07), 126 kbps stereo; copied unchanged; no title/artist tags existed                                                     |
+| Sheet-music image | 1 WebP in `public/media/songs/`                                   | “I Believe in God” by Tony Dieme, Key E, 4/4 Allegretto                                                                                                                                                                                          |
+| Song/anthem PDFs  | 166 unique PDFs in `public/media/songs/` (167 MiB)                | 165 collection PDFs with titles from filenames plus the two-page anthem sheet (title/credits from visible sheet); exact SHA-256 duplicates removed; 3 largest collection PDFs compressed with Ghostscript `/ebook` after visual legibility check |
 
 **Excluded from publication (kept only in `media-source/`):**
 
@@ -301,8 +308,9 @@ optimised outputs are tracked. Full source-to-output mapping is in
 
 **Outstanding confirmation:** written consent for identifiable people in the
 photos/videos (guardian consent for anyone under 18), rights confirmation for
-the sheet music and recording, and a decision on the withheld talk clips. Raw
-originals are gitignored and should be backed up separately.
+the sheet music and recordings (including the choir anthem), and a decision on
+the withheld talk clips. Raw originals are gitignored and should be backed up
+separately.
 
 ### 2.14 Official emblem, social profiles and anniversary playlist (29 December 2026)
 
@@ -338,6 +346,41 @@ originals are gitignored and should be backed up separately.
   dates, verified officers/history, and written consent/rights confirmation. A
   vector or higher-resolution logo would be optional polish only.
 
+### 2.15 Choir anthem audio and PDF (29 December 2026)
+
+- **Supplied files:** `media-source/safac-anthem/` contains the choir anthem
+  MP3 and a two-page scanned sheet PDF, both supplied directly by the user.
+  Both were copied unchanged to `public/media/audio/safac-buea-anthem.mp3`
+  (2,948,444 bytes) and `public/media/songs/safac-buea-anthem.pdf` (936,379
+  bytes); SHA-256 matches the originals and no raw upload was committed.
+- **What the files say:** the sheet header visibly reads “We See God's love in
+  All we Do (SAFAC BUEA Anthem)”, “Lyrics: SAFAC”, “Music: Asong F. Zisuh”,
+  “Key F 4/4”; the two pages contain lyrics with sol-fa notation. The MP3 has
+  no title/artist tags; `ffprobe` reports 187.3 s (displayed 3:07), 126 kbps,
+  48 kHz stereo. Those are the only credits/details shown on the site.
+- **Site integration:** `/music` now opens with a featured “Choir anthem” card
+  containing a native audio player (`preload="metadata"`, download link), the
+  title/credit line, and Open/Download buttons for the two-page PDF. The PDF was
+  also added to the searchable A–Z catalogue (now 166 titles, with `ANTHEM`
+  metadata in `src/content/songs.ts`). The Home Music Library promo mentions
+  the anthem. No third-party player is embedded and no lyrics/translation/date
+  were invented.
+- **Docs:** README, CHANGELOG, NOTICE, SRS, architecture, design system,
+  testing, content, audit, ADR-0009, this progress log and
+  `docs/media-manifest.md` were updated for 166 PDFs, 2 MP3s and anthem
+  provenance/credits.
+- **Verification:** format, lint, typecheck, 28 Vitest tests and production
+  build passed; browser QA verified the featured anthem audio/PDF (both
+  preload="metadata", 3:07/1:47 metadata, play/pause, download links, new-tab
+  PDF), the 166-title catalogue, search/pagination, all 166 PDF links, and
+  responsive layout across 280–2560 px. QA also caught and fixed a 280 px
+  Contact page overflow by letting social handle links wrap. CI and deployment
+  results are recorded after push in the workflow/handover history.
+- **Pending after this pass:** no new launch blocker was added. Rights
+  confirmation for the anthem recording and sheet remains part of B-9, and
+  confirming the handwritten credit spelling for publication is listed as R-9.
+  All other pending items remain in §3.1 and §3.2.
+
 ---
 
 ## 3. What remains
@@ -346,33 +389,34 @@ originals are gitignored and should be backed up separately.
 
 These are the items without which the site should not be promoted as an official
 contact channel. **Already resolved:** B-4 (official emblem supplied, converted
-to transparent WebP and installed); supplied photographs, videos, audio, sheet
-music and song PDFs; and the YouTube/TikTok profiles and 10th-anniversary
-playlist (see §2.14).
+to transparent WebP and installed); supplied photographs, videos, audio
+(including the choir anthem), sheet music and song PDFs; and the
+YouTube/TikTok profiles and 10th-anniversary playlist (see §2.14–§2.15).
 
-| #   | Item                                                  | Why it blocks launch                                                                                                                            | Current state                                               |
-| --- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| B-1 | Confirmed **email address**                           | Contact page and email fallback are empty                                                                                                       | Placeholder “to be added”                                   |
-| B-2 | Confirmed **phone / WhatsApp number**                 | Quickest contact route is missing                                                                                                               | WhatsApp card explains that no number is connected          |
-| B-3 | **Form delivery decision** (endpoint or email)        | Without it, forms only save on the visitor’s device                                                                                             | Manual fallback active                                      |
-| B-5 | **Written consent for published photos and videos**   | 23 photos and 3 clips are live from supplied files; explicit consent for identifiable people (guardian consent for minors) is still recommended | Supplied media integrated; consent confirmation pending     |
-| B-6 | **Approval to publish the Constitution**              | PDF and summaries are already public                                                                                                            | Published; written confirmation still desirable             |
-| B-7 | **Event dates, or confirmation that none are public** | Events page is intentionally empty                                                                                                              | Empty, honest state                                         |
-| B-8 | **Named data-protection contact**                     | Privacy notice tells visitors where to request correction/deletion                                                                              | Points to the contact page, which is not yet connected      |
-| B-9 | **Rights confirmation for song PDFs and audio**       | 165 PDFs, 1 MP3 and a sheet image are published from the supplied collection                                                                    | Supplied collection integrated; rights confirmation pending |
+| #   | Item                                                  | Why it blocks launch                                                                                                                            | Current state                                                      |
+| --- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| B-1 | Confirmed **email address**                           | Contact page and email fallback are empty                                                                                                       | Placeholder “to be added”                                          |
+| B-2 | Confirmed **phone / WhatsApp number**                 | Quickest contact route is missing                                                                                                               | WhatsApp card explains that no number is connected                 |
+| B-3 | **Form delivery decision** (endpoint or email)        | Without it, forms only save on the visitor’s device                                                                                             | Manual fallback active                                             |
+| B-5 | **Written consent for published photos and videos**   | 23 photos and 3 clips are live from supplied files; explicit consent for identifiable people (guardian consent for minors) is still recommended | Supplied media integrated; consent confirmation pending            |
+| B-6 | **Approval to publish the Constitution**              | PDF and summaries are already public                                                                                                            | Published; written confirmation still desirable                    |
+| B-7 | **Event dates, or confirmation that none are public** | Events page is intentionally empty                                                                                                              | Empty, honest state                                                |
+| B-8 | **Named data-protection contact**                     | Privacy notice tells visitors where to request correction/deletion                                                                              | Points to the contact page, which is not yet connected             |
+| B-9 | **Rights confirmation for song PDFs and audio**       | 166 PDFs, 2 MP3s and a sheet image are published from the supplied collection and anthem                                                        | Supplied collection/anthem integrated; rights confirmation pending |
 
 ### 3.2 Recommended before promotion — from the choir
 
-| #   | Item                                                                  | Benefit                                                          |
-| --- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| R-1 | Social profile URLs (Facebook, Instagram)                             | YouTube and TikTok supplied; replaces remaining two placeholders |
-| R-2 | Parish map embed URL or exact coordinates                             | Replaces the Google Maps search fallback                         |
-| R-3 | Founding year and a short verified history                            | Allows a real “Our story” section instead of omission            |
-| R-4 | Current officer names, with consent                                   | Allows the governance section to name the committee              |
-| R-5 | Mass schedule and which Masses the choir sings                        | Helps visitors find the choir                                    |
-| R-6 | Patron feast date and how it is celebrated                            | Enriches identity and events                                     |
-| R-7 | Confirmation of the official name, parish, town, motto and salutation | Removes any doubt about identity details                         |
-| R-8 | Language decision (English only, or English + French)                 | Determines whether translation work is scheduled                 |
+| #   | Item                                                                                       | Benefit                                                                   |
+| --- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| R-1 | Social profile URLs (Facebook, Instagram)                                                  | YouTube and TikTok supplied; replaces remaining two placeholders          |
+| R-2 | Parish map embed URL or exact coordinates                                                  | Replaces the Google Maps search fallback                                  |
+| R-3 | Founding year and a short verified history                                                 | Allows a real “Our story” section instead of omission                     |
+| R-4 | Current officer names, with consent                                                        | Allows the governance section to name the committee                       |
+| R-5 | Mass schedule and which Masses the choir sings                                             | Helps visitors find the choir                                             |
+| R-6 | Patron feast date and how it is celebrated                                                 | Enriches identity and events                                              |
+| R-7 | Confirmation of the official name, parish, town, motto and salutation                      | Removes any doubt about identity details                                  |
+| R-8 | Language decision (English only, or English + French)                                      | Determines whether translation work is scheduled                          |
+| R-9 | Confirmation of anthem sheet credits (as written: “Lyrics: SAFAC · Music: Asong F. Zisuh”) | Confirms spelling/attribution matches choir records; shown from the sheet |
 
 ### 3.3 Optional enrichment — from the choir
 
@@ -389,19 +433,19 @@ playlist (see §2.14).
 
 ### 3.4 Engineering follow-ups — no choir action required unless requested
 
-| #    | Task                                                                  | Notes                                                                                                                                        |
-| ---- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| E-1  | Review and merge four open Dependabot PRs                             | npm minor/patch group, setup-node, configure-pages, deploy-pages                                                                             |
-| E-2  | Add video support                                                     | **Done** — 3 self-hosted H.264/AAC clips with posters, native controls, metadata-only preload, no autoplay; captions still need a transcript |
-| E-3  | Add an audio player and music library                                 | **Done** — audio player, sheet image and searchable 165-PDF catalogue at `/music`; rights confirmation tracked as B-9                        |
-| E-4  | Event detail pages and an `.ics` calendar feed                        | Useful once real dates exist                                                                                                                 |
-| E-5  | Per-route prerendering for social crawlers                            | Current metadata is set client-side; static shells fix status codes but not per-page OG tags for non-JS crawlers                             |
-| E-6  | French translation and language switcher                              | Only if the choir wants it                                                                                                                   |
-| E-7  | Privacy-respecting analytics                                          | Only with a written decision; currently none                                                                                                 |
-| E-8  | End-to-end browser tests and automated accessibility checks           | Worth adding if the site grows accounts, payments or a CMS                                                                                   |
-| E-9  | CMS or GitHub-based editor for non-technical updates                  | Only if content editing becomes a burden                                                                                                     |
-| E-10 | Captions/transcripts for the video clips and a media-consent register | Needs choir-supplied transcript, dates, credits and consent records                                                                          |
-| E-11 | Off-machine backup of raw `media-source/` originals                   | Raw uploads are intentionally gitignored; keep a separate backed-up copy                                                                     |
+| #    | Task                                                                  | Notes                                                                                                                                                 |
+| ---- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E-1  | Review and merge four open Dependabot PRs                             | npm minor/patch group, setup-node, configure-pages, deploy-pages                                                                                      |
+| E-2  | Add video support                                                     | **Done** — 3 self-hosted H.264/AAC clips with posters, native controls, metadata-only preload, no autoplay; captions still need a transcript          |
+| E-3  | Add an audio player and music library                                 | **Done** — two audio players, featured anthem audio/PDF, sheet image and searchable 166-PDF catalogue at `/music`; rights confirmation tracked as B-9 |
+| E-4  | Event detail pages and an `.ics` calendar feed                        | Useful once real dates exist                                                                                                                          |
+| E-5  | Per-route prerendering for social crawlers                            | Current metadata is set client-side; static shells fix status codes but not per-page OG tags for non-JS crawlers                                      |
+| E-6  | French translation and language switcher                              | Only if the choir wants it                                                                                                                            |
+| E-7  | Privacy-respecting analytics                                          | Only with a written decision; currently none                                                                                                          |
+| E-8  | End-to-end browser tests and automated accessibility checks           | Worth adding if the site grows accounts, payments or a CMS                                                                                            |
+| E-9  | CMS or GitHub-based editor for non-technical updates                  | Only if content editing becomes a burden                                                                                                              |
+| E-10 | Captions/transcripts for the video clips and a media-consent register | Needs choir-supplied transcript, dates, credits and consent records                                                                                   |
+| E-11 | Off-machine backup of raw `media-source/` originals                   | Raw uploads are intentionally gitignored; keep a separate backed-up copy                                                                              |
 
 ### 3.5 Known limitations
 
@@ -414,9 +458,10 @@ playlist (see §2.14).
   context is unclear.
 - **Video captions**: the 3 clips play with sound and have no captions because no
   transcript was supplied; the page states this.
-- **Media in Git**: 165 song PDFs (~167 MB) and video/audio are committed under
-  `public/media/`; future growth should consider external storage. Raw originals
-  live only in the local gitignored `media-source/` folder.
+- **Media in Git**: 166 song/anthem PDFs (~167 MiB) and video/audio are
+  committed under `public/media/`; future growth should consider external
+  storage. Raw originals live only in the local gitignored `media-source/`
+  folder.
 - **Derived titles**: PDF titles come from supplied filenames, so some include
   version/qualifier suffixes or non-standard capitalisation; no facts were
   invented to “clean” them.
@@ -524,13 +569,18 @@ supplied.
 ### 4.5 Audio
 
 **Supplied and published (29 December 2026):** `Seigneur de la Danse` (1:47,
-MP3) is on `/music` with native controls and a download link. The file had no
-title/artist tags, so no performer, composer, date or event has been invented.
+MP3) and the choir anthem `We See God's love in All we Do` (3:07, MP3, with its
+two-page sheet PDF) are on `/music` with native controls and download links.
+The collection file had no title/artist tags, so no performer, composer, date or
+event was invented for it. The anthem title, lyrics/music credits, key and time
+signature are read from the supplied sheet (“We See God's love in All we Do
+(SAFAC BUEA Anthem)”, “Lyrics: SAFAC”, “Music: Asong F. Zisuh”, Key F 4/4).
 
 **Still useful from the choir:**
 
-- Confirmation that the choir may publish the recording, plus any composer,
-  arranger, performer or event details the choir wants shown (B-9).
+- Confirmation that the choir may publish both recordings and the anthem sheet,
+  plus any corrections to the anthem credits if the handwritten spelling should
+  be adjusted (B-9, R-9).
 - Additional recordings (3–10, MP3 192–320 kbps or WAV) with titles and rights
   confirmation if the library should grow.
 
@@ -538,20 +588,20 @@ title/artist tags, so no performer, composer, date or event has been invented.
 
 Please send the current, final versions:
 
-| Document                                       | Purpose                                                                                                                           | Format                        |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| **SAFAC Constitution**                         | Authoritative PDF already published; confirm this is the current adopted text                                                     | Text-based PDF                |
-| **Song collection**                            | Supplied Dec 2026: 165 curated song PDFs, audio and sheet image published; confirm publication rights and flag any file to remove | PDF / MP3 / image             |
-| Any **amendments** since the published version | Keep summaries accurate                                                                                                           | PDF/DOCX                      |
-| **Registration / membership form**             | Optional download for prospective members                                                                                         | PDF                           |
-| **Choir profile / biography**                  | Source for a verified history section                                                                                             | PDF/DOCX                      |
-| **Rules or policies** beyond the Constitution  | Only if they should be public                                                                                                     | PDF/DOCX                      |
-| **Event programmes, posters, flyers**          | History/archive section, if wanted                                                                                                | PDF or high-resolution images |
-| **Press articles or features**                 | Media/archive section, if wanted                                                                                                  | PDF or links                  |
-| **Parish approval letter**                     | If the parish requires written approval for the website                                                                           | PDF                           |
-| **Photo/video consent forms**                  | Evidence of permission                                                                                                            | PDF or signed forms           |
-| **Brand guidelines**                           | Consistency                                                                                                                       | PDF                           |
-| **Historical timeline or key dates**           | “Our story” section                                                                                                               | DOCX or plain text            |
+| Document                                       | Purpose                                                                                                                                                                                    | Format                        |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
+| **SAFAC Constitution**                         | Authoritative PDF already published; confirm this is the current adopted text                                                                                                              | Text-based PDF                |
+| **Song collection**                            | Supplied Dec 2026: 165 curated collection PDFs plus the 2-page choir anthem PDF, two MP3s (incl. anthem) and sheet image published; confirm publication rights and flag any file to remove | PDF / MP3 / image             |
+| Any **amendments** since the published version | Keep summaries accurate                                                                                                                                                                    | PDF/DOCX                      |
+| **Registration / membership form**             | Optional download for prospective members                                                                                                                                                  | PDF                           |
+| **Choir profile / biography**                  | Source for a verified history section                                                                                                                                                      | PDF/DOCX                      |
+| **Rules or policies** beyond the Constitution  | Only if they should be public                                                                                                                                                              | PDF/DOCX                      |
+| **Event programmes, posters, flyers**          | History/archive section, if wanted                                                                                                                                                         | PDF or high-resolution images |
+| **Press articles or features**                 | Media/archive section, if wanted                                                                                                                                                           | PDF or links                  |
+| **Parish approval letter**                     | If the parish requires written approval for the website                                                                                                                                    | PDF                           |
+| **Photo/video consent forms**                  | Evidence of permission                                                                                                                                                                     | PDF or signed forms           |
+| **Brand guidelines**                           | Consistency                                                                                                                                                                                | PDF                           |
+| **Historical timeline or key dates**           | “Our story” section                                                                                                                                                                        | DOCX or plain text            |
 
 For scanned documents, scan at **300 dpi** and keep pages straight. Text-based
 PDFs are preferred over scans.
@@ -590,9 +640,10 @@ Please provide or confirm:
 
 ### 4.9 Minimum launch package
 
-Photographs, video, audio, song files, the official emblem, and the YouTube/
-TikTok profiles and 10th-anniversary playlist have been supplied and integrated.
-The remaining items unblock a credible launch:
+Photographs, video, audio (including the choir anthem), song files, the
+official emblem, and the YouTube/TikTok profiles and 10th-anniversary playlist
+have been supplied and integrated. The remaining items unblock a credible
+launch:
 
 1. **Email address** and/or **WhatsApp number**.
 2. **Form decision**: endpoint URL or “use email only”.
@@ -674,6 +725,7 @@ profile URLs.
 | 15  | Written consent/rights confirmation for published media | **Choir**              | Recommended; pending |
 | 16  | Off-machine backup of raw `media-source/` originals     | Maintainer             | Recommended; pending |
 | 17  | Decision on withheld Doctor Wantim Mabel clips          | **Choir**              | Pending              |
+| 18  | Choir anthem audio and PDF supplied and integrated      | **Choir + maintainer** | Done (29 Dec 2026)   |
 
 ---
 
@@ -693,8 +745,9 @@ Please answer these directly; each has a default if you have no preference:
 8. **History:** Should the founding year and history be published? If so, send
    the verified text.
 9. **Media rights:** Do you confirm the choir may publish the supplied video,
-   audio, sheet-music image and song PDFs? Should the withheld Doctor Wantim
-   Mabel clips remain unpublished?
+   audio, choir anthem recording/sheet, sheet-music image and song PDFs? Should
+   the withheld Doctor Wantim Mabel clips remain unpublished? Are the anthem
+   sheet credits (“Lyrics: SAFAC · Music: Asong F. Zisuh”) correct as written?
 10. **Language:** English only, or English and French?
 11. **Domain:** Do you own or want a custom domain?
 12. **Ownership:** Should the GitHub repository remain with `BebsYanski` or move
@@ -712,7 +765,7 @@ Please answer these directly; each has a default if you have no preference:
 | Images and alt text                        | `src/content/images.ts`, `src/assets/images/`                        |
 | Gallery categories and captions            | `src/content/gallery.ts`                                             |
 | Videos, posters and durations              | `src/content/videos.ts`, `public/media/videos/`                      |
-| Songs, audio, sheet image                  | `src/content/songs.ts`, `public/media/songs/`, `public/media/audio/` |
+| Songs, choir anthem, audio, sheet image    | `src/content/songs.ts`, `public/media/songs/`, `public/media/audio/` |
 | Media provenance, curation and exclusions  | `docs/media-manifest.md`, `docs/CONTENT.md` §7                       |
 | Music Library page and helpers             | `src/pages/MusicPage.tsx`, `src/lib/media.ts`                        |
 | Events (currently empty)                   | `src/content/events.ts`                                              |

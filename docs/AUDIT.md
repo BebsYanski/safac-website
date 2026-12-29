@@ -156,10 +156,12 @@ illustrative imagery left on the site.
 - **Videos:** three self-hosted H.264/AAC MP4 excerpts with WebP posters on
   Events & Gallery, with native controls, `preload="metadata"`, no autoplay and
   a note that no transcript/captions were supplied.
-- **Music Library (`/music`):** audio player for `Seigneur de la Danse`, the
-  `I Believe in God` sheet-music image, a link to the 10th-anniversary YouTube
-  playlist and a searchable A–Z catalogue of 165 deduplicated song PDFs with
-  pagination and file metadata.
+- **Music Library (`/music`):** featured `We See God's love in All we Do`
+  (`SAFAC Buea Anthem`) with its supplied MP3 recording and two-page sheet PDF;
+  an audio player for `Seigneur de la Danse`, the `I Believe in God` sheet-music
+  image, a link to the 10th-anniversary YouTube playlist and a searchable A–Z
+  catalogue of 166 deduplicated song/anthem PDFs with pagination and file
+  metadata.
 - **Official emblem and social profiles:** the supplied choir JPEG was converted
   to a transparent WebP emblem (`src/assets/images/safac-emblem.webp`) used in
   the header, footer, About and 404 pages. YouTube (`@SAFACBueatown`) and TikTok

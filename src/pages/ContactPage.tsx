@@ -24,7 +24,7 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
   return (
     <li className="grid grid-cols-[1.5rem_1fr] gap-4 py-4">
       <span className="mt-0.5 text-gold-700">{icon}</span>
-      <div>
+      <div className="min-w-0">
         <p className="text-xs text-muted">{label}</p>
         <div className="mt-1 text-navy-900">{children}</div>
       </div>
@@ -113,7 +113,7 @@ export function ContactPage() {
                         href={href}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="text-link inline-flex items-center gap-1.5"
+                        className="text-link inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5"
                       >
                         <Icon size={14} aria-hidden="true" /> {label}
                         {handle ? <span className="text-muted"> {handle}</span> : null}

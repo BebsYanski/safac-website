@@ -56,18 +56,21 @@ Encoded H.264 High (level 3.1) + AAC LC 128 kbps, 960×540, 25 fps, `+faststart`
 
 ---
 
-## 3. Audio and sheet-music image
+## 3. Audio, anthem and sheet-music image
 
-| Output                                           | Source in `media-source/Song collection/`      | Details                                                                                                                      |
-| ------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `public/media/audio/seigneur-de-la-danse.mp3`    | `Seigneur de la Danse.mp3`                     | Duration 107.3 s (displayed 1:47), 128 kbps, 44.1 kHz mono, 1,718,274 bytes; copied unchanged. No title/artist tags existed. |
-| `public/media/songs/i-believe-in-god-sheet.webp` | `WhatsApp Image 2026-12-28 at 4.53.52 PM.jpeg` | 768×1024, 86,862 bytes. Visible text: “I BELIEVE IN GOD”, “By Tony Dieme”, “Key E”, “time 4/4 Allegretto”.                   |
+| Output                                           | Source in `media-source/`                                                                                     | Details                                                                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `public/media/audio/seigneur-de-la-danse.mp3`    | `Song collection/Seigneur de la Danse.mp3`                                                                    | Duration 107.3 s (displayed 1:47), 128 kbps, 44.1 kHz mono, 1,718,274 bytes; copied unchanged. No title/artist tags existed. |
+| `public/media/audio/safac-buea-anthem.mp3`       | `safac-anthem/We see God's love in all we do ｜ St. Francis of Assisi Choir🪺 ⧸ Choir Anthem-Ka-iacInabM.mp3` | Duration 187.3 s (displayed 3:07), 126 kbps, 48 kHz stereo, 2,948,444 bytes; copied unchanged. No title/artist tags existed. |
+| `public/media/songs/i-believe-in-god-sheet.webp` | `Song collection/WhatsApp Image 2026-12-28 at 4.53.52 PM.jpeg`                                                | 768×1024, 86,862 bytes. Visible text: “I BELIEVE IN GOD”, “By Tony Dieme”, “Key E”, “time 4/4 Allegretto”.                   |
+
+The anthem MP3 is paired on `/music` with the supplied anthem PDF (see §4); its title, credits, key and time signature are read from the visible sheet header, not from the filename alone.
 
 ---
 
-## 4. Song PDF library
+## 4. Song and anthem PDF library
 
-**Published:** 165 PDFs in `public/media/songs/` (167 MB total), catalogued A–Z in `src/content/songs.ts`. Titles derive from the source filenames; a few casing/spacing fixes were applied, but no composer, date or event was added beyond the filename. Page counts in `songs.ts` were read from the published files with `pdfinfo`.
+**Published:** 166 PDFs in `public/media/songs/` (168 MiB total): 165 collection PDFs from `media-source/Song collection/` plus `safac-buea-anthem.pdf` from `media-source/safac-anthem/SAFAC Anthem.pdf`. All are catalogued A–Z in `src/content/songs.ts`. Collection titles derive from the source filenames; a few casing/spacing fixes were applied, but no composer, date or event was added beyond the filename. The anthem title and credits come from the visible sheet header. Page counts in `songs.ts` were read from the published files with `pdfinfo`.
 
 **Compressed with Ghostscript `/ebook`:** `sacred-masses-in.pdf` (115 pages), `000-hymnbook-of-st-joseph-mill-hill-bamenda-13-5x20cm.pdf` (132 pages), `holy-week-companion-2022-240311-165940.pdf` (49 pages). All others are byte copies of the supplied PDFs. Legibility was checked visually before accepting the compressed files.
 
@@ -75,7 +78,9 @@ Encoded H.264 High (level 3.1) + AAC LC 128 kbps, 960×540, 25 fps, `+faststart`
 
 **Exact duplicate pairs removed (SHA-256, one kept):** `HOLY HOLY BY JUDE NNAM_1.pdf`, `MASS OF OUR LADY OF GRACE-1.pdf`, `St Leo the Great-1.pdf`, `mass-in-honor-of-st-anthony-mary.pdf`, `mass-in-honour-of-st-philomena-2.pdf`, `mass-of-divine-the-mercy.pdf`, `sanctus-halogen.pdf`.
 
-| Published slug                                                           | Source filename in `media-source/Song collection/`                       | Handling           |
+The source column below names files in `media-source/Song collection/` unless a different folder is shown.
+
+| Published slug                                                           | Source filename in `media-source/`                                       | Handling           |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------ |
 | `000-hymnbook-of-st-joseph-mill-hill-bamenda-13-5x20cm.pdf`              | `000 HYMNBOOK OF ST JOSEPH - MILL HILL BAMENDA 13-5x20cm.pdf`            | Ghostscript /ebook |
 | `3rd-sunday-of-advent-year-b-2.pdf`                                      | `3rd Sunday of Advent, Year B 2.pdf`                                     | copy               |
@@ -234,6 +239,7 @@ Encoded H.264 High (level 3.1) + AAC LC 128 kbps, 960×540, 25 fps, `+faststart`
 | `this-gift-we-bring-solfa-script.pdf`                                    | `THIS GIFT WE BRING (Solfa Script).pdf`                                  | copy               |
 | `to-god-be-the-glory.pdf`                                                | `to-god-be-the-glory.pdf`                                                | copy               |
 | `traditional-e-sangsu-pater-en-langue-maka-039-a-cameroun-24534.pdf`     | `traditional-e-sangsu-pater-en-langue-maka-039-a-cameroun-24534.pdf`     | copy               |
+| `safac-buea-anthem.pdf`                                                  | `safac-anthem/SAFAC Anthem.pdf`                                          | copy               |
 | `we-shall-go-up-into-gods-house.pdf`                                     | `We shall go up into God's house.pdf`                                    | copy               |
 | `what-shall-i-render-to-the-lord.pdf`                                    | `what-shall-i-render-to-the-lord.pdf`                                    | copy               |
 | `widows-mite.pdf`                                                        | `Widows Mite.pdf`                                                        | copy               |
@@ -270,7 +276,8 @@ supplied descriptions are used; no track list, credits or dates were invented.
 
 - `media-source/` is in `.gitignore`; no raw uploads are tracked or copied into `dist/`.
 - None of the excluded documents or withheld clips appear in `public/media/` or `dist/`.
-- Every PDF, audio file, video and poster referenced from `src/content/` resolves in the production build.
+- Every PDF (166), audio file (2), video (3) and poster (3) referenced from `src/content/` resolves in the production build.
+- The anthem MP3 and PDF are byte-identical copies of the supplied files in `media-source/safac-anthem/` (SHA-256 verified).
 - All 23 gallery/photo assets are real supplied photographs; the previous nine AI placeholders were deleted.
 
 Back up `media-source/` separately: the raw originals are intentionally not in Git history.

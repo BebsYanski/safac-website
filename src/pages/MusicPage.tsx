@@ -5,7 +5,7 @@ import { Button } from '../components/ui/Button'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { IMG } from '../content/images'
-import { AUDIO_TRACK, SHEET_MUSIC_IMAGE, SONGS } from '../content/songs'
+import { ANTHEM, AUDIO_TRACK, SHEET_MUSIC_IMAGE, SONGS } from '../content/songs'
 import { CONTACT, YOUTUBE_HANDLE, YOUTUBE_PLAYLIST, assetUrl } from '../content/site'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { filterSongs, formatDuration, formatFileSize } from '../lib/media'
@@ -16,7 +16,7 @@ export function MusicPage() {
   useDocumentMeta({
     title: 'Music Library',
     description:
-      'Browse sheet music, songbooks, an audio recording and a YouTube playlist shared with St. Francis of Assisi Choir (SAFAC), Buea Town.',
+      'Browse sheet music, songbooks, recordings, the SAFAC Buea Anthem and a YouTube playlist shared with St. Francis of Assisi Choir (SAFAC), Buea Town.',
     path: '/music',
   })
 
@@ -42,13 +42,85 @@ export function MusicPage() {
             Songs for prayer <span className="text-gold-300 italic">and praise.</span>
           </>
         }
-        intro="Browse the sheet music, songbooks and audio shared with the choir, and open any file to view or print it."
+        intro="Browse the sheet music, songbooks and recordings shared with the choir, including the SAFAC Buea Anthem, and open any file to view or print it."
         image={IMG.retreat}
         priority
       />
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20">
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="overflow-hidden rounded-sm border border-navy-800 bg-navy-900 text-ivory-50">
+          <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
+            <div className="p-7 sm:p-10">
+              <p className="flex items-center gap-2 text-sm text-gold-300">
+                <Music2 size={16} aria-hidden="true" /> Choir anthem
+              </p>
+              <h2 className="mt-3 font-serif text-4xl leading-tight font-semibold sm:text-5xl">{ANTHEM.title}</h2>
+              <p className="mt-2 font-serif text-xl text-gold-300 italic">{ANTHEM.subtitle}</p>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ivory-50/75">
+                The choir’s anthem, with the supplied recording and two-page sheet music.
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-ivory-50/70">
+                Lyrics: {ANTHEM.lyrics} · Music: {ANTHEM.music} · {ANTHEM.detail}
+              </p>
+              <audio
+                controls
+                preload="metadata"
+                aria-label={`${ANTHEM.title} audio recording`}
+                className="mt-7 w-full"
+                src={assetUrl(ANTHEM.audioFile)}
+              >
+                Your browser cannot play this audio.{' '}
+                <a href={assetUrl(ANTHEM.audioFile)} className="text-gold-300 underline">
+                  Download the recording
+                </a>
+                .
+              </audio>
+              <p className="mt-3 text-xs text-ivory-50/70">
+                {formatDuration(ANTHEM.audioDurationSeconds)} · MP3 ·{' '}
+                <a
+                  href={assetUrl(ANTHEM.audioFile)}
+                  download
+                  className="underline decoration-gold-500 underline-offset-4 hover:text-gold-300"
+                >
+                  Download audio
+                </a>
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between border-t border-white/10 bg-navy-950 p-7 sm:p-10 lg:border-t-0 lg:border-l">
+              <div>
+                <p className="flex items-center gap-2 text-xs tracking-wide text-gold-300 uppercase">
+                  <FileText size={14} aria-hidden="true" /> Sheet music
+                </p>
+                <h3 className="mt-3 font-serif text-2xl leading-tight font-semibold text-ivory-50">
+                  Two-page anthem sheet
+                </h3>
+                <p className="mt-2 text-sm text-ivory-50/70">
+                  PDF · {ANTHEM.pdfPages} pages · {formatFileSize(ANTHEM.pdfBytes)}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-ivory-50/70">
+                  The supplied sheet includes the lyrics and sol-fa notation.
+                </p>
+              </div>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <a
+                  href={assetUrl(ANTHEM.pdfFile)}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`Open ${ANTHEM.title} sheet music PDF (opens in a new tab)`}
+                  className="inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-center text-sm font-medium text-navy-950 transition-[background-color,transform] duration-150 ease-[var(--ease-out-soft)] hover:bg-gold-400 active:scale-[0.98]"
+                >
+                  Open sheet PDF <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <Button variant="outline-light" href={assetUrl(ANTHEM.pdfFile)} download>
+                  Download PDF
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col rounded-sm bg-navy-900 p-7 text-ivory-50 sm:p-10">
             <p className="flex items-center gap-2 text-sm text-gold-300">
               <Music2 size={16} aria-hidden="true" /> Listen
@@ -145,7 +217,7 @@ export function MusicPage() {
             <SectionHeading
               kicker="Sheet music & song files"
               title="Browse the collection."
-              intro="Open any title to view or print its PDF. Titles are taken from the names supplied with the collection."
+              intro="Open any title to view or print its PDF. Titles come from the supplied collection filenames; the anthem title comes from its sheet."
             />
             <p className="rounded-full border border-line bg-ivory-50 px-4 py-2 text-sm text-navy-900">
               {SONGS.length} PDF titles

@@ -43,6 +43,7 @@ describe('formatFileSize', () => {
 describe('formatDuration', () => {
   it('formats seconds as minutes and zero-padded seconds', () => {
     expect(formatDuration(107)).toBe('1:47')
+    expect(formatDuration(187)).toBe('3:07')
     expect(formatDuration(30)).toBe('0:30')
   })
 })

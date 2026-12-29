@@ -957,6 +957,12 @@ export const SONGS: Song[] = [
     bytes: 84901,
   },
   {
+    title: "We See God's love in All we Do (SAFAC Buea Anthem)",
+    file: 'media/songs/safac-buea-anthem.pdf',
+    pages: 2,
+    bytes: 936379,
+  },
+  {
     title: "We shall go up into God's house",
     file: 'media/songs/we-shall-go-up-into-gods-house.pdf',
     pages: 1,
@@ -1005,6 +1011,23 @@ export const SONGS: Song[] = [
     bytes: 459452,
   },
 ]
+
+/**
+ * Choir anthem supplied as an MP3 recording and a two-page scanned sheet.
+ * Title, lyrics/music credits, key and time signature are read from the sheet.
+ */
+export const ANTHEM = {
+  title: "We See God's love in All we Do",
+  subtitle: 'SAFAC Buea Anthem',
+  lyrics: 'SAFAC',
+  music: 'Asong F. Zisuh',
+  detail: 'Key F · 4/4',
+  audioFile: 'media/audio/safac-buea-anthem.mp3',
+  audioDurationSeconds: 187,
+  pdfFile: 'media/songs/safac-buea-anthem.pdf',
+  pdfPages: 2,
+  pdfBytes: 936379,
+} as const
 
 export const AUDIO_TRACK = {
   title: 'Seigneur de la Danse',

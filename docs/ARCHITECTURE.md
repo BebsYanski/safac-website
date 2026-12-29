@@ -96,8 +96,8 @@ safac-website/
 ├── public/
 │   ├── documents/safac-constitution.pdf
 │   ├── media/
-│   │   ├── songs/               # 165 curated PDFs + sheet-music WebP
-│   │   ├── audio/               # Seigneur de la Danse.mp3
+│   │   ├── songs/               # 166 curated PDFs (incl. anthem) + sheet-music WebP
+│   │   ├── audio/               # Seigneur de la Danse.mp3, safac-buea-anthem.mp3
 │   │   └── videos/              # 3 MP4 clips + 3 WebP posters
 │   ├── favicon.svg / png icons
 │   ├── og-image.jpg
@@ -195,21 +195,21 @@ work in both local development and deployment without manual edits.
 
 Content is code, not a CMS. Every module exports typed constants:
 
-| Module                    | Responsibility                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| `content/site.ts`         | Identity, navigation, contact configuration, fees, rehearsals, documents, URL helpers |
-| `content/images.ts`       | Image imports and descriptive alt text                                                |
-| `content/home.ts`         | Identity threads, five aims, activity tiles                                           |
-| `content/about.ts`        | Mission, values, identity rows, governance facts, vision                              |
-| `content/officers.ts`     | Executive offices and duties                                                          |
-| `content/ministry.ts`     | Six ministries                                                                        |
-| `content/membership.ts`   | Categories, offers, steps, commitments, FAQs                                          |
-| `content/invite.ts`       | Occasions, terms, next steps                                                          |
-| `content/events.ts`       | Event type and published events                                                       |
-| `content/gallery.ts`      | Four gallery categories and 22 photos                                                 |
-| `content/songs.ts`        | 165 song PDFs (title, path, pages, bytes), audio track, sheet-music image             |
-| `content/videos.ts`       | Three video clips (title, description, file, poster, duration)                        |
-| `content/constitution.ts` | Article summaries and key facts                                                       |
+| Module                    | Responsibility                                                                           |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| `content/site.ts`         | Identity, navigation, contact configuration, fees, rehearsals, documents, URL helpers    |
+| `content/images.ts`       | Image imports and descriptive alt text                                                   |
+| `content/home.ts`         | Identity threads, five aims, activity tiles                                              |
+| `content/about.ts`        | Mission, values, identity rows, governance facts, vision                                 |
+| `content/officers.ts`     | Executive offices and duties                                                             |
+| `content/ministry.ts`     | Six ministries                                                                           |
+| `content/membership.ts`   | Categories, offers, steps, commitments, FAQs                                             |
+| `content/invite.ts`       | Occasions, terms, next steps                                                             |
+| `content/events.ts`       | Event type and published events                                                          |
+| `content/gallery.ts`      | Four gallery categories and 22 photos                                                    |
+| `content/songs.ts`        | 166 song/anthem PDFs (title, path, pages, bytes), choir anthem, audio track, sheet image |
+| `content/videos.ts`       | Three video clips (title, description, file, poster, duration)                           |
+| `content/constitution.ts` | Article summaries and key facts                                                          |
 
 ### Benefits
 
@@ -231,9 +231,9 @@ the decision and the migration path to a CMS.
   `assetUrl()`.
 - Raw uploads are preserved outside Git in `media-source/`; source-to-output
   provenance and exclusions are recorded in `docs/media-manifest.md` and
-  `docs/CONTENT.md` §7. Metadata to 29 December 2026 classes: 165 song PDFs
-  (167 MB), 3 MP4 clips + posters (23 MB), 1 MP3 (1.7 MB), 23 WebP photos
-  (4.7 MB).
+  `docs/CONTENT.md` §7. Metadata to 29 December 2026 classes: 166 song/anthem
+  PDFs (167 MiB), 3 MP4 clips + posters (23 MiB), 2 MP3s (4.5 MiB), 23 WebP
+  photos (4.7 MiB).
 - Only the first 24 song titles render initially; “Show more” adds 24 at a time.
   Search runs client-side over titles with `useDeferredValue`.
 - Videos use `preload="metadata"`, native controls and posters; nothing streams
@@ -416,10 +416,10 @@ without mapping each form field.
   connection.
 - **Self-hosted WebP images:** 23 files, ~4.7 MB total (separate gallery images
   are lazy-loaded; hero is ~459 KB).
-- **Self-hosted media:** 165 song PDFs (167 MB), 3 MP4 clips (23 MB), 1 MP3
-  (1.7 MB). Nothing is fetched until the visitor opens a PDF, plays a video or
-  starts the audio; videos use `preload="metadata"` and posters. The build does
-  not bundle these files into the JS/CSS.
+- **Self-hosted media:** 166 song/anthem PDFs (167 MiB), 3 MP4 clips (23 MiB),
+  2 MP3s (4.5 MiB). Nothing is fetched until the visitor opens a PDF, plays a
+  video or starts the audio; videos use `preload="metadata"` and posters. The
+  build does not bundle these files into the JS/CSS.
 - **No animation library:** `Reveal` uses CSS and IntersectionObserver; menu and
   lightbox use CSS keyframes. This removes framer-motion from the bundle.
 - **Route-level code splitting:** not implemented; the whole site is small and
@@ -427,7 +427,7 @@ without mapping each form field.
 - **Lazy images:** all below-the-fold images use `loading="lazy"` and
   `decoding="async"`; only hero images are eager.
 - **Pagination:** the music library renders 24 PDF cards at a time to keep the
-  initial DOM small; the full 165-entry metadata list is compiled in.
+  initial DOM small; the full 166-entry metadata list is compiled in.
 - **CSS splitting:** Vite emits a single CSS file for this size of app.
 - **No runtime data fetch:** content is bundled, so there is no API waterfall.
 
@@ -532,8 +532,9 @@ the trade-off.
 - **Video:** encode H.264/AAC MP4 960×540 `+faststart`, add a WebP poster, update
   `VIDEOS` in `src/content/videos.ts`. Keep `preload="metadata"`, native controls
   and no autoplay. Do not claim captions if no transcript exists.
-- **Audio:** place the MP3 in `public/media/audio/` and update `AUDIO_TRACK` in
-  `src/content/songs.ts` (title, path, duration); add credits only when supplied.
+- **Audio:** place the MP3 in `public/media/audio/` and update `AUDIO_TRACK` or
+  `ANTHEM` in `src/content/songs.ts` (title, path, duration); add credits only
+  when supplied.
 - Run `npm run test` and `npm run build`; confirm the new files exist in `dist/`.
 
 ### Add a page
@@ -566,9 +567,10 @@ environment. No rebuild of source is needed, but a redeploy is.
   confirmation are still recommended (and excluded media stays excluded).
 - **Video captions/transcripts.** The three clips have sound and no captions
   because no transcript was supplied.
-- **Large media payload in Git.** 165 song PDFs (~167 MB) and video/audio are
-  versioned in the repository; Git history will grow if many more large files
-  are added. Use external/object hosting if the library expands substantially.
+- **Large media payload in Git.** 166 song/anthem PDFs (~167 MiB) and
+  video/audio are versioned in the repository; Git history will grow if many
+  more large files are added. Use external/object hosting if the library expands
+  substantially.
 - **PDF titles** derive from supplied filenames; a few have version suffixes or
   non-standard capitalisation. Only visible facts are shown.
 - **No analytics.** The choir cannot see traffic; adding it requires a privacy

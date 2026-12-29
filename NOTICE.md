@@ -28,7 +28,7 @@ in a way that suggests endorsement.
 ## Photographs, emblem, videos, audio and song files
 
 The photographs and official emblem in `src/assets/images/`, the social sharing
-image, the video clips and posters in `public/media/videos/`, the recording in
+image, the video clips and posters in `public/media/videos/`, the recordings in
 `public/media/audio/` and the song files in `public/media/songs/` were supplied
 to the project for use on the choir’s website. They replaced the original
 AI-generated illustrative placeholders in December 2026.

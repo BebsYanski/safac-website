@@ -34,8 +34,9 @@ with three inquiry forms. It covers:
 - Its ministries and the weekly rehearsal schedule.
 - Membership categories, fees, process and an inquiry form.
 - Events, a categorised photo gallery and a self-hosted video gallery.
-- A searchable Music Library with sheet-music/songbook PDFs, an audio recording
-  and a sheet-music image.
+- A Music Library featuring the SAFAC Buea Anthem (audio and sheet PDF), with a
+  searchable catalogue of sheet-music/songbook PDFs, audio recordings and a
+  sheet-music image.
 - Invitations to sing, including the Constitution’s fee framework.
 - Contact channels and a contact form.
 - A plain-language index of the Constitution with the authoritative PDF.
@@ -398,13 +399,14 @@ alumni section; no horizontal scroll at 280 px.
 | FR-15.1  | M        | `/music` is reachable from the header, footer and home page section and has its own title/description metadata.                                                                                       |
 | FR-15.2  | M        | The page has a “Listen” card with native audio controls (`preload="metadata"`) for `Seigneur de la Danse` (shown as 1:47), an accessible label and a download link; no credits or dates are invented. |
 | FR-15.3  | M        | The page shows the `I Believe in God` sheet-music image (By Tony Dieme · Key E · 4/4 Allegretto) with descriptive alt text and a link to open the full image.                                         |
-| FR-15.4  | M        | The PDF catalogue lists 165 titles in A–Z order with page count, file size and an “Open PDF” link that opens in a new tab with `rel="noreferrer noopener"`.                                           |
+| FR-15.4  | M        | The PDF catalogue lists 166 titles in A–Z order with page count, file size and an “Open PDF” link that opens in a new tab with `rel="noreferrer noopener"`.                                           |
 | FR-15.5  | M        | Search input is labelled; filtering is client-side on title with case, accent and apostrophe tolerance, matches every term, and resets pagination.                                                    |
-| FR-15.6  | M        | A `role="status"` line announces the number of titles found or that all 165 titles are shown; no-match shows a written empty state and a clear-search action.                                         |
+| FR-15.6  | M        | A `role="status"` line announces the number of titles found or that all 166 titles are shown; no-match shows a written empty state and a clear-search action.                                         |
 | FR-15.7  | M        | The catalogue shows 24 cards initially; “Show N more” adds the next 24 up to the filtered total; when everything is shown the button disappears.                                                      |
 | FR-15.8  | M        | PDFs, audio, videos and posters are self-hosted under `public/media/` and resolved through the Vite base path; raw uploads never ship.                                                                |
 | FR-15.9  | M        | Exact duplicate PDFs, the five unrelated/private/non-PDF files and the unverified Doctor Wantim Mabel clips are excluded from the published library/assets.                                           |
 | FR-15.10 | S        | The page states that sheet music and recordings remain the property of their respective creators and rights holders, and that titles come from supplied filenames.                                    |
+| FR-15.11 | M        | A featured “Choir anthem” card presents `We See God's love in All we Do` (`SAFAC Buea Anthem`) with its supplied 3:07 MP3, two-page PDF open/download links, and credits/key read from the sheet.     |
 
 ---
 
@@ -644,7 +646,7 @@ lost. See ADR-0004.
    title.
 2. The input updates `query`; the filter is computed from `useDeferredValue` and
    pagination resets to the first 24 results.
-3. The status line announces either the result count or “Showing all 165 titles,
+3. The status line announces either the result count or “Showing all 166 titles,
    A to Z”.
 4. “Show N more” increases the visible limit by 24; clearing the query or using
    the empty-state action resets search and pagination.
@@ -718,7 +720,7 @@ A release is acceptable when:
 | MT-03 Gallery         | Filter “Anniversary Celebration” (10 photos), open photo, press →, Escape | Filtered image opens; next image shown; focus returns to thumbnail            |
 | MT-14 Music library   | Search `sanctus`/`popes gloria`/no match, show more, play audio           | 12 results / accent+apostrophe match / empty state; 24→48; audio plays        |
 | MT-15 Video gallery   | Play each of 3 clips, check posters, no autoplay                          | All play; metadata-only preload; no-caption note shown; excluded clips absent |
-| MT-16 Media integrity | Build and check `dist/media/` + `git check-ignore media-source`           | All 165 PDFs/1 MP3/3 MP4/3 posters resolve; raw/excluded media absent         |
+| MT-16 Media integrity | Build and check `dist/media/` + `git check-ignore media-source`           | All 166 PDFs/2 MP3/3 MP4/3 posters resolve; raw/excluded media absent         |
 | MT-04 Form validation | Submit empty membership form                                              | First invalid field focused; errors announced; no network request             |
 | MT-05 Endpoint mode   | Configure endpoint, submit valid form                                     | Button disabled while sending; success only on 2xx                            |
 | MT-06 Mail mode       | Clear endpoint, set email, submit                                         | Mail draft returned; UI states nothing sent yet                               |
@@ -804,20 +806,20 @@ A release is acceptable when:
 
 ### 12.3 Content source map
 
-| Site claim                                                    | Source                                                                                                                 |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Official name, abbreviation, motto, salutation                | Constitution Articles I–II                                                                                             |
-| Five aims                                                     | Constitution Article III                                                                                               |
-| Membership categories, observation period, fees, alumni terms | Constitution Article IV                                                                                                |
-| Executive offices and duties                                  | Constitution Articles VI–VII                                                                                           |
-| Terms, elections, General Assembly, quorum                    | Constitution Articles V, VIII, IX                                                                                      |
-| Rehearsal days and times                                      | Constitution Article XXI                                                                                               |
-| Invitation fee range and transport                            | Constitution Articles XVIII–XIX                                                                                        |
-| Parish and town                                               | Design copy supplied by the choir                                                                                      |
-| Ministry descriptions                                         | Approved design copy, consistent with the aims                                                                         |
-| Values and vision                                             | Editorial interpretation; vision explicitly labelled                                                                   |
-| Photographs and videos                                        | Supplied by the choir (Dec 2026); captions describe visible content only                                               |
-| Song PDFs, audio and sheet-music image                        | Supplied song collection; 165 deduplicated PDFs; private/unrelated files excluded; details in `docs/media-manifest.md` |
+| Site claim                                                    | Source                                                                                                                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Official name, abbreviation, motto, salutation                | Constitution Articles I–II                                                                                                               |
+| Five aims                                                     | Constitution Article III                                                                                                                 |
+| Membership categories, observation period, fees, alumni terms | Constitution Article IV                                                                                                                  |
+| Executive offices and duties                                  | Constitution Articles VI–VII                                                                                                             |
+| Terms, elections, General Assembly, quorum                    | Constitution Articles V, VIII, IX                                                                                                        |
+| Rehearsal days and times                                      | Constitution Article XXI                                                                                                                 |
+| Invitation fee range and transport                            | Constitution Articles XVIII–XIX                                                                                                          |
+| Parish and town                                               | Design copy supplied by the choir                                                                                                        |
+| Ministry descriptions                                         | Approved design copy, consistent with the aims                                                                                           |
+| Values and vision                                             | Editorial interpretation; vision explicitly labelled                                                                                     |
+| Photographs and videos                                        | Supplied by the choir (Dec 2026); captions describe visible content only                                                                 |
+| Song PDFs, audio and sheet-music image                        | Supplied song collection plus choir anthem; 166 deduplicated PDFs; private/unrelated files excluded; details in `docs/media-manifest.md` |
 
 ### 12.4 Change control
 

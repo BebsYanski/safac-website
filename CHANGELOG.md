@@ -10,10 +10,12 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 ### Added
 
 - **Music Library** (`/music`, linked from the header, footer and home page):
-  searchable A–Z catalogue of 165 deduplicated sheet-music and songbook PDFs
-  with live result count, paginated display and accessible file links; an audio
-  player for `Seigneur de la Danse` (1:47); and the `I Believe in God` sheet-music
-  image by Tony Dieme (Key E).
+  featured **SAFAC Buea Anthem** (`We See God's love in All we Do`) with its
+  supplied 3:07 MP3 recording and two-page sheet-music PDF; searchable A–Z
+  catalogue of 166 deduplicated sheet-music and songbook PDFs with live result
+  count, paginated display and accessible file links; an audio player for
+  `Seigneur de la Danse` (1:47); and the `I Believe in God` sheet-music image by
+  Tony Dieme (Key E).
 - **Video gallery** on Events & Gallery with three click-to-play excerpts from
   the Christmas uniform launch footage (H.264/AAC MP4, 960×540, faststart, WebP
   posters, native controls, metadata-only preload, no autoplay).
@@ -36,8 +38,12 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   `VITE_TIKTOK_URL` added as an optional override. The Music Library now links
   the supplied 10th-anniversary YouTube playlist and channel; no third-party
   player is embedded.
-- `docs/media-manifest.md` records the emblem provenance and supplied social/
-  playlist links.
+- `docs/media-manifest.md` records the emblem provenance, anthem audio/PDF
+  provenance and supplied social/playlist links.
+- **Choir anthem supplied and integrated:** `public/media/audio/safac-buea-anthem.mp3`
+  and `public/media/songs/safac-buea-anthem.pdf` are copied unchanged from
+  `media-source/safac-anthem/`; title, credits, key and time signature come from
+  the supplied sheet.
 
 ### Changed
 
@@ -47,7 +53,8 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Gallery categories and captions now describe the real supplied photographs;
   Events & Gallery and all page hero/editorial imagery use the real photos.
 - Updated social sharing image, page copy, progress/handover docs and test/QA
-  documentation for the media library, emblem, social profiles and playlist.
+  documentation for the media library, choir anthem, emblem, social profiles
+  and playlist.
 
 ### Removed
 
@@ -59,7 +66,8 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   longer forces horizontal scrolling, long gallery filter pills and button
   labels wrap instead of overflowing, identity rows and step grids reflow at
   tablet widths, the lightbox image stays usable at 320 px, the contact map card
-  stacks cleanly on narrow screens, and the header subtitle fits at 320 px.
+  stacks cleanly on narrow screens, the Contact page’s YouTube/TikTok handle
+  links wrap at 280 px, and the header subtitle fits at 320 px.
 
 ## [1.0.0] — 2026-12-12
 
