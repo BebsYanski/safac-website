@@ -5,8 +5,8 @@
 **Last updated:** 29 December 2026  
 **Repository:** <https://github.com/BebsYanski/safac-website>  
 **Live site:** <https://bebsyanski.github.io/safac-website/>  
-**Latest feature work:** choir anthem audio and PDF integrated (29 Dec 2026, see §2.15); previous feature commit `1bc54e1` — official choir emblem, social profiles and 10th-anniversary playlist  
-**Deployment:** GitHub Pages; CI and deploy workflows passed for `1bc54e1`; anthem integration verified locally before push (update after deploy check)
+**Latest feature commit:** `883de30` — choir anthem audio and two-page sheet PDF integrated (29 Dec 2026, see §2.15)  
+**Deployment:** GitHub Pages; CI and deploy workflows passed for `883de30`; live site verified 29 Dec 2026
 
 This document records exactly what has been built, what has been verified, what
 remains, and what the choir must supply — pictures, video, audio, documents,
@@ -276,6 +276,8 @@ never lost. No screen claims delivery without backend confirmation.
   - `1bc54e1` — official choir emblem, YouTube/TikTok profiles and
     10th-anniversary playlist; CI and deploy passed and the live site was
     re-checked.
+  - `883de30` — choir anthem MP3 and two-page sheet PDF (plus Contact social
+    link wrap fix at 280 px); CI and deploy passed and live `/music` verified.
 - Repository description, homepage URL and topics configured.
 
 ### 2.13 Media integration, curation and exclusions (29 December 2026)
@@ -374,8 +376,10 @@ separately.
   preload="metadata", 3:07/1:47 metadata, play/pause, download links, new-tab
   PDF), the 166-title catalogue, search/pagination, all 166 PDF links, and
   responsive layout across 280–2560 px. QA also caught and fixed a 280 px
-  Contact page overflow by letting social handle links wrap. CI and deployment
-  results are recorded after push in the workflow/handover history.
+  Contact page overflow by letting social handle links wrap. CI run
+  `52494599672` and Deploy run `52494599462` both passed for `883de30`; the live
+  `/music` page was checked for anthem text/credits, 166-title status, audio
+  playback, PDF/MP3 responses and zero console or failed-request errors.
 - **Pending after this pass:** no new launch blocker was added. Rights
   confirmation for the anthem recording and sheet remains part of B-9, and
   confirming the handwritten credit spelling for publication is listed as R-9.
