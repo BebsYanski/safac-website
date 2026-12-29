@@ -40,12 +40,3 @@ export function Notice({
     </div>
   )
 }
-
-export function ImageDisclosure({ dark = false, className }: { dark?: boolean; className?: string }) {
-  return (
-    <p className={cn('text-xs leading-relaxed', dark ? 'text-ivory-50/50' : 'text-muted', className)}>
-      Illustrative imagery — these images do not depict SAFAC members or SAFAC events. Official choir photographs will
-      replace them.
-    </p>
-  )
-}

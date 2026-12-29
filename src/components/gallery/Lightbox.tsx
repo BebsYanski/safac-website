@@ -134,7 +134,6 @@ export function Lightbox({
       <div className="px-5 py-5 text-center sm:px-8" onClick={(event) => event.stopPropagation()}>
         <p className="text-xs text-gold-300">{photo.category}</p>
         <p className="mt-1 font-serif text-xl text-ivory-50">{photo.caption}</p>
-        <p className="mt-1 text-xs text-ivory-50/50">Illustrative image — not a SAFAC photograph</p>
       </div>
     </div>
   )

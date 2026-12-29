@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react'
 
 import { GALLERY_CATEGORIES, PHOTOS, type GalleryCategory } from '../../content/gallery'
 import { IMG } from '../../content/images'
-import { ImageDisclosure } from '../ui/Notice'
 import { Lightbox } from './Lightbox'
 
 type Filter = 'All' | GalleryCategory
@@ -84,7 +83,6 @@ export function Gallery() {
         )}
       </div>
 
-      <ImageDisclosure className="mt-6" />
       <Lightbox photos={shown} index={openIndex} onClose={closeLightbox} onMove={moveLightbox} />
     </div>
   )

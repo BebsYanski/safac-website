@@ -24,14 +24,27 @@ They are included in this repository so the choir’s own website can be built
 and maintained. They may not be reused to represent another organisation or
 in a way that suggests endorsement.
 
-## Design imagery — illustrative, not SAFAC
+## Photographs, videos, audio and song files
 
-The photographs in `src/assets/images/` were generated for the original Magic
-Patterns design as **illustrative imagery**. They do not depict SAFAC members or
-SAFAC events. They are retained only as temporary placeholders and must be
-replaced with official photographs before the site is presented as a documentary
-record of the choir. Every surface that displays them carries an on-page
-disclosure.
+The photographs in `src/assets/images/`, the social sharing image, the video
+clips and posters in `public/media/videos/`, the recording in
+`public/media/audio/` and the song files in `public/media/songs/` were supplied
+to the project for use on the choir’s website. They replaced the original
+AI-generated illustrative placeholders in December 2026.
+
+These files are included so the choir’s own website can present its life and
+music. They are not covered by the MIT licence. Copyright in individual sheet
+music, arrangements, recordings and photographs remains with SAFAC and/or the
+respective composers, arrangers, performers, photographers and other rights
+holders as applicable. They may not be reused to represent another organisation
+or in a way that suggests endorsement.
+
+Publication consent from identifiable members and rights confirmation for
+third-party compositions and recordings should be obtained and kept by the
+choir before the site is actively promoted. Raw uploads are preserved locally in
+the gitignored `media-source/` folder and are not committed to the repository.
+Unrelated private documents and media whose connection to SAFAC could not be
+verified were excluded; the curation record is in `docs/CONTENT.md` §7.
 
 ## Fonts
 

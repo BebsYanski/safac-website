@@ -1,8 +1,9 @@
 # Audit — Magic Patterns export → production site
 
-**Date:** 12 December 2026
+**Date:** 12 December 2026 (updated 29 December 2026 for the media integration)
 **Scope:** The supplied Magic Patterns export in the working directory, the
-supplied Constitution PDF, and the claims made by the exported pages.
+supplied Constitution PDF, the claims made by the exported pages, and the
+supplied photo/video/audio/song collection.
 
 This document records what was found, what was kept, what was rebuilt and what
 was corrected. It is the evidence behind the constraints in `docs/SRS.md` §2.5.
@@ -138,3 +139,31 @@ These are launch blockers, not engineering gaps:
 Until 1–6 are supplied, the site is a complete, honest **preview**: it reads and
 navigates correctly, but it does not present itself as a verified contact channel
 and it labels its imagery as illustrative.
+
+---
+
+## Addendum — 29 December 2026 media integration
+
+The nine AI-generated illustrative images and their disclosures recorded above
+were removed after the choir supplied real photographs, videos, an audio
+recording, a sheet-music image and a song PDF collection. There is no AI
+illustrative imagery left on the site.
+
+- **Photographs:** 23 optimised WebP files (22 gallery photos across four
+  categories plus a dedicated hero) and a new OG image built from a real choir
+  photograph. Captions and alt text describe only visible content and do not
+  name members.
+- **Videos:** three self-hosted H.264/AAC MP4 excerpts with WebP posters on
+  Events & Gallery, with native controls, `preload="metadata"`, no autoplay and
+  a note that no transcript/captions were supplied.
+- **Music Library (`/music`):** audio player for `Seigneur de la Danse`, the
+  `I Believe in God` sheet-music image and a searchable A–Z catalogue of 165
+  deduplicated song PDFs with pagination and file metadata.
+- **Curation:** raw uploads moved to gitignored `media-source/`; private,
+  unrelated or non-PDF files and the unverified Doctor Wantim Mabel clips were
+  excluded. Provenance is recorded in `docs/media-manifest.md` and
+  `docs/CONTENT.md` §7.
+- **Still pending from the choir:** official logo, contact channels, form
+  endpoint, verified event dates/officers, and written consent/rights
+  confirmation for published media. The site remains an honest preview and does
+  not claim to be contact-complete.

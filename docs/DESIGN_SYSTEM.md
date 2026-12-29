@@ -247,30 +247,53 @@ links, salutation, image disclosure.
 
 ---
 
-## 9. Imagery
+## 9. Imagery and media
 
 ### Current state
 
-All nine photographs are **illustrative, AI-generated images** from the original
-Magic Patterns design. They do not depict SAFAC members or events.
+All AI-generated placeholders have been removed. The site now uses real media
+supplied by the choir:
+
+- **23 WebP photographs** in `src/assets/images/` (22 gallery photos across four
+  categories plus a dedicated hero image), optimised from supplied originals.
+- **3 short self-hosted MP4 clips** on Events & Gallery, with WebP posters.
+- **1 audio recording** and **1 sheet-music image** on the Music page, alongside
+  the searchable PDF library.
+
+There is no on-page illustrative-image disclosure because no illustrative image
+remains. Written consent/rights confirmation is tracked in `docs/CONTENT.md` §7.
 
 ### Rules
 
-- Every page that shows them includes `ImageDisclosure`.
-- The lightbox repeats “Illustrative image — not a SAFAC photograph”.
-- The footer carries the disclosure site-wide.
-- Alt text describes the scene, not the choir. Example: “Illustration of a robed
-  choir singing during Mass”.
-- Replacements must be official, permission-cleared photographs. Update alt text
-  and remove disclosure only when no illustrative image remains.
+- Alt text and gallery captions describe only what is visible and never identify
+  members by name unless specifically approved. Example: “Choir members seated
+  together inside the church”.
+- Decorative background photos use `alt=""` and `aria-hidden="true"`; informative
+  photos use the alt text from `src/content/images.ts`.
+- Never invent event dates, locations, credits or captions. Greeting graphics use
+  their visible wording.
+- Gallery photos are lazy-loaded except page heroes that request priority; the
+  filter pills expose `aria-pressed`, and the lightbox repeats category, caption
+  and position (no disclosure line).
+- Video uses native controls, `playsInline`, `preload="metadata"`, poster images
+  and no autoplay. Titles and descriptions stay neutral; the note below the grid
+  states that clips have sound and no captions because no transcript was supplied.
+- Audio uses native controls, `preload="metadata"`, an accessible label and a
+  direct download link. PDF library cards show title, page count and file size;
+  the list starts with 24 entries and loads more on request. Search results are
+  announced with `role="status"` and PDF links open in a new tab with
+  `rel="noreferrer noopener"`.
+- Media remains the property of SAFAC and the respective creators/rights holders;
+  see `NOTICE.md`.
 
-### Art direction for official photographs
+### Art direction for future photographs
 
 - Available light, warm neutrals, navy/gold accents.
 - Candid rehearsal and liturgy moments over posed portraits.
 - Avoid flash-on-camera group shots; prefer natural window light.
 - Landscape 3:2 for activity tiles; portrait 4:5 for editorial images; square
-  crops for the preview mosaic.
+  crops for the preview mosaic. Keep long edge 1600–2200 px and export WebP at
+  quality 80–82 with metadata removed.
 
 ---
 

@@ -11,6 +11,7 @@ import { HomePage } from './pages/HomePage'
 import { InvitePage } from './pages/InvitePage'
 import { MembershipPage } from './pages/MembershipPage'
 import { MinistryPage } from './pages/MinistryPage'
+import { MusicPage } from './pages/MusicPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 
@@ -25,6 +26,7 @@ export function App() {
           <Route path="ministry" element={<MinistryPage />} />
           <Route path="membership" element={<MembershipPage />} />
           <Route path="events" element={<EventsPage />} />
+          <Route path="music" element={<MusicPage />} />
           <Route path="invite" element={<InvitePage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="constitution" element={<ConstitutionPage />} />

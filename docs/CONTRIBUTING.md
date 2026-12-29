@@ -122,7 +122,7 @@ Use the content checklist in `docs/CONTENT.md` §6.
 - State exposed with ARIA (`aria-expanded`, `aria-pressed`, `aria-invalid`).
 - Status messages announced (`role="status"` / `role="alert"`).
 - Contrast checked against `docs/DESIGN_SYSTEM.md`.
-- Tested across 320 px–1440 px (including 768 px and 1024 px), and with reduced motion.
+- Tested across 280 px–2560 px (including 320, 375, 768, 1024 and 1440 px), and with reduced motion.
 
 ---
 

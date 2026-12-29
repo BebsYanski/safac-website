@@ -1,12 +1,12 @@
 # Progress and Handover
 
 **Project:** SAFAC website — St. Francis of Assisi Choir, Buea Town  
-**Status:** Live preview · content-complete · **not yet contact-complete**  
-**Last updated:** 12 December 2026  
+**Status:** Live preview · media-rich · content-complete · **not yet contact-complete**  
+**Last updated:** 29 December 2026  
 **Repository:** <https://github.com/BebsYanski/safac-website>  
 **Live site:** <https://bebsyanski.github.io/safac-website/>  
-**Latest commit at time of writing:** `ac3c9f7`  
-**Deployment:** GitHub Pages, successful; deep links return HTTP 200
+**Latest commit at time of writing:** see `git log -1` (media integration, 29 Dec 2026)  
+**Deployment:** GitHub Pages; media integration verified locally before push (update after deploy check)
 
 This document records exactly what has been built, what has been verified, what
 remains, and what the choir must supply — pictures, video, audio, documents,
@@ -17,23 +17,24 @@ presence of SAFAC.
 
 ## 1. Status at a glance
 
-| Area                                          | Status                                                         |
-| --------------------------------------------- | -------------------------------------------------------------- |
-| Design and engineering                        | Complete                                                       |
-| All public pages and routes                   | Complete                                                       |
-| Constitution publication and summaries        | Complete                                                       |
-| Documentation (SRS, architecture, ADRs, etc.) | Complete                                                       |
-| Automated tests and CI                        | Complete                                                       |
-| GitHub Pages deployment                       | Complete and verified                                          |
-| Contact channels (email, phone, WhatsApp)     | **Waiting for the choir**                                      |
-| Form delivery endpoint                        | **Waiting for the choir**                                      |
-| Official emblem / logo                        | **Waiting for the choir**                                      |
-| Official photographs                          | **Waiting for the choir** — current images are AI placeholders |
-| Event dates                                   | **Waiting for the choir** — events list is intentionally empty |
-| Officer names / founding year / history       | **Waiting for the choir** — intentionally omitted              |
-| Video and audio                               | **Not built** — no media supplied yet; placeholders only       |
-| French translation                            | Not in v1 — could be added later                               |
-| Custom domain                                 | Not configured — `github.io` URL currently                     |
+| Area                                          | Status                                                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Design and engineering                        | Complete                                                                                                 |
+| All public pages and routes                   | Complete — ten routes including Music Library                                                            |
+| Constitution publication and summaries        | Complete                                                                                                 |
+| Documentation (SRS, architecture, ADRs, etc.) | Complete                                                                                                 |
+| Automated tests and CI                        | Complete                                                                                                 |
+| GitHub Pages deployment                       | Complete and verified                                                                                    |
+| Contact channels (email, phone, WhatsApp)     | **Waiting for the choir**                                                                                |
+| Form delivery endpoint                        | **Waiting for the choir**                                                                                |
+| Official emblem / logo                        | **Waiting for the choir**                                                                                |
+| Official photographs                          | **Supplied and integrated** — 23 WebP files (22 gallery photos + hero); consent confirmation recommended |
+| Event dates                                   | **Waiting for the choir** — events list is intentionally empty                                           |
+| Officer names / founding year / history       | **Waiting for the choir** — intentionally omitted                                                        |
+| Video, audio and sheet music                  | **Supplied and integrated** — 3 clips, 1 recording, 1 sheet image, 165 PDFs                              |
+| Media consent and rights confirmation         | **Recommended before promotion** — pending choir confirmation (see §2.13)                                |
+| French translation                            | Not in v1 — could be added later                                                                         |
+| Custom domain                                 | Not configured — `github.io` URL currently                                                               |
 
 ---
 
@@ -46,9 +47,16 @@ presence of SAFAC.
 - Removed the prototype scaffolding and rebuilt the site as one React
   application.
 - Downloaded and converted all nine design images to WebP in
-  `src/assets/images/`.
+  `src/assets/images/` (these AI-generated placeholders were later removed).
 - Read the full SAFAC Constitution PDF, extracted its text, and checked every
   factual claim on the site against it.
+- **29 December 2026 media pass:** moved all raw uploads (~1 GB) out of `public/`
+  into the gitignored `media-source/`; optimised 23 supplied photos to WebP;
+  extracted, trimmed and encoded three clips with WebP posters; published the
+  supplied audio recording and sheet-music image; deduplicated and curated 165
+  song PDFs; removed all AI placeholders and illustrative disclosures. Curation
+  details and exclusions are in §2.13, `docs/CONTENT.md` §7 and
+  `docs/media-manifest.md`.
 - Recorded every finding and correction in `docs/AUDIT.md`.
 
 ### 2.2 Application
@@ -56,15 +64,16 @@ presence of SAFAC.
 - React 18, TypeScript 5.9 (strict), Vite 8, React Router 6, Tailwind CSS 4.
 - One shared layout: skip link, sticky header, desktop and mobile navigation,
   footer, scroll manager, error boundary.
-- Nine routes plus a branded 404:
-  `/`, `/about`, `/ministry`, `/membership`, `/events`, `/invite`, `/contact`,
-  `/constitution`, `/privacy`.
-- Responsive from 320 px upward, with a mobile menu that traps nothing it should
-  not, closes on Escape and navigation, locks background scroll, and returns
-  focus to its trigger.
+- Ten routes plus a branded 404:
+  `/`, `/about`, `/ministry`, `/membership`, `/events`, `/music`, `/invite`,
+  `/contact`, `/constitution`, `/privacy`.
+- Responsive from 280 px to 2560 px, with a mobile menu that traps nothing it
+  should not, closes on Escape and navigation, locks background scroll, and
+  returns focus to its trigger.
 - Self-hosted fonts (Cormorant Garamond + Inter via Fontsource). No Google Fonts
   request.
-- Self-hosted WebP imagery. No image CDN.
+- Self-hosted WebP imagery, MP4 video, MP3 audio and PDF song library. No image,
+  video or document CDN.
 - CSS transitions plus an IntersectionObserver reveal instead of `framer-motion`.
 - Per-route title, description, canonical, Open Graph and Twitter metadata.
 - Organization/MusicGroup structured data, favicon, PNG app icons, web manifest
@@ -72,17 +81,18 @@ presence of SAFAC.
 
 ### 2.3 Pages and features
 
-| Page                 | Delivered                                                                                                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home**             | Hero, motto, welcome, four identity threads, five constitutional aims, six activity tiles, rehearsal card, event preview, gallery preview, final call to action            |
-| **About**            | Identity table, mission, vision (labelled editorial), eight values, governance facts, eleven Executive Committee offices with duties, motto and salutation, parish section |
-| **Our Ministry**     | Six ministries with anchor navigation, explanations, supporting points, rehearsal schedule and caveat                                                                      |
-| **Membership**       | Regular/distant/alumni categories, fees, alumni benefits and conditions, six benefits, five-step joining process, commitments, six FAQs, inquiry form                      |
-| **Events & Gallery** | Featured event area, upcoming list with honest empty state, seven-category filterable gallery, keyboard-accessible lightbox, three video placeholder tiles                 |
-| **Invite SAFAC**     | Five occasion types, fee range and determining factors, transport condition, free member/patron occasions, four-step process, invitation form                              |
-| **Contact**          | WhatsApp card, phone/email/social rows with placeholders, rehearsal schedule, contact form, map embed or search-link fallback, salutation                                  |
-| **Constitution**     | Six key facts, PDF download/open, all 22 articles with summaries, authoritative-text disclaimer                                                                            |
-| **Privacy**          | Plain-language notice describing each form mode, storage, cookies, third parties and user choices                                                                          |
+| Page                 | Delivered                                                                                                                                                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home**             | Real hero photo, motto, welcome, four identity threads, five constitutional aims, six activity tiles, rehearsal card, event preview, gallery preview, Music Library promo, final call to action                      |
+| **About**            | Identity table, mission, vision (labelled editorial), eight values, governance facts, eleven Executive Committee offices with duties, motto and salutation, parish section                                           |
+| **Our Ministry**     | Six ministries with anchor navigation, explanations, supporting points, rehearsal schedule and caveat                                                                                                                |
+| **Membership**       | Regular/distant/alumni categories, fees, alumni benefits and conditions, six benefits, five-step joining process, commitments, six FAQs, inquiry form                                                                |
+| **Events & Gallery** | Featured event area, upcoming list with honest empty state, four-category filterable gallery of 22 real photos, keyboard-accessible lightbox, video gallery with 3 self-hosted clips and posters                     |
+| **Music Library**    | “Listen” audio card (`Seigneur de la Danse`, 1:47), sheet-music image (`I Believe in God`), searchable A–Z catalogue of 165 song PDFs with result count, 24-per-page “Show more” pagination and accessible PDF links |
+| **Invite SAFAC**     | Five occasion types, fee range and determining factors, transport condition, free member/patron occasions, four-step process, invitation form                                                                        |
+| **Contact**          | WhatsApp card, phone/email/social rows with placeholders, rehearsal schedule, contact form, map embed or search-link fallback, salutation                                                                            |
+| **Constitution**     | Six key facts, PDF download/open, all 22 articles with summaries, authoritative-text disclaimer                                                                                                                      |
+| **Privacy**          | Plain-language notice describing each form mode, storage, cookies, third parties and user choices                                                                                                                    |
 
 ### 2.4 Content grounded in the Constitution
 
@@ -142,15 +152,22 @@ never lost. No screen claims delivery without backend confirmation.
 - Status messages announced with `role="status"` / `role="alert"`.
 - Gallery lightbox: dialog semantics, focus trap, Escape, arrow keys, scroll
   lock, focus restoration.
-- Decorative images use empty alt text; informative images have descriptive alt.
+- Music search input is labelled and results are announced via `role="status"`;
+  video/audio use native controls with `preload="metadata"` and accessible
+  labels; no autoplay.
+- Decorative images use empty alt text; informative images have descriptive alt
+  text that does not identify members.
 - `prefers-reduced-motion` removes entrance and fade animations.
 - Dark/light palette chosen for WCAG AA body contrast.
 
 ### 2.8 Performance and security
 
 - No runtime third-party font, image, analytics or script requests.
-- Production output at last build: **~94.8 KB gzipped JS**, **~10.9 KB gzipped
-  CSS**, **~1.1 MB total WebP imagery**.
+- Production output at 29 December 2026 build: **~104.5 KB gzipped JS**,
+  **~11.2 KB gzipped CSS**, **4.7 MB WebP photographs** (hashed under
+  `dist/assets/`) plus **~192 MB self-hosted media** in `dist/media/` (165 song
+  PDFs 167 MB, 3 videos + posters 23 MB, 1 MP3 1.7 MB, 1 sheet image). Media are
+  not fetched until opened/played; song cards are paginated 24 at a time.
 - No secrets in the client; only public `VITE_*` configuration.
 - No `dangerouslySetInnerHTML`.
 - External links use `rel="noreferrer noopener"`.
@@ -159,13 +176,16 @@ never lost. No screen claims delivery without backend confirmation.
 
 ### 2.9 Testing and automation
 
-- **21 Vitest tests** across three files:
+- **28 Vitest tests** across four files:
   - `src/lib/validation.test.ts` — email, phone, local dates, required,
     minimum length, error ordering.
   - `src/lib/events.test.ts` — sorting without mutation, upcoming/past
     filtering, noon parsing, en-GB formatting, day/month badge.
   - `src/lib/submitInquiry.test.ts` — reference format, transcript header,
     field order, empty-field omission.
+  - `src/lib/media.test.ts` — song search normalisation (case, accents,
+    apostrophes), multi-term matching, empty/no-match cases, file-size and
+    duration formatting.
 - Commands: `lint`, `format:check`, `typecheck`, `test`, `build`.
 - CI workflow runs all of them on every push and pull request, then verifies the
   build output.
@@ -178,46 +198,93 @@ never lost. No screen claims delivery without backend confirmation.
 
 ### 2.10 Live verification performed
 
-- All nine routes render with a unique title and a single `h1`.
+- All ten routes render with a unique title and a single `h1`.
 - Unknown route renders the branded 404 with `noindex, nofollow`.
 - `/membership#alumni` returns **200** on the deployed host and scrolls to the
   alumni card.
-- Mobile menu opens, locks scroll, and closes on Escape with focus returned.
-- Gallery filter, lightbox open, arrow navigation, Escape close and
-  illustrative-image disclosure all work.
+- Mobile menu opens, locks scroll, and closes on Escape with focus returned;
+  the Music link is visible in the mobile menu at 375 px.
+- Gallery filter (“Anniversary Celebration” → 10 photos), lightbox open, arrow
+  navigation, Escape close and focus return all work; no illustrative disclosure
+  appears.
+- Music Library: 165 titles reported, first 24 cards, “Show more” → 48, search
+  `sanctus` → 12, `popes gloria` matches “Pope's Mass - Gloria”, no-match empty
+  state, clear resets to 24; audio plays (107.3 s) and sheet image loads.
+- Video gallery: 3 MP4s with posters, native controls, `preload="metadata"`, no
+  autoplay; all play with metadata 960×540 (30 s, 46 s, 30 s).
 - Empty membership form shows errors, focuses the first invalid field, and makes
   no delivery claim.
-- 320 px viewport has no horizontal scroll.
-- No console errors or failed asset requests on the tested routes.
+- Headless Chromium checks across all ten routes at 280, 320, 375, 414, 768,
+  1024, 1280, 1440, 1920 and 2560 px found no horizontal overflow, no broken
+  images, no missing alt labels, no unnamed links/unlabelled inputs and no
+  console errors. (Three lazy images flagged on first pass loaded correctly on
+  re-check with network idle.)
+- Live deployment re-check is recorded below once the media commit is deployed.
 
 ### 2.11 Documentation
 
-| Document                | Contents                                                           |
-| ----------------------- | ------------------------------------------------------------------ |
-| `docs/SRS.md`           | Full requirements specification, traceability, acceptance criteria |
-| `docs/ARCHITECTURE.md`  | System design, data flow, component taxonomy, extension guides     |
-| `docs/DESIGN_SYSTEM.md` | Colour, typography, layout, motion, components, voice              |
-| `docs/AUDIT.md`         | What the export contained and every factual correction             |
-| `docs/CONTENT.md`       | Content sources, editorial rules, placeholder register             |
-| `docs/DEPLOYMENT.md`    | Hosting, configuration, form backends, custom domain, rollback     |
-| `docs/TESTING.md`       | Automated tests and thirteen manual QA scripts                     |
-| `docs/SECURITY.md`      | Threat model, disclosure, hardening headers                        |
-| `docs/CONTRIBUTING.md`  | Workflow, standards, review checklist                              |
-| `docs/adr/`             | Eight Architecture Decision Records (0001–0008)                    |
-| `README.md`             | Project overview, quick start, configuration, documentation index  |
-| `CHANGELOG.md`          | Version 1.0.0 entry                                                |
-| `LICENSE`, `NOTICE.md`  | MIT for code; SAFAC material and illustrative imagery reserved     |
+| Document                 | Contents                                                           |
+| ------------------------ | ------------------------------------------------------------------ |
+| `docs/SRS.md`            | Full requirements specification, traceability, acceptance criteria |
+| `docs/ARCHITECTURE.md`   | System design, data flow, component taxonomy, extension guides     |
+| `docs/DESIGN_SYSTEM.md`  | Colour, typography, layout, motion, components, voice              |
+| `docs/AUDIT.md`          | What the export contained and every factual correction             |
+| `docs/CONTENT.md`        | Content sources, editorial rules, placeholder register             |
+| `docs/DEPLOYMENT.md`     | Hosting, configuration, form backends, custom domain, rollback     |
+| `docs/TESTING.md`        | Automated tests and sixteen manual QA scripts (MT-01–MT-16)        |
+| `docs/media-manifest.md` | Output-to-source provenance, media dimensions, exclusions          |
+| `docs/SECURITY.md`       | Threat model, disclosure, hardening headers                        |
+| `docs/CONTRIBUTING.md`   | Workflow, standards, review checklist                              |
+| `docs/adr/`              | Nine Architecture Decision Records (0001–0009)                     |
+| `README.md`              | Project overview, quick start, configuration, documentation index  |
+| `CHANGELOG.md`           | Unreleased media additions and version 1.0.0 entry                 |
+| `LICENSE`, `NOTICE.md`   | MIT for code; SAFAC material, supplied media and rights reserved   |
 
 ### 2.12 Repository and deployment
 
 - Public repository created under `BebsYanski/safac-website`.
-- Three commits on `main`:
+- Prior commits on `main`:
   1. `dd17ce0` — initial production build.
   2. `ab5dd5a` — per-route static shells for 200 deep links.
   3. `ac3c9f7` — CI and deploy badges.
+  4. `bfa7181` — responsive fixes across 280–2560 px (last pre-media commit).
 - GitHub Pages enabled with **Source: GitHub Actions**.
-- Latest deploy: successful.
+- Media integration (29 December 2026) adds `public/media/` and the new photo
+  assets; deploy is verified after push.
 - Repository description, homepage URL and topics configured.
+
+### 2.13 Media integration, curation and exclusions (29 December 2026)
+
+All supplied media was reviewed before publication. Raw uploads were moved out of
+`public/` into the gitignored `media-source/` folder (~1 GB); only curated,
+optimised outputs are tracked. Full source-to-output mapping is in
+[`docs/media-manifest.md`](media-manifest.md); content rules are in
+[`docs/CONTENT.md`](CONTENT.md) §7.
+
+| Media             | Published                                                         | Notes                                                                                                                                               |
+| ----------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Photographs       | 23 WebP in `src/assets/images/` (22 gallery + hero); new OG image | Launch 8, Anniversary 10, Choir & Church 2, Greetings 2; from supplied uploads; alt/captions describe visible content only                          |
+| Videos            | 3 MP4 + 3 WebP posters in `public/media/videos/`                  | 30 s, 46 s, 30 s; 960×540 H.264/AAC faststart; native controls; metadata preload; no autoplay; no transcript supplied                               |
+| Audio             | 1 MP3 in `public/media/audio/`                                    | `Seigneur de la Danse`, 107.3 s (1:47), 128 kbps mono; copied unchanged; no title/artist tags existed                                               |
+| Sheet-music image | 1 WebP in `public/media/songs/`                                   | “I Believe in God” by Tony Dieme, Key E, 4/4 Allegretto                                                                                             |
+| Song PDFs         | 165 unique PDFs in `public/media/songs/` (167 MB)                 | Titles from supplied filenames; exact SHA-256 duplicates removed; 3 largest PDFs compressed with Ghostscript `/ebook` after visual legibility check |
+
+**Excluded from publication (kept only in `media-source/`):**
+
+- Song collection files: `Company-Rules.pdf`,
+  `Daniella_CatchUp_Assessment (1).pdf`,
+  `Eric-Jorgenson_The-Almanack-of-Naval-Ravikant_Final.pdf`,
+  `Yannick Contract_043551.pdf` (unrelated/private documents) and
+  `CAMEROON HYMNAL.docx` (not a song PDF).
+- `Talk with Doctor Wantim Mabel…` archive/clips: relation to SAFAC is
+  unverified and the medical/emergency-advice context is unclear. **Do not
+  publish without the choir’s explicit instruction.**
+- Seven exact duplicate song PDFs (see manifest).
+
+**Outstanding confirmation:** written consent for identifiable people in the
+photos/videos (guardian consent for anyone under 18), rights confirmation for
+the sheet music and recording, and a decision on the withheld talk clips. Raw
+originals are gitignored and should be backed up separately.
 
 ---
 
@@ -228,16 +295,17 @@ never lost. No screen claims delivery without backend confirmation.
 These are the items without which the site should not be promoted as an official
 contact channel.
 
-| #   | Item                                                  | Why it blocks launch                                               | Current state                                          |
-| --- | ----------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |
-| B-1 | Confirmed **email address**                           | Contact page and email fallback are empty                          | Placeholder “to be added”                              |
-| B-2 | Confirmed **phone / WhatsApp number**                 | Quickest contact route is missing                                  | WhatsApp card explains that no number is connected     |
-| B-3 | **Form delivery decision** (endpoint or email)        | Without it, forms only save on the visitor’s device                | Manual fallback active                                 |
-| B-4 | **Official emblem / logo**                            | The header currently uses a generated monogram                     | Monogram placeholder                                   |
-| B-5 | **Official photographs with permission**              | Current images are AI-generated placeholders, not SAFAC            | Nine illustrative WebP files                           |
-| B-6 | **Approval to publish the Constitution**              | PDF and summaries are already public                               | Published; written confirmation still desirable        |
-| B-7 | **Event dates, or confirmation that none are public** | Events page is intentionally empty                                 | Empty, honest state                                    |
-| B-8 | **Named data-protection contact**                     | Privacy notice tells visitors where to request correction/deletion | Points to the contact page, which is not yet connected |
+| #   | Item                                                  | Why it blocks launch                                                                                                                            | Current state                                               |
+| --- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| B-1 | Confirmed **email address**                           | Contact page and email fallback are empty                                                                                                       | Placeholder “to be added”                                   |
+| B-2 | Confirmed **phone / WhatsApp number**                 | Quickest contact route is missing                                                                                                               | WhatsApp card explains that no number is connected          |
+| B-3 | **Form delivery decision** (endpoint or email)        | Without it, forms only save on the visitor’s device                                                                                             | Manual fallback active                                      |
+| B-4 | **Official emblem / logo**                            | The header currently uses a generated monogram                                                                                                  | Monogram placeholder                                        |
+| B-5 | **Written consent for published photos and videos**   | 23 photos and 3 clips are live from supplied files; explicit consent for identifiable people (guardian consent for minors) is still recommended | Supplied media integrated; consent confirmation pending     |
+| B-6 | **Approval to publish the Constitution**              | PDF and summaries are already public                                                                                                            | Published; written confirmation still desirable             |
+| B-7 | **Event dates, or confirmation that none are public** | Events page is intentionally empty                                                                                                              | Empty, honest state                                         |
+| B-8 | **Named data-protection contact**                     | Privacy notice tells visitors where to request correction/deletion                                                                              | Points to the contact page, which is not yet connected      |
+| B-9 | **Rights confirmation for song PDFs and audio**       | 165 PDFs, 1 MP3 and a sheet image are published from the supplied collection                                                                    | Supplied collection integrated; rights confirmation pending |
 
 ### 3.2 Recommended before promotion — from the choir
 
@@ -254,10 +322,11 @@ contact channel.
 
 ### 3.3 Optional enrichment — from the choir
 
-- Video recordings of the choir.
-- Audio recordings for a “Hear the choir” player.
+- Captions/transcripts for the three published video clips, or credit/date
+  details for them.
+- Additional audio recordings with titles, performers and rights confirmation.
 - Historical photographs, posters, programmes and press features for a history
-  or archive section.
+  or archive section (beyond the 22 published gallery photos).
 - Official registration/membership form as a downloadable PDF.
 - Choir profile or biography document.
 - Testimonials from members, parishioners or families the choir has served —
@@ -266,22 +335,37 @@ contact channel.
 
 ### 3.4 Engineering follow-ups — no choir action required unless requested
 
-| #   | Task                                                        | Notes                                                                                                            |
-| --- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| E-1 | Review and merge four open Dependabot PRs                   | npm minor/patch group, setup-node, configure-pages, deploy-pages                                                 |
-| E-2 | Add video support                                           | Needs the choir’s videos and a hosting/privacy decision                                                          |
-| E-3 | Add an audio player                                         | New feature; needs recordings, credits and rights                                                                |
-| E-4 | Event detail pages and an `.ics` calendar feed              | Useful once real dates exist                                                                                     |
-| E-5 | Per-route prerendering for social crawlers                  | Current metadata is set client-side; static shells fix status codes but not per-page OG tags for non-JS crawlers |
-| E-6 | French translation and language switcher                    | Only if the choir wants it                                                                                       |
-| E-7 | Privacy-respecting analytics                                | Only with a written decision; currently none                                                                     |
-| E-8 | End-to-end browser tests and automated accessibility checks | Worth adding if the site grows accounts, payments or a CMS                                                       |
-| E-9 | CMS or GitHub-based editor for non-technical updates        | Only if content editing becomes a burden                                                                         |
+| #    | Task                                                                  | Notes                                                                                                                                        |
+| ---- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| E-1  | Review and merge four open Dependabot PRs                             | npm minor/patch group, setup-node, configure-pages, deploy-pages                                                                             |
+| E-2  | Add video support                                                     | **Done** — 3 self-hosted H.264/AAC clips with posters, native controls, metadata-only preload, no autoplay; captions still need a transcript |
+| E-3  | Add an audio player and music library                                 | **Done** — audio player, sheet image and searchable 165-PDF catalogue at `/music`; rights confirmation tracked as B-9                        |
+| E-4  | Event detail pages and an `.ics` calendar feed                        | Useful once real dates exist                                                                                                                 |
+| E-5  | Per-route prerendering for social crawlers                            | Current metadata is set client-side; static shells fix status codes but not per-page OG tags for non-JS crawlers                             |
+| E-6  | French translation and language switcher                              | Only if the choir wants it                                                                                                                   |
+| E-7  | Privacy-respecting analytics                                          | Only with a written decision; currently none                                                                                                 |
+| E-8  | End-to-end browser tests and automated accessibility checks           | Worth adding if the site grows accounts, payments or a CMS                                                                                   |
+| E-9  | CMS or GitHub-based editor for non-technical updates                  | Only if content editing becomes a burden                                                                                                     |
+| E-10 | Captions/transcripts for the video clips and a media-consent register | Needs choir-supplied transcript, dates, credits and consent records                                                                          |
+| E-11 | Off-machine backup of raw `media-source/` originals                   | Raw uploads are intentionally gitignored; keep a separate backed-up copy                                                                     |
 
 ### 3.5 Known limitations
 
-- **Illustrative imagery**: every photograph currently shown is AI-generated and
-  labelled as such. It must not be presented as a record of SAFAC.
+- **Media consent and rights**: photos, videos, audio and song PDFs were supplied
+  by the user for the site, but written consent from identifiable people and
+  third-party rights confirmation are still recommended (B-5, B-9). The site
+  carries a rights note on `/music` and `NOTICE.md` reserves media rights.
+- **Withheld media**: the Talk with Doctor Wantim Mabel clips are excluded
+  because their relation to SAFAC is unverified and the medical/emergency-advice
+  context is unclear.
+- **Video captions**: the 3 clips play with sound and have no captions because no
+  transcript was supplied; the page states this.
+- **Media in Git**: 165 song PDFs (~167 MB) and video/audio are committed under
+  `public/media/`; future growth should consider external storage. Raw originals
+  live only in the local gitignored `media-source/` folder.
+- **Derived titles**: PDF titles come from supplied filenames, so some include
+  version/qualifier suffixes or non-standard capitalisation; no facts were
+  invented to “clean” them.
 - **No server render**: per-page Open Graph tags are applied in the browser.
   Static route shells return 200, but crawlers that ignore JavaScript still see
   the base metadata.
@@ -343,113 +427,75 @@ send a screenshot of the logo.
 
 ### 4.3 Photographs
 
-The nine current images are placeholders. Please supply official photographs
-that the choir owns or has written permission to publish.
+**Supplied and published (29 December 2026):** 22 gallery photos plus a dedicated
+hero image, converted to WebP in `src/assets/images/` across four categories
+(Christmas Uniform Launch, Anniversary Celebration, Choir & Church, Greetings).
+A real choir photo also forms the social sharing image.
 
-**Technical specifications (recommended)**
+**Still useful from the choir:**
 
-- **Formats:** original JPEG or PNG; TIFF/HEIC also acceptable. Do not send
-  WhatsApp-compressed copies if originals exist.
-- **Resolution:** at least **2000 px on the long edge**; hero image at least
-  **2400 × 1350**.
-- **Orientation:** mix of landscape and portrait, as listed below.
-- **Editing:** natural colour, no heavy filters, no text overlays, no watermarks.
-- **Naming:** `YYYY-MM-DD_event_short-description_photographer.jpg`.
-- **Captions:** one line per photo — event, place, date, and people if they
-  consent to being named.
-- **Credit:** photographer’s name and permission to credit or not credit them.
+| Item                                                                                        | Why                                                                           |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Written publication consent for identifiable members (guardian consent for anyone under 18) | Protects the choir and members; tracks with B-5                               |
+| Photographer credit or a decision to remain uncredited                                      | Lets the choir credit photographers properly if desired                       |
+| Confirmation of event dates/names if captions should say more                               | Current captions describe only what is visible                                |
+| Higher-resolution or additional originals for future sections                               | Optional; current hero is 2200 px and gallery assets 1600 px on the long edge |
 
-**Shot list by placement**
-
-| Placement            | Orientation           | Minimum size      | Subject guidance                                                               |
-| -------------------- | --------------------- | ----------------- | ------------------------------------------------------------------------------ |
-| Home hero            | Wide landscape, 16:9  | 2400 × 1350       | Choir singing at Mass or in full formation; space on the left for the headline |
-| Home / About welcome | Portrait, 4:5         | 1600 × 2000       | Candid rehearsal or choir at prayer; natural window light                      |
-| Celebration tile     | Landscape, 4:3        | 2000 × 1500       | Thanksgiving, jubilee or parish celebration                                    |
-| Performance tile     | Landscape, 4:3        | 2000 × 1500       | Concert or sacred-music evening                                                |
-| Rehearsal tile       | Landscape, 4:3        | 2000 × 1500       | Sectional rehearsal, conductor, music stands                                   |
-| Fellowship tile      | Landscape, 4:3        | 2000 × 1500       | Shared meal, social gathering, choir family                                    |
-| Outreach tile        | Landscape, 4:3        | 2000 × 1500       | Visits, works of mercy, community service                                      |
-| Retreat tile         | Landscape or portrait | 2000 px long edge | Recollection, prayer, spiritual activity                                       |
-| Liturgical detail    | Portrait, 4:5         | 1600 × 2000       | Candles, altar, hymnal, hands — no identifiable faces needed                   |
-| Gallery              | Mixed                 | 2000 px long edge | **12–24 additional images** across the seven categories                        |
-
-**Gallery categories** (existing): Liturgical Celebrations · Choir Performances ·
-Rehearsals · Retreats & Spiritual Activities · Social Events · Community
-Outreach · Anniversaries & Special Celebrations.
-
-**Consent and rights**
-
-- Written permission from the photographer or copyright holder.
-- Consent from identifiable adults; **guardian consent for anyone under 18**.
-- No photographs from other parishes, funerals or families unless those people
-  have agreed to publication.
-- Avoid images of grieving families, the sick or minors where consent is unclear.
-- If a photo must be removed later, tell the maintainer and it will be replaced.
+Consent and rights guidance: keep a simple index (file name, event, people
+pictured, photographer, permission confirmed). If a photo must be removed later,
+tell the maintainer and it will be removed from the site and assets.
 
 ### 4.4 Video
 
-There is currently **no video player** — only three labelled placeholder tiles.
-To build one, choose one of these routes:
+**Supplied and published (29 December 2026):** three short excerpts from the
+Christmas uniform launch footage are shown on Events & Gallery in a self-hosted
+video gallery with posters, native controls and `preload="metadata"`. The page
+notes that clips play with sound and have no captions because no transcript was
+supplied.
 
-**Option A — self-hosted files (recommended for privacy)**
+**Still useful from the choir:**
 
-- 3–6 clips, **MP4 / H.264**, 1080p, 20–90 seconds each.
-- File size ideally under 50 MB per clip.
-- No copyrighted background music unless licensed.
-- Captions or a transcript for spoken content.
-- Titles, event, date, and consent for identifiable people.
-
-**Option B — YouTube (or similar)**
-
-- Send the channel or unlisted video URLs.
-- Confirm you are happy for a click-to-load embed, which contacts YouTube only
-  after the visitor chooses to play.
-- Provide titles and descriptions.
-
-**What I need**
-
-- The files or links.
-- A decision: self-hosted, YouTube, or both.
-- Permission from performers and rights holders.
-- Thumbnail images, if you want custom covers.
-
-**Where it will appear:** the “Hear the choir” section on Events & Gallery, and
-optionally the home page.
+- Confirmation that the three clips may be published and consent from
+  identifiable people in them (B-5).
+- A transcript or captions if captions should be added later (P-17).
+- Confirmed event title/date and any credits, if those should appear.
+- A decision on the withheld `Talk with Doctor Wantim Mabel…` clips — currently
+  excluded because their relation to SAFAC and medical/emergency context are
+  unverified.
+- Optional additional clips (MP4 H.264/AAC, ideally under 50 MB each, with
+  permission and no unlicensed background music).
 
 ### 4.5 Audio
 
-No audio player exists yet. If the choir wants one, please supply:
+**Supplied and published (29 December 2026):** `Seigneur de la Danse` (1:47,
+MP3) is on `/music` with native controls and a download link. The file had no
+title/artist tags, so no performer, composer, date or event has been invented.
 
-- **3–10 recordings**, MP3 at 192–320 kbps or WAV, 44.1/48 kHz.
-- **Title**, composer/arranger, and whether it is a live recording.
-- **Event and date** (e.g. “Christmas Vigil Mass, 24 December 2026”).
-- **Performers/soloists** to credit, with their consent.
-- **Rights confirmation**: the choir must own the recording and have permission
-  for the composition and any texts used.
-- **Decision on hosting**: files in the repository, object storage, or an
-  external player. Large audio should not be committed directly to git.
+**Still useful from the choir:**
 
-**Where it will appear:** a new “Listen” section, built only after the assets and
-rights are confirmed.
+- Confirmation that the choir may publish the recording, plus any composer,
+  arranger, performer or event details the choir wants shown (B-9).
+- Additional recordings (3–10, MP3 192–320 kbps or WAV) with titles and rights
+  confirmation if the library should grow.
 
 ### 4.6 Documents
 
 Please send the current, final versions:
 
-| Document                                       | Purpose                                                                       | Format                        |
-| ---------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------- |
-| **SAFAC Constitution**                         | Authoritative PDF already published; confirm this is the current adopted text | Text-based PDF                |
-| Any **amendments** since the published version | Keep summaries accurate                                                       | PDF/DOCX                      |
-| **Registration / membership form**             | Optional download for prospective members                                     | PDF                           |
-| **Choir profile / biography**                  | Source for a verified history section                                         | PDF/DOCX                      |
-| **Rules or policies** beyond the Constitution  | Only if they should be public                                                 | PDF/DOCX                      |
-| **Event programmes, posters, flyers**          | History/archive section, if wanted                                            | PDF or high-resolution images |
-| **Press articles or features**                 | Media/archive section, if wanted                                              | PDF or links                  |
-| **Parish approval letter**                     | If the parish requires written approval for the website                       | PDF                           |
-| **Photo/video consent forms**                  | Evidence of permission                                                        | PDF or signed forms           |
-| **Brand guidelines**                           | Consistency                                                                   | PDF                           |
-| **Historical timeline or key dates**           | “Our story” section                                                           | DOCX or plain text            |
+| Document                                       | Purpose                                                                                                                           | Format                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| **SAFAC Constitution**                         | Authoritative PDF already published; confirm this is the current adopted text                                                     | Text-based PDF                |
+| **Song collection**                            | Supplied Dec 2026: 165 curated song PDFs, audio and sheet image published; confirm publication rights and flag any file to remove | PDF / MP3 / image             |
+| Any **amendments** since the published version | Keep summaries accurate                                                                                                           | PDF/DOCX                      |
+| **Registration / membership form**             | Optional download for prospective members                                                                                         | PDF                           |
+| **Choir profile / biography**                  | Source for a verified history section                                                                                             | PDF/DOCX                      |
+| **Rules or policies** beyond the Constitution  | Only if they should be public                                                                                                     | PDF/DOCX                      |
+| **Event programmes, posters, flyers**          | History/archive section, if wanted                                                                                                | PDF or high-resolution images |
+| **Press articles or features**                 | Media/archive section, if wanted                                                                                                  | PDF or links                  |
+| **Parish approval letter**                     | If the parish requires written approval for the website                                                                           | PDF                           |
+| **Photo/video consent forms**                  | Evidence of permission                                                                                                            | PDF or signed forms           |
+| **Brand guidelines**                           | Consistency                                                                                                                       | PDF                           |
+| **Historical timeline or key dates**           | “Our story” section                                                                                                               | DOCX or plain text            |
 
 For scanned documents, scan at **300 dpi** and keep pages straight. Text-based
 PDFs are preferred over scans.
@@ -488,18 +534,17 @@ Please provide or confirm:
 
 ### 4.9 Minimum launch package
 
-If the full list is overwhelming, these items unblock a credible launch:
+Photographs, video, audio and song files have been supplied and integrated. The
+remaining items unblock a credible launch:
 
 1. **Logo** (SVG or high-resolution PNG).
 2. **Email address** and/or **WhatsApp number**.
 3. **Form decision**: endpoint URL or “use email only”.
-4. **Six photographs**: hero, rehearsal, performance, celebration, fellowship,
-   outreach — with permission.
-5. **Event dates**, or a clear “no public events yet”.
-6. **Confirmation** that the Constitution may remain published.
-7. **One named person** responsible for answering inquiries.
-
-Everything else can follow after launch.
+4. **Event dates**, or a clear “no public events yet”.
+5. **Confirmation** that the Constitution may remain published.
+6. **One named person** responsible for answering inquiries.
+7. **Written consent and rights confirmation** for the published photos, videos,
+   audio and song PDFs (recommended before active promotion).
 
 ### 4.10 How to send the assets
 
@@ -527,40 +572,49 @@ Everything else can follow after launch.
 
 ### 4.11 What happens after you send assets
 
-1. I review formats, permissions and sizes; anything unclear is queried before
+1. Review formats, permissions and sizes; anything unclear is queried before
    publication.
-2. Photos are cropped to the placements, converted to WebP, and given alt text.
-3. Captions and gallery categories are updated in `src/content/gallery.ts`.
-4. Illustrative-image disclosures are removed **only when no placeholder image
-   remains**; `NOTICE.md` and `docs/CONTENT.md` are updated at the same time.
-5. Events, officers and history are added to the typed content modules.
-6. Video/audio players are built if media and hosting decisions are supplied.
+2. Keep raw originals in the gitignored `media-source/` folder, then optimise
+   and convert the curated selections to WebP / MP4 / MP3 / PDF as appropriate.
+3. Photographs and captions are added to `src/content/images.ts` and
+   `src/content/gallery.ts`; videos to `src/content/videos.ts`; songs/audio to
+   `src/content/songs.ts`. Provenance is recorded in `docs/media-manifest.md`.
+4. Excluded or private files are listed rather than published. (The original
+   illustrative placeholders and disclosures were removed once supplied media
+   replaced them; `NOTICE.md` and `docs/CONTENT.md` were updated.)
+5. Events, officers and history are added to typed content modules only when
+   verified.
+6. Video/audio players and the music library are updated if further media and
+   hosting decisions are supplied.
 7. Contact variables and the form endpoint are configured in GitHub.
 8. The full check suite runs; the site is redeployed and verified on the live
    URL.
-9. This progress document and `docs/CONTENT.md` are updated with what is now
-   real and what is still missing.
+9. This progress document, `docs/CONTENT.md` and `docs/media-manifest.md` are
+   updated with what is real and what is still missing.
 
 ---
 
 ## 5. Launch checklist
 
-| #   | Task                                                   | Owner                  | Status         |
-| --- | ------------------------------------------------------ | ---------------------- | -------------- |
-| 1   | Code, pages, tests, CI and deployment                  | Maintainer             | Done           |
-| 2   | Constitution published and summarised                  | Maintainer             | Done           |
-| 3   | Privacy notice written                                 | Maintainer             | Done           |
-| 4   | Official logo supplied and installed                   | **Choir**              | Waiting        |
-| 5   | Email / phone / WhatsApp supplied and configured       | **Choir**              | Waiting        |
-| 6   | Form endpoint created and configured                   | **Choir + maintainer** | Waiting        |
-| 7   | Official photographs supplied, optimised and installed | **Choir + maintainer** | Waiting        |
-| 8   | Illustrative disclosures removed after replacement     | Maintainer             | Pending assets |
-| 9   | Event calendar supplied and published                  | **Choir**              | Waiting        |
-| 10  | Officer names/history approved (optional)              | **Choir**              | Waiting        |
-| 11  | Video/audio supplied and players built (optional)      | **Choir + maintainer** | Not started    |
-| 12  | Domain configured (optional)                           | **Choir + maintainer** | Not started    |
-| 13  | Final launch QA on the live URL                        | Maintainer             | After 4–8      |
-| 14  | Promote the site (parish bulletin, social media)       | **Choir**              | After launch   |
+| #   | Task                                                    | Owner                  | Status               |
+| --- | ------------------------------------------------------- | ---------------------- | -------------------- |
+| 1   | Code, pages, tests, CI and deployment                   | Maintainer             | Done                 |
+| 2   | Constitution published and summarised                   | Maintainer             | Done                 |
+| 3   | Privacy notice written                                  | Maintainer             | Done                 |
+| 4   | Official logo supplied and installed                    | **Choir**              | Waiting              |
+| 5   | Email / phone / WhatsApp supplied and configured        | **Choir**              | Waiting              |
+| 6   | Form endpoint created and configured                    | **Choir + maintainer** | Waiting              |
+| 7   | Official photographs supplied, optimised and installed  | **Choir + maintainer** | Done (29 Dec 2026)   |
+| 8   | Illustrative disclosures removed after replacement      | Maintainer             | Done (29 Dec 2026)   |
+| 9   | Event calendar supplied and published                   | **Choir**              | Waiting              |
+| 10  | Officer names/history approved (optional)               | **Choir**              | Waiting              |
+| 11  | Video/audio/song library supplied and players built     | **Choir + maintainer** | Done (29 Dec 2026)   |
+| 12  | Domain configured (optional)                            | **Choir + maintainer** | Not started          |
+| 13  | Final launch QA on the live URL                         | Maintainer             | After 4–8            |
+| 14  | Promote the site (parish bulletin, social media)        | **Choir**              | After launch         |
+| 15  | Written consent/rights confirmation for published media | **Choir**              | Recommended; pending |
+| 16  | Off-machine backup of raw `media-source/` originals     | Maintainer             | Recommended; pending |
+| 17  | Decision on withheld Doctor Wantim Mabel clips          | **Choir**              | Pending              |
 
 ---
 
@@ -572,13 +626,16 @@ Please answer these directly; each has a default if you have no preference:
 2. **Forms:** Do you want a form service (Formspree/Basin), your own endpoint, or
    email only?
 3. **Inbox owner:** Who will monitor and answer inquiries, and within what time?
-4. **Photographs:** Do you have official photos, and who can grant permission?
+4. **Photo and video consent:** Who can confirm written permission for the
+   identifiable members in the photos and videos already supplied?
 5. **Logo:** Do you have an official vector logo?
 6. **Events:** Are there any dates to announce now?
 7. **Officers:** Should current officer names be published?
 8. **History:** Should the founding year and history be published? If so, send
    the verified text.
-9. **Media:** Do you want video and/or audio sections? If so, which hosting route?
+9. **Media rights:** Do you confirm the choir may publish the supplied video,
+   audio, sheet-music image and song PDFs? Should the withheld Doctor Wantim
+   Mabel clips remain unpublished?
 10. **Language:** English only, or English and French?
 11. **Domain:** Do you own or want a custom domain?
 12. **Ownership:** Should the GitHub repository remain with `BebsYanski` or move
@@ -590,21 +647,25 @@ Please answer these directly; each has a default if you have no preference:
 
 ## 7. Current file and content map
 
-| Area                                       | Location                                      |
-| ------------------------------------------ | --------------------------------------------- |
-| Site configuration, fees, contact env vars | `src/content/site.ts`                         |
-| Images and alt text                        | `src/content/images.ts`, `src/assets/images/` |
-| Gallery categories and captions            | `src/content/gallery.ts`                      |
-| Events (currently empty)                   | `src/content/events.ts`                       |
-| Membership content and FAQs                | `src/content/membership.ts`                   |
-| Invitation content                         | `src/content/invite.ts`                       |
-| Ministries                                 | `src/content/ministry.ts`                     |
-| Offices and duties                         | `src/content/officers.ts`                     |
-| Constitution summaries and key facts       | `src/content/constitution.ts`                 |
-| Placeholder register                       | `docs/CONTENT.md` §4                          |
-| Asset and decision request                 | This document, §4                             |
-| Deployment configuration                   | `docs/DEPLOYMENT.md`                          |
-| Manual QA scripts                          | `docs/TESTING.md` §4                          |
+| Area                                       | Location                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| Site configuration, fees, contact env vars | `src/content/site.ts`                                                |
+| Images and alt text                        | `src/content/images.ts`, `src/assets/images/`                        |
+| Gallery categories and captions            | `src/content/gallery.ts`                                             |
+| Videos, posters and durations              | `src/content/videos.ts`, `public/media/videos/`                      |
+| Songs, audio, sheet image                  | `src/content/songs.ts`, `public/media/songs/`, `public/media/audio/` |
+| Media provenance, curation and exclusions  | `docs/media-manifest.md`, `docs/CONTENT.md` §7                       |
+| Music Library page and helpers             | `src/pages/MusicPage.tsx`, `src/lib/media.ts`                        |
+| Events (currently empty)                   | `src/content/events.ts`                                              |
+| Membership content and FAQs                | `src/content/membership.ts`                                          |
+| Invitation content                         | `src/content/invite.ts`                                              |
+| Ministries                                 | `src/content/ministry.ts`                                            |
+| Offices and duties                         | `src/content/officers.ts`                                            |
+| Constitution summaries and key facts       | `src/content/constitution.ts`                                        |
+| Placeholder register                       | `docs/CONTENT.md` §4                                                 |
+| Asset and decision request                 | This document, §4                                                    |
+| Deployment configuration                   | `docs/DEPLOYMENT.md`                                                 |
+| Manual QA scripts                          | `docs/TESTING.md` §4                                                 |
 
 ---
 

@@ -81,6 +81,7 @@ safac-website/
 │   └── pull_request_template.md
 ├── docs/
 │   ├── SRS.md                   # requirements
+│   ├── media-manifest.md        # curated output ↔ source provenance
 │   ├── ARCHITECTURE.md          # this file
 │   ├── DESIGN_SYSTEM.md         # visual and interaction rules
 │   ├── AUDIT.md                 # what was found and changed
@@ -91,8 +92,13 @@ safac-website/
 │   ├── SECURITY.md              # threat model
 │   ├── adr/                     # architecture decision records
 │   └── reference/               # internal copy of the Constitution PDF
+├── media-source/                # gitignored raw uploads (not committed/built)
 ├── public/
 │   ├── documents/safac-constitution.pdf
+│   ├── media/
+│   │   ├── songs/               # 165 curated PDFs + sheet-music WebP
+│   │   ├── audio/               # Seigneur de la Danse.mp3
+│   │   └── videos/              # 3 MP4 clips + 3 WebP posters
 │   ├── favicon.svg / png icons
 │   ├── og-image.jpg
 │   ├── robots.txt
@@ -100,16 +106,17 @@ safac-website/
 ├── scripts/
 │   └── postbuild.mjs            # route shells, 404.html, sitemap, robots
 ├── src/
-│   ├── assets/images/           # self-hosted WebP imagery
+│   ├── assets/images/           # 23 self-hosted WebP photographs
 │   ├── components/
 │   │   ├── events/              # UpcomingEvents
 │   │   ├── forms/               # Field, forms, notices, honeypot
 │   │   ├── gallery/             # Gallery, Lightbox
 │   │   ├── layout/              # shell, header, footer, scroll, boundary
+│   │   ├── video/               # VideoGallery
 │   │   └── ui/                  # Button, PageHero, SectionHeading, etc.
-│   ├── content/                 # typed, single-source content modules
+│   ├── content/                 # typed content: identity, events, songs, videos, images
 │   ├── hooks/                   # useInquiryForm, useDocumentMeta, scroll lock
-│   ├── lib/                     # validation, events, submission, clipboard, cn
+│   ├── lib/                     # validation, events, media search/formatting, submission, clipboard, cn
 │   ├── pages/                   # one component per route
 │   ├── styles/index.css         # Tailwind import + design tokens + base styles
 │   ├── App.tsx                  # route table
@@ -131,9 +138,13 @@ safac-website/
   Components never contain facts, fees or dates.
 - **Hooks vs lib:** hooks own React lifecycle; `lib` owns pure functions that are
   easy to unit test.
-- **Public vs assets:** files that must keep a stable URL (PDF, icons, social
-  image, robots) live in `public/`; images that should be fingerprinted and
-  base-path-aware are imported from `src/assets/`.
+- **Public vs assets:** files that must keep a stable URL or are downloaded
+  directly (Constitution, song PDFs, audio, videos, posters, icons, social image,
+  robots) live in `public/media/` or `public/`; images that should be
+  fingerprinted and base-path-aware are imported from `src/assets/`.
+- **Raw vs published media:** raw uploads stay in gitignored `media-source/`;
+  only curated outputs are committed. Stable public paths are resolved with
+  `assetUrl()` so GitHub Pages’ `/safac-website/` base path works.
 
 ---
 
@@ -145,6 +156,7 @@ safac-website/
 /ministry    MinistryPage
 /membership  MembershipPage
 /events      EventsPage
+/music       MusicPage
 /invite      InvitePage
 /contact     ContactPage
 /constitution ConstitutionPage
@@ -186,7 +198,7 @@ Content is code, not a CMS. Every module exports typed constants:
 | Module                    | Responsibility                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------- |
 | `content/site.ts`         | Identity, navigation, contact configuration, fees, rehearsals, documents, URL helpers |
-| `content/images.ts`       | Image imports, alt text, illustrative flag                                            |
+| `content/images.ts`       | Image imports and descriptive alt text                                                |
 | `content/home.ts`         | Identity threads, five aims, activity tiles                                           |
 | `content/about.ts`        | Mission, values, identity rows, governance facts, vision                              |
 | `content/officers.ts`     | Executive offices and duties                                                          |
@@ -194,7 +206,9 @@ Content is code, not a CMS. Every module exports typed constants:
 | `content/membership.ts`   | Categories, offers, steps, commitments, FAQs                                          |
 | `content/invite.ts`       | Occasions, terms, next steps                                                          |
 | `content/events.ts`       | Event type and published events                                                       |
-| `content/gallery.ts`      | Categories and photos                                                                 |
+| `content/gallery.ts`      | Four gallery categories and 22 photos                                                 |
+| `content/songs.ts`        | 165 song PDFs (title, path, pages, bytes), audio track, sheet-music image             |
+| `content/videos.ts`       | Three video clips (title, description, file, poster, duration)                        |
 | `content/constitution.ts` | Article summaries and key facts                                                       |
 
 ### Benefits
@@ -209,6 +223,23 @@ Content is code, not a CMS. Every module exports typed constants:
 Editing requires a developer or a technically comfortable volunteer, and a
 redeploy. That is acceptable for this site’s update frequency. ADR-0003 records
 the decision and the migration path to a CMS.
+
+### Media storage and loading (ADR-0009)
+
+- Photos are imported from `src/assets/images/` (Vite fingerprints them);
+  song PDFs, audio, videos and posters use stable `public/media/...` URLs with
+  `assetUrl()`.
+- Raw uploads are preserved outside Git in `media-source/`; source-to-output
+  provenance and exclusions are recorded in `docs/media-manifest.md` and
+  `docs/CONTENT.md` §7. Metadata to 29 December 2026 classes: 165 song PDFs
+  (167 MB), 3 MP4 clips + posters (23 MB), 1 MP3 (1.7 MB), 23 WebP photos
+  (4.7 MB).
+- Only the first 24 song titles render initially; “Show more” adds 24 at a time.
+  Search runs client-side over titles with `useDeferredValue`.
+- Videos use `preload="metadata"`, native controls and posters; nothing streams
+  until the visitor plays a clip. Audio also uses `preload="metadata"`.
+- Song PDF links open in a new tab with `rel="noreferrer noopener"`; no PDF is
+  embedded or fetched into the page.
 
 ### Configuration
 
@@ -246,7 +277,7 @@ flowchart TD
 | Layer      | Examples                                                                                                      | Rules                                              |
 | ---------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | Primitives | `Button`, `Field`, `Notice`, `Placeholder`, `SectionHeading`, `PageHero`, `Reveal`, `Emblem`, `RehearsalNote` | No route knowledge; accept props; compose freely   |
-| Domain     | `MembershipForm`, `InviteForm`, `ContactForm`, `UpcomingEvents`, `Gallery`, `Lightbox`                        | Own a focused interaction; may use content and lib |
+| Domain     | `MembershipForm`, `InviteForm`, `ContactForm`, `UpcomingEvents`, `Gallery`, `Lightbox`, `VideoGallery`        | Own a focused interaction; may use content and lib |
 | Layout     | `SiteLayout`, `SiteHeader`, `SiteFooter`, `ScrollManager`, `ErrorBoundary`                                    | Own global structure and behaviour                 |
 | Pages      | `HomePage`, `AboutPage`, …                                                                                    | Compose sections, set document metadata            |
 
@@ -351,8 +382,8 @@ without mapping each form field.
   route (`dist/about/index.html`, …) so direct visits return HTTP 200, plus
   `404.html` for unknown paths, `sitemap.xml` (with the configured host) and the
   sitemap URL in `robots.txt`.
-- **Social image:** `public/og-image.jpg`, 1200×630, generated from the hero and
-  the brand type.
+- **Social image:** `public/og-image.jpg`, 1200×630, generated from a real choir
+  photograph and the brand type.
 - **No server rendering:** social crawlers that do not execute JavaScript still
   receive the base tags; per-route metadata is best-effort for crawlers that do.
   This is an accepted trade-off of static hosting (ADR-0001).
@@ -361,19 +392,21 @@ without mapping each form field.
 
 ## 11. Accessibility architecture
 
-| Concern         | Implementation                                                                              |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| Skip navigation | First focusable element in `SiteLayout`                                                     |
-| Landmarks       | `header`, `nav[aria-label]`, `main#main`, `footer`, `address`                               |
-| Active page     | React Router adds `aria-current="page"`                                                     |
-| Mobile menu     | `aria-expanded`, `aria-controls`, Escape, focus move and return, scroll lock                |
-| Forms           | Explicit `label htmlFor`, `aria-invalid`, `aria-describedby`, error text, focus-first-error |
-| Status messages | `role="status"` / `role="alert"` via `Notice`                                               |
-| Gallery         | Dialog semantics, focus trap, Escape, arrow keys, focus restoration, scroll lock            |
-| Motion          | CSS transitions plus `prefers-reduced-motion`; `Reveal` renders immediately when reduced    |
-| Images          | Decorative images use empty alt; informative images use descriptive alt                     |
-| Contrast        | Navy/gold/ivory palette chosen for AA body text; gold-700 on ivory for small accent text    |
-| Touch           | Buttons use generous padding; mobile nav rows are full-width                                |
+| Concern         | Implementation                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| Skip navigation | First focusable element in `SiteLayout`                                                        |
+| Landmarks       | `header`, `nav[aria-label]`, `main#main`, `footer`, `address`                                  |
+| Active page     | React Router adds `aria-current="page"`                                                        |
+| Mobile menu     | `aria-expanded`, `aria-controls`, Escape, focus move and return, scroll lock                   |
+| Forms           | Explicit `label htmlFor`, `aria-invalid`, `aria-describedby`, error text, focus-first-error    |
+| Status messages | `role="status"` / `role="alert"` via `Notice`                                                  |
+| Gallery         | Dialog semantics, focus trap, Escape, arrow keys, focus restoration, scroll lock               |
+| Music library   | Labelled search input, `role="status"` result count, native audio controls, labelled PDF links |
+| Video gallery   | Native controls, labelled `<video>`, no autoplay, visible no-caption note                      |
+| Motion          | CSS transitions plus `prefers-reduced-motion`; `Reveal` renders immediately when reduced       |
+| Images          | Decorative images use empty alt; informative images use descriptive alt (no member names)      |
+| Contrast        | Navy/gold/ivory palette chosen for AA body text; gold-700 on ivory for small accent text       |
+| Touch           | Buttons use generous padding; mobile nav rows are full-width                                   |
 
 ---
 
@@ -381,14 +414,20 @@ without mapping each form field.
 
 - **Self-hosted fonts:** Fontsource CSS imported in `main.tsx`; no Google Fonts
   connection.
-- **Self-hosted WebP images:** 9 files, ~1.1 MB total; dimensions chosen to match
-  display.
+- **Self-hosted WebP images:** 23 files, ~4.7 MB total (separate gallery images
+  are lazy-loaded; hero is ~459 KB).
+- **Self-hosted media:** 165 song PDFs (167 MB), 3 MP4 clips (23 MB), 1 MP3
+  (1.7 MB). Nothing is fetched until the visitor opens a PDF, plays a video or
+  starts the audio; videos use `preload="metadata"` and posters. The build does
+  not bundle these files into the JS/CSS.
 - **No animation library:** `Reveal` uses CSS and IntersectionObserver; menu and
   lightbox use CSS keyframes. This removes framer-motion from the bundle.
 - **Route-level code splitting:** not implemented; the whole site is small and
   navigation is instant. If the gallery grows, lazy-load the lightbox.
 - **Lazy images:** all below-the-fold images use `loading="lazy"` and
   `decoding="async"`; only hero images are eager.
+- **Pagination:** the music library renders 24 PDF cards at a time to keep the
+  initial DOM small; the full 165-entry metadata list is compiled in.
 - **CSS splitting:** Vite emits a single CSS file for this size of app.
 - **No runtime data fetch:** content is bundled, so there is no API waterfall.
 
@@ -452,13 +491,13 @@ See `docs/DEPLOYMENT.md` for setup, custom domain and form backend details.
 
 ## 15. Testing strategy
 
-| Level         | Scope                                                       | Tool                         |
-| ------------- | ----------------------------------------------------------- | ---------------------------- |
-| Unit          | Validation, date filtering, serialisation, reference format | Vitest                       |
-| Static        | Types, lint, formatting                                     | TypeScript, ESLint, Prettier |
-| Build         | Production build, postbuild files                           | Vite, Node script            |
-| Manual        | Keyboard, responsive, forms in three modes, deep links      | `docs/TESTING.md`            |
-| Accessibility | Landmarks, contrast, focus, reduced motion                  | Axe/Lighthouse + manual      |
+| Level         | Scope                                                                               | Tool                         |
+| ------------- | ----------------------------------------------------------------------------------- | ---------------------------- |
+| Unit          | Validation, date filtering, serialisation, reference format, song search/formatting | Vitest                       |
+| Static        | Types, lint, formatting                                                             | TypeScript, ESLint, Prettier |
+| Build         | Production build, postbuild files                                                   | Vite, Node script            |
+| Manual        | Keyboard, responsive, forms in three modes, deep links                              | `docs/TESTING.md`            |
+| Accessibility | Landmarks, contrast, focus, reduced motion                                          | Axe/Lighthouse + manual      |
 
 There are no end-to-end browser tests in v1. The interaction surface is small;
 manual scripts cover the high-risk areas (menu, gallery, forms). ADR-0001 records
@@ -477,10 +516,25 @@ the trade-off.
 
 ### Add a gallery photo
 
-1. Place a WebP in `src/assets/images/`.
-2. Add it to `IMG` in `src/content/images.ts`.
-3. Add an entry to `PHOTOS` in `src/content/gallery.ts`.
-4. Add a category if necessary to `GALLERY_CATEGORIES`.
+1. Keep the raw original in `media-source/` (gitignored); confirm consent.
+2. Export an optimised WebP into `src/assets/images/`.
+3. Add it to `IMG` in `src/content/images.ts` with descriptive alt text (no
+   member names).
+4. Add an entry to `PHOTOS` in `src/content/gallery.ts`.
+5. Add a category if necessary to `GALLERY_CATEGORIES`.
+6. Record the source in `docs/media-manifest.md`.
+
+### Add or replace media
+
+- **Song PDF:** publish to `public/media/songs/`, add metadata to `SONGS` in
+  `src/content/songs.ts`, keep entries sorted A–Z, and verify pages with
+  `pdfinfo`. Exclude private/unrelated files and exact duplicates.
+- **Video:** encode H.264/AAC MP4 960×540 `+faststart`, add a WebP poster, update
+  `VIDEOS` in `src/content/videos.ts`. Keep `preload="metadata"`, native controls
+  and no autoplay. Do not claim captions if no transcript exists.
+- **Audio:** place the MP3 in `public/media/audio/` and update `AUDIO_TRACK` in
+  `src/content/songs.ts` (title, path, duration); add credits only when supplied.
+- Run `npm run test` and `npm run build`; confirm the new files exist in `dist/`.
 
 ### Add a page
 
@@ -496,14 +550,6 @@ Prefer environment variables over editing code. Set `VITE_CONTACT_EMAIL`,
 `VITE_CONTACT_PHONE`, `VITE_WHATSAPP_NUMBER` and social URLs in the deployment
 environment. No rebuild of source is needed, but a redeploy is.
 
-### Replace illustrative imagery
-
-1. Obtain official photographs with permission.
-2. Export WebP at appropriate dimensions.
-3. Replace the file in `src/assets/images/` (same filename) and update alt text.
-4. Remove the illustrative disclosures only when no illustrative image remains.
-5. Update `NOTICE.md` and `docs/CONTENT.md`.
-
 ---
 
 ## 17. Known limitations and technical debt
@@ -515,7 +561,15 @@ environment. No rebuild of source is needed, but a redeploy is.
 - **No end-to-end tests.** Manual QA scripts are the safety net.
 - **Contact channels absent by default.** The site is a preview until the choir
   supplies them; this is documented as a launch blocker.
-- **Illustrative imagery.** It must be replaced before the gallery is presented
-  as a record of SAFAC.
+- **Media provenance and consent.** Photos/videos/audio/PDFs were supplied by the
+  choir; written consent from identifiable members and third-party rights
+  confirmation are still recommended (and excluded media stays excluded).
+- **Video captions/transcripts.** The three clips have sound and no captions
+  because no transcript was supplied.
+- **Large media payload in Git.** 165 song PDFs (~167 MB) and video/audio are
+  versioned in the repository; Git history will grow if many more large files
+  are added. Use external/object hosting if the library expands substantially.
+- **PDF titles** derive from supplied filenames; a few have version suffixes or
+  non-standard capitalisation. Only visible facts are shown.
 - **No analytics.** The choir cannot see traffic; adding it requires a privacy
   review.

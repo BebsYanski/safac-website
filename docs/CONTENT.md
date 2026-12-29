@@ -20,9 +20,11 @@ The Constitution is authoritative. See `docs/SRS.md` §2.5.
 | `src/content/membership.ts`   | Membership categories, offers, five steps, commitments, FAQs                                          | Membership policy changes        |
 | `src/content/invite.ts`       | Occasions, terms, next steps                                                                          | Invitation policy changes        |
 | `src/content/events.ts`       | Event type and `EVENTS` array                                                                         | A date is announced              |
-| `src/content/gallery.ts`      | Categories, `PHOTOS`, video categories                                                                | New photographs                  |
+| `src/content/gallery.ts`      | Gallery categories and `PHOTOS`                                                                       | New photographs                  |
 | `src/content/constitution.ts` | Key facts and 22 article summaries                                                                    | The Constitution is amended      |
-| `src/content/images.ts`       | Image imports, alt text, illustrative flag                                                            | A photograph is replaced         |
+| `src/content/images.ts`       | Image imports and descriptive alt text                                                                | A photograph is replaced         |
+| `src/content/videos.ts`       | Video titles, descriptions, files, posters, durations                                                 | A clip is added or replaced      |
+| `src/content/songs.ts`        | Song PDF titles, files, page counts, sizes, audio track and sheet-music image                         | The music library changes        |
 
 Components never contain policy, fees, dates or names. If you find yourself
 typing “FCFA” inside a component, stop and move it to `site.ts`.
@@ -31,24 +33,28 @@ typing “FCFA” inside a component, stop and move it to `site.ts`.
 
 ## 2. Content source map
 
-| Claim                                                         | Source                       | Notes                                                                                             |
-| ------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------- |
-| Official name, abbreviation                                   | Constitution Articles I–II   | “St. Francis of Assisi Choir”, “SAFAC”                                                            |
-| Motto                                                         | Constitution Article II      | Peace, Goodness, Fraternity                                                                       |
-| Salutation                                                    | Constitution Article II      | “I will use my voice to praise the Lord”                                                          |
-| Five aims                                                     | Constitution Article III     | Reproduced in substance on Home, About and SRS                                                    |
-| Membership categories, observation period, fees, alumni terms | Constitution Article IV      | 500 / 300 / 100 FCFA; alumni 5,000 FCFA; ≥1 month observation; distant members ≥5 activities/year |
-| Executive offices and duties                                  | Constitution Articles VI–VII | Eleven offices; names not published                                                               |
-| Terms, elections, General Assembly, quorum                    | Articles V, VIII, IX         | Two years, December, three per year, 60% quorum                                                   |
-| Rehearsal days and times                                      | Constitution Article XXI     | Mondays 3 PM, Saturdays 4 PM, may change                                                          |
-| Invitation fee range, transport, free occasions               | Articles XVIII–XIX           | 35,000–50,000 FCFA; transport extra outside Buea Deanery                                          |
-| Constitution review cycle                                     | Article XXII                 | Every two years                                                                                   |
-| Parish and town                                               | Supplied with the design     | St. Anthony of Padua Parish, Buea Town                                                            |
-| Ministry descriptions                                         | Approved design copy         | Consistent with Article III aims                                                                  |
-| Values, identity threads                                      | Editorial                    | Derived from the aims and motto                                                                   |
-| Vision statement                                              | Editorial                    | **Labelled on-page** as an aspirational reading, not constitutional wording                       |
-| Events                                                        | `EVENTS` (currently empty)   | Must be supplied by the choir                                                                     |
-| Photographs                                                   | Illustrative placeholders    | **Not SAFAC**; labelled everywhere                                                                |
+| Claim                                                         | Source                           | Notes                                                                                                                        |
+| ------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Official name, abbreviation                                   | Constitution Articles I–II       | “St. Francis of Assisi Choir”, “SAFAC”                                                                                       |
+| Motto                                                         | Constitution Article II          | Peace, Goodness, Fraternity                                                                                                  |
+| Salutation                                                    | Constitution Article II          | “I will use my voice to praise the Lord”                                                                                     |
+| Five aims                                                     | Constitution Article III         | Reproduced in substance on Home, About and SRS                                                                               |
+| Membership categories, observation period, fees, alumni terms | Constitution Article IV          | 500 / 300 / 100 FCFA; alumni 5,000 FCFA; ≥1 month observation; distant members ≥5 activities/year                            |
+| Executive offices and duties                                  | Constitution Articles VI–VII     | Eleven offices; names not published                                                                                          |
+| Terms, elections, General Assembly, quorum                    | Articles V, VIII, IX             | Two years, December, three per year, 60% quorum                                                                              |
+| Rehearsal days and times                                      | Constitution Article XXI         | Mondays 3 PM, Saturdays 4 PM, may change                                                                                     |
+| Invitation fee range, transport, free occasions               | Articles XVIII–XIX               | 35,000–50,000 FCFA; transport extra outside Buea Deanery                                                                     |
+| Constitution review cycle                                     | Article XXII                     | Every two years                                                                                                              |
+| Parish and town                                               | Supplied with the design         | St. Anthony of Padua Parish, Buea Town                                                                                       |
+| Ministry descriptions                                         | Approved design copy             | Consistent with Article III aims                                                                                             |
+| Values, identity threads                                      | Editorial                        | Derived from the aims and motto                                                                                              |
+| Vision statement                                              | Editorial                        | **Labelled on-page** as an aspirational reading, not constitutional wording                                                  |
+| Events                                                        | `EVENTS` (currently empty)       | Must be supplied by the choir                                                                                                |
+| Photographs                                                   | Supplied by the choir (Dec 2026) | Real SAFAC imagery, curated to 23 WebP files; captions describe only what is visible; consent confirmation still recommended |
+| Videos                                                        | Supplied by the choir (Dec 2026) | Three excerpts from the Christmas uniform launch footage; neutral titles/descriptions; no transcript supplied                |
+| Audio recording                                               | Supplied song collection         | `Seigneur de la Danse` (1:47, MP3); no credits or dates invented                                                             |
+| Sheet music and songbook PDFs                                 | Supplied song collection         | 165 deduplicated files; titles derived from supplied filenames; private/unrelated files excluded                             |
+| Sheet-music image                                             | Supplied song collection         | `I Believe in God` (visible text: By Tony Dieme, Key E, 4/4 Allegretto)                                                      |
 
 If a future change to the Constitution conflicts with this table, the
 Constitution wins and this table is updated in the same pull request.
@@ -75,35 +81,41 @@ Constitution wins and this table is updated in the same pull request.
 
 ---
 
-## 4. Placeholder register
+## 4. Placeholder and confirmation register
 
-Everything below is intentionally missing. Each item is visible to visitors as
-either a placeholder or an honest empty state.
+Missing items are intentionally visible to visitors as placeholders or honest
+empty states. Media supplied by the choir in December 2026 is now published;
+where written consent or rights confirmation is still advisable, it is flagged
+here and in `docs/PROGRESS.md`.
 
-The full asset request — photographs, video, audio, documents, text and decisions
+The full asset request — contact details, documents, text and decisions still
 needed from the choir — is in [`docs/PROGRESS.md`](PROGRESS.md) §4.
 
-| #    | Item                       | Where it appears                                               | How to supply                                                              | Launch blocker                        |
-| ---- | -------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------- |
-| P-1  | Official emblem            | Header, footer, About, 404 (`Emblem` falls back to a monogram) | `VITE_LOGO_URL`                                                            | Yes                                   |
-| P-2  | Email address              | Contact rows, mail fallback                                    | `VITE_CONTACT_EMAIL`                                                       | Yes                                   |
-| P-3  | Phone number               | Contact rows                                                   | `VITE_CONTACT_PHONE`                                                       | Yes                                   |
-| P-4  | WhatsApp number            | Contact card, form fallbacks                                   | `VITE_WHATSAPP_NUMBER` (digits only)                                       | Recommended                           |
-| P-5  | Facebook URL               | Contact, footer                                                | `VITE_FACEBOOK_URL`                                                        | No                                    |
-| P-6  | YouTube URL                | Contact, footer                                                | `VITE_YOUTUBE_URL`                                                         | No                                    |
-| P-7  | Instagram URL              | Contact, footer                                                | `VITE_INSTAGRAM_URL`                                                       | No                                    |
-| P-8  | Map embed                  | Contact page                                                   | `VITE_MAPS_EMBED_URL`                                                      | No                                    |
-| P-9  | Form endpoint              | All three forms                                                | `VITE_FORM_ENDPOINT`                                                       | Yes (or email)                        |
-| P-10 | Events                     | Home, Events                                                   | `src/content/events.ts`                                                    | No                                    |
-| P-11 | Official photographs       | Home, About, Ministry, Events, gallery                         | Replace files in `src/assets/images/`, update `images.ts` and `gallery.ts` | Yes, before presenting as documentary |
-| P-12 | Officer names              | About (not rendered)                                           | `src/content/officers.ts` only if a verified list is supplied              | No                                    |
-| P-13 | Founding year              | Not rendered (`SITE.founded` is `null`)                        | `SITE.founded`                                                             | No                                    |
-| P-14 | Video recordings           | Events video section                                           | Future work                                                                | No                                    |
-| P-15 | Social handles beyond URLs | —                                                              | Not applicable                                                             | No                                    |
+| #    | Item                       | Where it appears                                               | How to supply                                                                                | Launch blocker                   |
+| ---- | -------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------- |
+| P-1  | Official emblem            | Header, footer, About, 404 (`Emblem` falls back to a monogram) | `VITE_LOGO_URL`                                                                              | Yes                              |
+| P-2  | Email address              | Contact rows, mail fallback                                    | `VITE_CONTACT_EMAIL`                                                                         | Yes                              |
+| P-3  | Phone number               | Contact rows                                                   | `VITE_CONTACT_PHONE`                                                                         | Yes                              |
+| P-4  | WhatsApp number            | Contact card, form fallbacks                                   | `VITE_WHATSAPP_NUMBER` (digits only)                                                         | Recommended                      |
+| P-5  | Facebook URL               | Contact, footer                                                | `VITE_FACEBOOK_URL`                                                                          | No                               |
+| P-6  | YouTube URL                | Contact, footer                                                | `VITE_YOUTUBE_URL`                                                                           | No                               |
+| P-7  | Instagram URL              | Contact, footer                                                | `VITE_INSTAGRAM_URL`                                                                         | No                               |
+| P-8  | Map embed                  | Contact page                                                   | `VITE_MAPS_EMBED_URL`                                                                        | No                               |
+| P-9  | Form endpoint              | All three forms                                                | `VITE_FORM_ENDPOINT`                                                                         | Yes (or email)                   |
+| P-10 | Events                     | Home, Events                                                   | `src/content/events.ts`                                                                      | No                               |
+| P-11 | Official photographs       | Home, About, Ministry, Events, gallery                         | Supplied: 22 curated gallery photos + dedicated hero (23 WebP files in `src/assets/images/`) | Consent confirmation recommended |
+| P-12 | Officer names              | About (not rendered)                                           | `src/content/officers.ts` only if a verified list is supplied                                | No                               |
+| P-13 | Founding year              | Not rendered (`SITE.founded` is `null`)                        | `SITE.founded`                                                                               | No                               |
+| P-14 | Video recordings           | Events & Gallery video section                                 | Supplied: three excerpts from Christmas uniform launch footage (`src/content/videos.ts`)     | Consent confirmation recommended |
+| P-15 | Social handles beyond URLs | —                                                              | Not applicable                                                                               | No                               |
+| P-16 | Media consent and rights   | Not displayed; project records                                 | Written confirmation for identifiable members and for third-party song/recording rights      | Recommended before promotion     |
+| P-17 | Video captions/transcript  | Events & Gallery video note                                    | Supply text/transcript to add captions or update the note                                    | No                               |
 
-Readiness for launch: the site is **content-complete but not contact-complete**.
-At minimum P-1, P-2 or P-4, and P-9 (or P-2 for mail fallback) are needed before
-it should be promoted as a way to reach the choir.
+Readiness for launch: the site is **media-rich and content-complete but not
+contact-complete**. At minimum P-1, P-2 or P-4, and P-9 (or P-2 for mail
+fallback) are needed before it should be promoted as a way to reach the choir.
+Media consent and rights confirmation (P-16) is recommended before active
+promotion; excluded media is listed in §7.
 
 ---
 
@@ -138,12 +150,34 @@ preview and the Events page once their date passes.
 
 ### Add a photograph
 
-1. Export a WebP (landscape 3:2 for tiles, portrait 4:5 for editorial).
-2. Save it in `src/assets/images/`.
-3. Import it in `src/content/images.ts` and add alt text that describes the scene.
-4. Add a `PHOTOS` entry in `src/content/gallery.ts` using an existing category.
-5. If it is an official SAFAC photograph, update `NOTICE.md` and remove a
-   disclosure only when no illustrative image remains.
+1. Keep the raw original in the gitignored `media-source/` folder, not `public/`.
+2. Check consent/permission for identifiable people, then export an optimised WebP
+   (long edge 1600–2200 px; landscape 3:2 for tiles, portrait 4:5 for editorial).
+3. Save it in `src/assets/images/` (no EXIF or location metadata).
+4. Import it in `src/content/images.ts` and add alt text that describes what is
+   visible — never identify members by name unless specifically approved.
+5. Add a `PHOTOS` entry in `src/content/gallery.ts` using an existing category
+   (or add a category to `GALLERY_CATEGORIES`).
+6. Record the source file in `docs/media-manifest.md` and update `NOTICE.md` if
+   ownership or permission terms change.
+
+### Add or replace a song PDF
+
+1. Keep the supplied original in `media-source/`.
+2. Publish a clean, rights-cleared copy under `public/media/songs/` with a stable
+   lowercase slug; remove exact duplicates first.
+3. Add an entry to `SONGS` in `src/content/songs.ts` with the title derived from
+   the supplied filename, page count (`pdfinfo`) and byte size.
+4. Keep entries sorted A–Z by title so search and the library order stay stable.
+
+### Add or replace a video clip
+
+1. Keep the raw clip in `media-source/`.
+2. Trim/encode to H.264 High + AAC in MP4 at 960×540, faststart, and generate a
+   WebP poster (see ADR-0009).
+3. Add the files under `public/media/videos/` and update `VIDEOS` in
+   `src/content/videos.ts` with a neutral title, description and duration.
+4. Do not invent event dates, names or credits; note if no captions are supplied.
 
 ### Change contact details
 
@@ -159,7 +193,99 @@ choir explicitly wants them public in source.
       written instruction from the choir.
 - [ ] Placeholders are still visibly placeholders.
 - [ ] No page implies a form was delivered when it was not.
-- [ ] Alt text describes the image, not the choir.
-- [ ] The illustrative-image disclosure still matches the imagery in use.
+- [ ] Alt text and captions describe what is visible and do not identify members.
+- [ ] New media has confirmed consent/permission and is recorded in `docs/media-manifest.md`; raw uploads stay out of Git.
 - [ ] `docs/SRS.md` §12.3 and this document are updated if a source changed.
-- [ ] `npm run test` and `npm run build` pass.
+- [ ] `npm run test` and `npm run build` pass; no excluded/private media appears in `public/media/` or `dist/`.
+
+---
+
+## 7. Media curation record — 29 December 2026
+
+The choir supplied photographs, videos, audio, a sheet-music image, song PDFs and
+archives. Raw uploads (about 1 GB) were moved out of `public/` into the
+gitignored `media-source/` folder so they are never committed or built. Only
+curated, optimised outputs were published. Exact source-to-output mappings are
+in [`docs/media-manifest.md`](media-manifest.md).
+
+### 7.1 Photographs
+
+- **23 WebP files** in `src/assets/images/` (4.7 MB total), EXIF-transposed,
+  metadata stripped, quality 80–82, long edge 1000–2200 px.
+- **22 gallery photos** across four categories:
+  - Christmas Uniform Launch — 8;
+  - Anniversary Celebration — 10;
+  - Choir & Church — 2;
+  - Greetings — 2.
+- One dedicated hero image (`hero-choir-church.webp`, 2200×1466) and one social
+  sharing image (`public/og-image.jpg`, 1200×630) built from a real choir photo.
+- Every gallery caption and alt text describes only what is visible. No member
+  names, event dates, locations beyond the choir’s church, or photographer
+  credits were invented. The two greeting graphics are captioned using their
+  visible wording.
+- All nine original AI-generated placeholders and the `ImageDisclosure`
+  component were removed.
+
+### 7.2 Videos
+
+- **3 clips** in `public/media/videos/` (23 MB including posters), H.264 High
+  level 3.1 + AAC LC 128 kbps, 960×540, `+faststart`, with WebP posters.
+- **30 s** “Voices of the choir” (excerpt from the 208 s clip, 30–60 s).
+- **46 s** “Gathered in church” (near-full 48 s clip).
+- **30 s** “Singing together” (excerpt from the 181.6 s clip, 45–75 s).
+- Displayed with native controls, `playsInline`, `preload="metadata"`, no
+  autoplay. Titles and descriptions are neutral; no event date, credits or
+  transcript were supplied. The source footage is labelled the Christmas uniform
+  launch.
+- **Withheld for review:** the `Talk with Doctor Wantim Mabel…` archive/clips
+  are **not published** — their relationship to SAFAC is unverified and the
+  medical/emergency-advice context is unclear. They remain in `media-source/`
+  pending guidance from the choir.
+
+### 7.3 Audio and sheet-music image
+
+- `Seigneur de la Danse.mp3` copied unchanged to
+  `public/media/audio/seigneur-de-la-danse.mp3` (1.7 MB): 107.3 s (shown as
+  1:47), 128 kbps, 44.1 kHz mono. The file had no title/artist tags, so the
+  title comes from the filename and no composer, performer, event or date is
+  claimed.
+- `WhatsApp Image 2026-12-28 at 4.53.52 PM.jpeg` converted to WebP as
+  `public/media/songs/i-believe-in-god-sheet.webp`. Visible text: “I BELIEVE IN
+  GOD”, “By Tony Dieme”, “Key E”, “time 4/4 Allegretto”. Published as supplied,
+  with a link to the full-size image.
+
+### 7.4 Song PDF library
+
+- **165 unique PDFs** published in `public/media/songs/` (167 MB total),
+  catalogued A–Z in `src/content/songs.ts`. Page counts were read with `pdfinfo`
+  and byte sizes from the published files. Titles are derived from the supplied
+  filenames; a small set of casing/spacing fixes were applied, but no composer,
+  date, event or attribution was added beyond what the filename contains.
+- **3 largest PDFs compressed** with Ghostscript `/ebook` after visual
+  comparison showed acceptable legibility:
+  - `sacred-masses-in.pdf` — 115 pages, 21 MB;
+  - `000-hymnbook-of-st-joseph-mill-hill-bamenda-13-5x20cm.pdf` — 132 pages, 9.1 MB;
+  - `holy-week-companion-2022-240311-165940.pdf` — 49 pages, 11.3 MB.
+    All other PDFs are copied as supplied.
+- **7 exact duplicate pairs removed** (SHA-256 match, one copy kept):
+  `HOLY HOLY BY JUDE NNAM_1.pdf`, `MASS OF OUR LADY OF GRACE-1.pdf`,
+  `St Leo the Great-1.pdf`, `mass-in-honor-of-st-anthony-mary.pdf`,
+  `mass-in-honour-of-st-philomena-2.pdf`, `mass-of-divine-the-mercy.pdf` and
+  `sanctus-halogen.pdf`.
+- **Excluded from the public library** (kept only in `media-source/`):
+  `Company-Rules.pdf`, `Daniella_CatchUp_Assessment (1).pdf`,
+  `Eric-Jorgenson_The-Almanack-of-Naval-Ravikant_Final.pdf`,
+  `Yannick Contract_043551.pdf`, and `CAMEROON HYMNAL.docx`. These are private,
+  unrelated or non-PDF items and should not be published; if the choir
+  specifically wants any of them included, confirm ownership and intent first.
+
+### 7.5 Open confirmations
+
+1. Written permission from the choir/photographers for identifiable members in
+   the photographs and videos (guardian consent where anyone under 18 appears).
+2. Rights confirmation for the sheet music, songbook PDFs and the audio
+   recording, including permission for visually displayed copyright lines.
+3. Confirmation on whether the withheld Doctor Wantim Mabel footage should be
+   published, and if so in what context.
+4. Back up `media-source/` separately: it is preserved locally but gitignored, so
+   it is not part of the repository history.

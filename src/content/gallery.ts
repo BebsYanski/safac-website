@@ -1,13 +1,6 @@
 import type { ImageKey } from './images'
 
-export type GalleryCategory =
-  | 'Liturgical Celebrations'
-  | 'Choir Performances'
-  | 'Rehearsals'
-  | 'Retreats & Spiritual Activities'
-  | 'Social Events'
-  | 'Community Outreach'
-  | 'Anniversaries & Special Celebrations'
+export type GalleryCategory = 'Christmas Uniform Launch' | 'Anniversary Celebration' | 'Choir & Church' | 'Greetings'
 
 export type GalleryPhoto = {
   image: ImageKey
@@ -17,30 +10,143 @@ export type GalleryPhoto = {
 }
 
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
-  'Liturgical Celebrations',
-  'Choir Performances',
-  'Rehearsals',
-  'Retreats & Spiritual Activities',
-  'Social Events',
-  'Community Outreach',
-  'Anniversaries & Special Celebrations',
+  'Christmas Uniform Launch',
+  'Anniversary Celebration',
+  'Choir & Church',
+  'Greetings',
 ]
 
 export const PHOTOS: GalleryPhoto[] = [
-  { image: 'hero', category: 'Liturgical Celebrations', caption: 'Singing for the Holy Mass', tall: false },
-  { image: 'welcome', category: 'Liturgical Celebrations', caption: 'Voices lifted in prayer', tall: true },
-  { image: 'performance', category: 'Choir Performances', caption: 'An evening of sacred music', tall: false },
-  { image: 'rehearsal', category: 'Rehearsals', caption: 'Learning a new setting together', tall: false },
-  { image: 'candles', category: 'Retreats & Spiritual Activities', caption: 'A moment of recollection', tall: true },
-  { image: 'celebration', category: 'Liturgical Celebrations', caption: 'A thanksgiving celebration', tall: false },
-  { image: 'fellowship', category: 'Social Events', caption: 'Sharing a meal as one family', tall: false },
   {
-    image: 'retreat',
-    category: 'Retreats & Spiritual Activities',
-    caption: 'Quiet prayer before the altar',
+    image: 'uniformIndoorWide',
+    category: 'Christmas Uniform Launch',
+    caption: 'Choir and faithful gathered inside the church',
     tall: false,
   },
-  { image: 'outreach', category: 'Community Outreach', caption: 'Works of mercy in the community', tall: false },
+  {
+    image: 'uniformSeated',
+    category: 'Christmas Uniform Launch',
+    caption: 'Choir members seated together inside the church',
+    tall: true,
+  },
+  {
+    image: 'uniformStanding',
+    category: 'Christmas Uniform Launch',
+    caption: 'Choristers standing together inside the church',
+    tall: true,
+  },
+  {
+    image: 'uniformGroupOutdoor',
+    category: 'Christmas Uniform Launch',
+    caption: 'The choir gathered outside the church in the Christmas uniform',
+    tall: false,
+  },
+  {
+    image: 'uniformGroupPortrait',
+    category: 'Christmas Uniform Launch',
+    caption: 'Choir members gathered outside in the Christmas uniform',
+    tall: false,
+  },
+  {
+    image: 'uniformPair',
+    category: 'Christmas Uniform Launch',
+    caption: 'Two choristers in white and orange Christmas uniforms',
+    tall: true,
+  },
+  {
+    image: 'uniformTrio',
+    category: 'Christmas Uniform Launch',
+    caption: 'Three choir members in the Christmas uniform',
+    tall: true,
+  },
+  {
+    image: 'uniformBack',
+    category: 'Christmas Uniform Launch',
+    caption: 'Choir members seen from behind in the Christmas uniform',
+    tall: true,
+  },
+  {
+    image: 'annivSinging',
+    category: 'Anniversary Celebration',
+    caption: 'Choir members singing during the anniversary celebration',
+    tall: false,
+  },
+  {
+    image: 'annivChurchGroup',
+    category: 'Anniversary Celebration',
+    caption: 'Choir gathered inside the church during the anniversary celebration',
+    tall: false,
+  },
+  {
+    image: 'annivStage',
+    category: 'Anniversary Celebration',
+    caption: 'Choir on stage during the anniversary celebration',
+    tall: false,
+  },
+  {
+    image: 'annivCertificate',
+    category: 'Anniversary Celebration',
+    caption: 'Choir members holding a framed certificate',
+    tall: false,
+  },
+  {
+    image: 'annivCakeCutting',
+    category: 'Anniversary Celebration',
+    caption: 'Cutting the anniversary cake',
+    tall: false,
+  },
+  {
+    image: 'annivCakeTable',
+    category: 'Anniversary Celebration',
+    caption: 'Choir members gathered around the anniversary cake',
+    tall: false,
+  },
+  {
+    image: 'annivYellowChoir',
+    category: 'Anniversary Celebration',
+    caption: 'Choir members in yellow dresses singing',
+    tall: false,
+  },
+  {
+    image: 'annivTealChoir',
+    category: 'Anniversary Celebration',
+    caption: 'Choir members in teal singing together',
+    tall: true,
+  },
+  {
+    image: 'annivMeal',
+    category: 'Anniversary Celebration',
+    caption: 'A shared meal during the anniversary celebration',
+    tall: false,
+  },
+  {
+    image: 'annivBlueTrio',
+    category: 'Anniversary Celebration',
+    caption: 'Three choir members in matching blue shirts',
+    tall: false,
+  },
+  {
+    image: 'choirPairPortrait',
+    category: 'Choir & Church',
+    caption: 'Two choir members in white and orange uniforms',
+    tall: true,
+  },
+  {
+    image: 'choirChurchGroup',
+    category: 'Choir & Church',
+    caption: 'The choir gathered in front of the church',
+    tall: false,
+  },
+  {
+    image: 'greetingChristmas',
+    category: 'Greetings',
+    caption: '“Merry Christmas from SAFAC”',
+    tall: true,
+  },
+  {
+    image: 'greetingThanks',
+    category: 'Greetings',
+    caption: '“Thank You & Merry Christmas & Happy New Year”',
+    tall: false,
+  },
 ]
-
-export const VIDEO_CATEGORIES = ['Liturgical music', 'Choir performances', 'Special celebrations'] as const

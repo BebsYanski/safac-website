@@ -51,3 +51,10 @@
 - Font subsets and weights must be managed manually.
 - CSS animations are less expressive than a motion library (accepted: the design
   uses only short fades and slides).
+
+## Addendum — 29 December 2026
+
+The nine original design illustrations were subsequently replaced by 23 optimised
+WebP photographs supplied by the choir, and self-hosted video, audio and song
+PDFs were added. See [ADR-0009](0009-self-hosted-media-curation.md) and
+`docs/CONTENT.md` §7 for the media curation rules and exclusions.

@@ -1,9 +1,9 @@
 # Software Requirements Specification (SRS)
 
 **Project:** SAFAC Website — St. Francis of Assisi Choir, Buea Town
-**Document version:** 1.0
+**Document version:** 1.1 (media update)
 **Status:** Implemented baseline
-**Date:** 12 December 2026
+**Date:** 29 December 2026
 **Owner:** SAFAC Executive Committee (product owner) · Maintainers (engineering)
 **Repository:** <https://github.com/BebsYanski/safac-website>
 
@@ -33,7 +33,9 @@ with three inquiry forms. It covers:
 - The choir’s identity, story, mission, values and governance.
 - Its ministries and the weekly rehearsal schedule.
 - Membership categories, fees, process and an inquiry form.
-- Events, a categorised photo gallery and a video placeholders area.
+- Events, a categorised photo gallery and a self-hosted video gallery.
+- A searchable Music Library with sheet-music/songbook PDFs, an audio recording
+  and a sheet-music image.
 - Invitations to sing, including the Constitution’s fee framework.
 - Contact channels and a contact form.
 - A plain-language index of the Constitution with the authoritative PDF.
@@ -129,7 +131,7 @@ navigable with no server. Forms degrade through three explicitly labelled modes
 
 - Modern evergreen browsers: Chrome/Edge 111+, Firefox 111+, Safari 16.4+.
 - JavaScript enabled. A `<noscript>` message points to the Constitution PDF.
-- Viewports from 320 px to 1920 px; touch and keyboard input.
+- Viewports from 280 px to 2560 px; touch and keyboard input.
 - Hosted as static files on GitHub Pages (or any static host).
 - Optional environment variables provide contact details, logo, map and form
   endpoint at build time.
@@ -146,10 +148,18 @@ navigable with no server. Forms degrade through three explicitly labelled modes
   without broken links or assets.
 - **C-5:** The site must not claim an inquiry was delivered unless a backend
   confirmed it.
-- **C-6:** All imagery currently available is illustrative and must be labelled
-  as such wherever shown.
-- **C-7:** Contact details, the emblem and official photographs are supplied by
-  the choir; engineering must not fill them with guesses.
+- **C-6:** Photographs, videos, audio and song files are supplied SAFAC media,
+  curated into published outputs. AI-generated illustrative placeholders and
+  their on-page disclosures have been removed; captions and alt text describe
+  only what is visible and never identify members.
+- **C-7:** Contact details, the emblem, event dates, officer names and founding
+  year are supplied by the choir or omitted; engineering must not fill them with
+  guesses.
+- **C-8:** Only curated, optimised media outputs are committed and built. Raw
+  uploads stay outside Git in `media-source/`; private/unrelated documents and
+  media whose relation to SAFAC is unverified (the Talk with Doctor Wantim Mabel
+  clips) are excluded. Consent/rights confirmation remains a documented handover
+  item.
 
 ### 2.6 Assumptions and dependencies
 
@@ -186,7 +196,7 @@ Priorities: **M** = must, **S** = should, **C** = could.
 | ID      | Priority | Requirement                                                                                                              |
 | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
 | FR-1.1  | M        | Every page renders inside one shell with a skip link, header, main landmark and footer.                                  |
-| FR-1.2  | M        | The header links to Home, About Us, Our Ministry, Membership, Events & Gallery, Invite SAFAC and Contact.                |
+| FR-1.2  | M        | The header links to Home, About Us, Our Ministry, Membership, Events & Gallery, Music, Invite SAFAC and Contact.         |
 | FR-1.3  | M        | The current page is visually indicated and exposed with `aria-current="page"`.                                           |
 | FR-1.4  | M        | On viewports below 1280 px the main navigation collapses into a labelled menu button.                                    |
 | FR-1.5  | M        | The mobile menu closes on Escape, on route change and on link activation; focus returns to the trigger on Escape.        |
@@ -198,7 +208,7 @@ Priorities: **M** = must, **S** = should, **C** = could.
 
 **Acceptance:** From any page, keyboard-only navigation reaches every link; the
 active page is announced; deep links such as `/membership#alumni` land on the
-alumni section; no horizontal scroll at 320 px.
+alumni section; no horizontal scroll at 280 px.
 
 ### 3.2 Home page
 
@@ -213,8 +223,9 @@ alumni section; no horizontal scroll at 320 px.
 | FR-2.7  | M        | Six activity tiles link to Ministry or Events.                                                                               |
 | FR-2.8  | M        | The rehearsal card displays Mondays 3:00 PM and Saturdays 4:00 PM with the Constitution’s caveat that times may change.      |
 | FR-2.9  | M        | An events preview reflects published events; with none, it shows an honest empty state.                                      |
-| FR-2.10 | M        | A gallery preview links to Events & Gallery and carries the illustrative-image disclosure.                                   |
+| FR-2.10 | M        | A gallery preview links to Events & Gallery and shows real supplied photographs without an illustrative-image disclosure.    |
 | FR-2.11 | M        | A final call to action offers About, Membership and Invite.                                                                  |
+| FR-2.12 | S        | A section states the number of Music Library PDF titles and links to `/music`.                                               |
 
 ### 3.3 About and governance
 
@@ -262,19 +273,20 @@ alumni section; no horizontal scroll at 320 px.
 
 ### 3.6 Events and gallery
 
-| ID      | Priority | Requirement                                                                                                       |
-| ------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
-| FR-6.1  | M        | The page shows a featured event when one is published.                                                            |
-| FR-6.2  | M        | If no event is published, the featured area and the upcoming list show an explicit empty state, not a fake event. |
-| FR-6.3  | M        | Upcoming events are derived from typed event data and filtered against today’s local date.                        |
-| FR-6.4  | M        | Events display category, title, long date, time and venue.                                                        |
-| FR-6.5  | M        | The gallery offers “All” plus seven categories and filters without a page reload.                                 |
-| FR-6.6  | M        | Filter state is exposed with `aria-pressed`; an empty category shows a recovery action.                           |
-| FR-6.7  | M        | Selecting a photo opens a modal lightbox with caption, category, position and illustrative disclosure.            |
-| FR-6.8  | M        | The lightbox supports Escape, ArrowLeft/ArrowRight, previous/next controls and click-outside close.               |
-| FR-6.9  | M        | The lightbox traps Tab focus, locks body scroll, moves focus to Close on open and restores focus on close.        |
-| FR-6.10 | M        | The gallery carries the illustrative-image disclosure.                                                            |
-| FR-6.11 | S        | Three video placeholder tiles describe future video categories.                                                   |
+| ID      | Priority | Requirement                                                                                                                                                                                                                                                                                |
+| ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| FR-6.1  | M        | The page shows a featured event when one is published.                                                                                                                                                                                                                                     |
+| FR-6.2  | M        | If no event is published, the featured area and the upcoming list show an explicit empty state, not a fake event.                                                                                                                                                                          |
+| FR-6.3  | M        | Upcoming events are derived from typed event data and filtered against today’s local date.                                                                                                                                                                                                 |
+| FR-6.4  | M        | Events display category, title, long date, time and venue.                                                                                                                                                                                                                                 |
+| FR-6.5  | M        | The gallery offers “All” plus four categories (Christmas Uniform Launch, Anniversary Celebration, Choir & Church, Greetings) and filters 22 real photos without a page reload.                                                                                                             |
+| FR-6.6  | M        | Filter state is exposed with `aria-pressed`; an empty category shows a recovery action.                                                                                                                                                                                                    |
+| FR-6.7  | M        | Selecting a photo opens a modal lightbox with caption, category and position (no illustrative disclosure).                                                                                                                                                                                 |
+| FR-6.8  | M        | The lightbox supports Escape, ArrowLeft/ArrowRight, previous/next controls and click-outside close.                                                                                                                                                                                        |
+| FR-6.9  | M        | The lightbox traps Tab focus, locks body scroll, moves focus to Close on open and restores focus on close.                                                                                                                                                                                 |
+| FR-6.10 | M        | All gallery photographs are supplied SAFAC photos with descriptive alt text/captions; no AI placeholder or illustrative disclosure remains.                                                                                                                                                |
+| FR-6.11 | M        | Three self-hosted MP4 clips appear in a “Hear the choir” video gallery with neutral titles/descriptions, WebP posters, durations, native controls, `playsInline`, `preload="metadata"` and no autoplay; a note states clips have sound and no captions because no transcript was supplied. |
+| FR-6.12 | M        | The withheld Talk with Doctor Wantim Mabel clips and excluded documents are not published anywhere on the site.                                                                                                                                                                            |
 
 ### 3.7 Invite SAFAC
 
@@ -378,6 +390,21 @@ alumni section; no horizontal scroll at 320 px.
 | FR-14.4 | M        | A new event added to `src/content/events.ts` appears on Home and Events automatically.            |
 | FR-14.5 | M        | A new gallery photo added to `src/content/gallery.ts` appears in the gallery and filter counts.   |
 
+### 3.15 Music Library
+
+| ID       | Priority | Requirement                                                                                                                                                                                           |
+| -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-15.1  | M        | `/music` is reachable from the header, footer and home page section and has its own title/description metadata.                                                                                       |
+| FR-15.2  | M        | The page has a “Listen” card with native audio controls (`preload="metadata"`) for `Seigneur de la Danse` (shown as 1:47), an accessible label and a download link; no credits or dates are invented. |
+| FR-15.3  | M        | The page shows the `I Believe in God` sheet-music image (By Tony Dieme · Key E · 4/4 Allegretto) with descriptive alt text and a link to open the full image.                                         |
+| FR-15.4  | M        | The PDF catalogue lists 165 titles in A–Z order with page count, file size and an “Open PDF” link that opens in a new tab with `rel="noreferrer noopener"`.                                           |
+| FR-15.5  | M        | Search input is labelled; filtering is client-side on title with case, accent and apostrophe tolerance, matches every term, and resets pagination.                                                    |
+| FR-15.6  | M        | A `role="status"` line announces the number of titles found or that all 165 titles are shown; no-match shows a written empty state and a clear-search action.                                         |
+| FR-15.7  | M        | The catalogue shows 24 cards initially; “Show N more” adds the next 24 up to the filtered total; when everything is shown the button disappears.                                                      |
+| FR-15.8  | M        | PDFs, audio, videos and posters are self-hosted under `public/media/` and resolved through the Vite base path; raw uploads never ship.                                                                |
+| FR-15.9  | M        | Exact duplicate PDFs, the five unrelated/private/non-PDF files and the unverified Doctor Wantim Mabel clips are excluded from the published library/assets.                                           |
+| FR-15.10 | S        | The page states that sheet music and recordings remain the property of their respective creators and rights holders, and that titles come from supplied filenames.                                    |
+
 ---
 
 ## 4. External interface requirements
@@ -422,6 +449,10 @@ None. The site uses standard browser APIs only.
 | `SiteConfig`          | name, short, parish, town, motto, salutation, rehearsals, fees, documents | `src/content/site.ts`, Constitution |
 | `Event`               | id, title, ISO date, time, venue, description, category, featured         | `src/content/events.ts`             |
 | `GalleryPhoto`        | image key, category, caption, tall                                        | `src/content/gallery.ts`            |
+| `Song`                | title, file, pages, bytes                                                 | `src/content/songs.ts`              |
+| `AudioTrack`          | title, file, durationSeconds                                              | `src/content/songs.ts`              |
+| `SheetMusicImage`     | title, detail, file                                                       | `src/content/songs.ts`              |
+| `ChoirVideo`          | id, title, description, file, poster, duration                            | `src/content/videos.ts`             |
 | `Ministry`            | id, short, title, text, points, image                                     | `src/content/ministry.ts`           |
 | `ConstitutionArticle` | number, title, summary, points                                            | `src/content/constitution.ts`       |
 | `Faq`                 | question, answer                                                          | `src/content/membership.ts`         |
@@ -454,6 +485,8 @@ None. The site uses standard browser APIs only.
 - A fee or policy statement must cite the Constitution article in the content
   documentation.
 - Officer names, founding dates and event dates must not be inferred.
+- Media titles/captions/credits must not add facts beyond the supplied files;
+  raw uploads and excluded media must not appear in Git or `dist/`.
 - An inquiry is never displayed as “received” without a backend confirmation.
 
 ---
@@ -603,12 +636,25 @@ lost. See ADR-0004.
    scroll and listens for keyboard input.
 4. Arrow keys wrap within the filtered list; Escape closes; focus returns.
 
-### 7.4 Empty and error states
+### 7.4 Music library search and pagination
+
+1. `filterSongs(SONGS, query)` normalises the query (NFD, strips accents and
+   apostrophes, lowercases) and requires every term to appear in the normalised
+   title.
+2. The input updates `query`; the filter is computed from `useDeferredValue` and
+   pagination resets to the first 24 results.
+3. The status line announces either the result count or “Showing all 165 titles,
+   A to Z”.
+4. “Show N more” increases the visible limit by 24; clearing the query or using
+   the empty-state action resets search and pagination.
+
+### 7.5 Empty and error states
 
 | Situation                  | Behaviour                                                                                    |
 | -------------------------- | -------------------------------------------------------------------------------------------- |
 | No events                  | Featured area and upcoming list state that nothing is announced; contact/invite links remain |
 | Empty gallery category     | Message plus “View all photographs”                                                          |
+| No songs match search      | Written empty state plus “Clear search” action                                               |
 | Missing phone/email/social | Dashed placeholder with “to be added”                                                        |
 | Missing WhatsApp           | Explanatory dashed box instead of a dead button                                              |
 | Missing map                | Search link fallback                                                                         |
@@ -620,24 +666,25 @@ lost. See ADR-0004.
 
 ## 8. Traceability matrix
 
-| Requirement area    | Primary implementation                                                 | Verification                           |
-| ------------------- | ---------------------------------------------------------------------- | -------------------------------------- |
-| FR-1 shell/nav      | `SiteLayout`, `SiteHeader`, `SiteFooter`, `ScrollManager`              | Manual keyboard test; route smoke test |
-| FR-2 home           | `pages/HomePage.tsx`, `content/home.ts`                                | Content review; visual QA              |
-| FR-3 about          | `pages/AboutPage.tsx`, `content/about.ts`, `officers.ts`               | Constitution review                    |
-| FR-4 ministry       | `pages/MinistryPage.tsx`, `content/ministry.ts`                        | Content review; anchor test            |
-| FR-5 membership     | `pages/MembershipPage.tsx`, `MembershipForm`, `content/membership.ts`  | Form validation test; content review   |
-| FR-6 events/gallery | `EventsPage`, `UpcomingEvents`, `Gallery`, `Lightbox`, `lib/events.ts` | Unit tests + keyboard test             |
-| FR-7 invite         | `InvitePage`, `InviteForm`, `content/invite.ts`                        | Date validation test; content review   |
-| FR-8 contact        | `ContactPage`, `ContactForm`                                           | Channel fallback test                  |
-| FR-9 constitution   | `ConstitutionPage`, `content/constitution.ts`                          | Article coverage review                |
-| FR-10 inquiries     | `useInquiryForm`, `submitInquiry`, `FormStatusNotice`                  | Unit tests + manual modes              |
-| FR-11 SEO           | `useDocumentMeta`, `index.html`, `postbuild.mjs`                       | Build inspection; share preview        |
-| FR-12 privacy       | `PrivacyPage`                                                          | Content review                         |
-| FR-13 resilience    | `ErrorBoundary`, `NotFoundPage`, `404.html`                            | Manual deep-link test                  |
-| FR-14 config        | `content/site.ts`, `.env.example`                                      | Build with/without values              |
-| NFR-A accessibility | Components + CSS                                                       | Axe/Lighthouse + keyboard QA           |
-| NFR-P performance   | Vite build, local assets                                               | Lighthouse + bundle report             |
+| Requirement area    | Primary implementation                                                                                      | Verification                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| FR-1 shell/nav      | `SiteLayout`, `SiteHeader`, `SiteFooter`, `ScrollManager`                                                   | Manual keyboard test; route smoke test |
+| FR-2 home           | `pages/HomePage.tsx`, `content/home.ts`                                                                     | Content review; visual QA              |
+| FR-3 about          | `pages/AboutPage.tsx`, `content/about.ts`, `officers.ts`                                                    | Constitution review                    |
+| FR-4 ministry       | `pages/MinistryPage.tsx`, `content/ministry.ts`                                                             | Content review; anchor test            |
+| FR-5 membership     | `pages/MembershipPage.tsx`, `MembershipForm`, `content/membership.ts`                                       | Form validation test; content review   |
+| FR-6 events/gallery | `EventsPage`, `UpcomingEvents`, `Gallery`, `Lightbox`, `VideoGallery`, `content/videos.ts`, `lib/events.ts` | Unit tests + keyboard/browser QA       |
+| FR-7 invite         | `InvitePage`, `InviteForm`, `content/invite.ts`                                                             | Date validation test; content review   |
+| FR-8 contact        | `ContactPage`, `ContactForm`                                                                                | Channel fallback test                  |
+| FR-9 constitution   | `ConstitutionPage`, `content/constitution.ts`                                                               | Article coverage review                |
+| FR-10 inquiries     | `useInquiryForm`, `submitInquiry`, `FormStatusNotice`                                                       | Unit tests + manual modes              |
+| FR-11 SEO           | `useDocumentMeta`, `index.html`, `postbuild.mjs`                                                            | Build inspection; share preview        |
+| FR-12 privacy       | `PrivacyPage`                                                                                               | Content review                         |
+| FR-13 resilience    | `ErrorBoundary`, `NotFoundPage`, `404.html`                                                                 | Manual deep-link test                  |
+| FR-14 config        | `content/site.ts`, `.env.example`                                                                           | Build with/without values              |
+| FR-15 music library | `MusicPage`, `content/songs.ts`, `lib/media.ts`, `public/media/`                                            | Unit tests + browser QA                |
+| NFR-A accessibility | Components + CSS                                                                                            | Axe/Lighthouse + keyboard QA           |
+| NFR-P performance   | Vite build, local assets                                                                                    | Lighthouse + bundle report             |
 
 ---
 
@@ -649,7 +696,8 @@ A release is acceptable when:
 
 1. `npm ci` succeeds from a clean checkout.
 2. `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build` pass.
-3. All routes render at 320 px, 768 px and 1440 px without horizontal scroll.
+3. All routes render at 280 px, 768 px and 1440 px without horizontal scroll; the
+   280–2560 px range is regression-checked for media-heavy pages.
 4. Keyboard-only navigation can reach and operate every control.
 5. Forms behave correctly in all three delivery configurations.
 6. No page states a fact that is not in the Constitution or not supplied by the
@@ -657,22 +705,26 @@ A release is acceptable when:
 7. The Constitution PDF opens from the footer and the Constitution page.
 8. Deep links work on the deployed GitHub Pages URL.
 9. Lighthouse accessibility is ≥ 95 and best-practices ≥ 95 on the home page.
-10. `docs/CONTENT.md` lists every remaining placeholder.
+10. `docs/CONTENT.md` lists every remaining placeholder and `docs/media-manifest.md`
+    matches the published media; no excluded/private media appears in `dist/`.
 
 ### 9.2 Manual test scripts
 
-| Script                | Steps                                            | Expected                                                                    |
-| --------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
-| MT-01 Mobile menu     | 375 px, open menu, press Escape                  | Menu opens with focus inside; Escape closes and returns focus to the button |
-| MT-02 Deep link       | Visit `/membership#alumni` on the deployed site  | Alumni card visible; page does not 404                                      |
-| MT-03 Gallery         | Filter “Rehearsals”, open photo, press →, Escape | Filtered image opens; next image shown; focus returns to thumbnail          |
-| MT-04 Form validation | Submit empty membership form                     | First invalid field focused; errors announced; no network request           |
-| MT-05 Endpoint mode   | Configure endpoint, submit valid form            | Button disabled while sending; success only on 2xx                          |
-| MT-06 Mail mode       | Clear endpoint, set email, submit                | Mail draft returned; UI states nothing sent yet                             |
-| MT-07 Manual mode     | Clear all channels, submit                       | Warning shown; reference; copy works; local storage contains entry          |
-| MT-08 404             | Visit `/unknown` on deployment                   | Branded 404 with working links                                              |
-| MT-09 Reduced motion  | Enable OS reduced motion, reload                 | No entrance/fade transitions; content immediately visible                   |
-| MT-10 Placeholders    | Build without env values                         | Contact rows show “to be added”; no fake links                              |
+| Script                | Steps                                                                     | Expected                                                                      |
+| --------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| MT-01 Mobile menu     | 375 px, open menu, press Escape                                           | Menu opens with focus inside; Escape closes and returns focus to the button   |
+| MT-02 Deep link       | Visit `/membership#alumni` on the deployed site                           | Alumni card visible; page does not 404                                        |
+| MT-03 Gallery         | Filter “Anniversary Celebration” (10 photos), open photo, press →, Escape | Filtered image opens; next image shown; focus returns to thumbnail            |
+| MT-14 Music library   | Search `sanctus`/`popes gloria`/no match, show more, play audio           | 12 results / accent+apostrophe match / empty state; 24→48; audio plays        |
+| MT-15 Video gallery   | Play each of 3 clips, check posters, no autoplay                          | All play; metadata-only preload; no-caption note shown; excluded clips absent |
+| MT-16 Media integrity | Build and check `dist/media/` + `git check-ignore media-source`           | All 165 PDFs/1 MP3/3 MP4/3 posters resolve; raw/excluded media absent         |
+| MT-04 Form validation | Submit empty membership form                                              | First invalid field focused; errors announced; no network request             |
+| MT-05 Endpoint mode   | Configure endpoint, submit valid form                                     | Button disabled while sending; success only on 2xx                            |
+| MT-06 Mail mode       | Clear endpoint, set email, submit                                         | Mail draft returned; UI states nothing sent yet                               |
+| MT-07 Manual mode     | Clear all channels, submit                                                | Warning shown; reference; copy works; local storage contains entry            |
+| MT-08 404             | Visit `/unknown` on deployment                                            | Branded 404 with working links                                                |
+| MT-09 Reduced motion  | Enable OS reduced motion, reload                                          | No entrance/fade transitions; content immediately visible                     |
+| MT-10 Placeholders    | Build without env values                                                  | Contact rows show “to be added”; no fake links                                |
 
 ### 9.3 Automated tests (planned and implemented)
 
@@ -681,28 +733,31 @@ A release is acceptable when:
 | `src/lib/validation.test.ts`    | Email, phone, local date, future-date comparison  |
 | `src/lib/events.test.ts`        | Upcoming/past filtering, sorting, date formatting |
 | `src/lib/submitInquiry.test.ts` | Serialisation and reference format                |
+| `src/lib/media.test.ts`         | Song search, diacritics/apostrophes, formatting   |
 
 ---
 
 ## 10. Risks and mitigations
 
-| Risk                                          | Likelihood | Impact | Mitigation                                                                        |
-| --------------------------------------------- | ---------- | ------ | --------------------------------------------------------------------------------- |
-| Choir never supplies contact channels         | Medium     | High   | Prominent launch blocker in `docs/CONTENT.md`; fallback never pretends to deliver |
-| Illustrative images mistaken for real members | Medium     | High   | Persistent disclosure; NOTICE; documented replacement path                        |
-| Constitution changes                          | Low        | Medium | Single content module; article mapping in `docs/CONTENT.md`                       |
-| Form spam after endpoint setup                | Medium     | Medium | Honeypot, endpoint provider spam controls, documented                             |
-| GitHub Pages base-path regression             | Low        | High   | Workflow sets `GITHUB_ACTIONS`; deep-link test in release checklist               |
-| Content drift from Constitution               | Medium     | High   | Content review checklist; source mapping table                                    |
-| Contact details published by mistake          | Low        | High   | `.env.local` ignored; configuration documented                                    |
-| Browser storage unavailable                   | Low        | Low    | Copy fallback; UI states message was not persisted                                |
+| Risk                                                             | Likelihood | Impact | Mitigation                                                                                                |
+| ---------------------------------------------------------------- | ---------- | ------ | --------------------------------------------------------------------------------------------------------- |
+| Choir never supplies contact channels                            | Medium     | High   | Prominent launch blocker in `docs/CONTENT.md`; fallback never pretends to deliver                         |
+| Real photos/videos published without confirmed consent or rights | Medium     | High   | Media supplied by choir; consent/rights tracked in `CONTENT.md` §7; takedown path; NOTICE reserves rights |
+| Private/unrelated upload accidentally published                  | Low        | High   | Raw files kept in gitignored `media-source/`; curation manifest; integrity check in QA                    |
+| Constitution changes                                             | Low        | Medium | Single content module; article mapping in `docs/CONTENT.md`                                               |
+| Form spam after endpoint setup                                   | Medium     | Medium | Honeypot, endpoint provider spam controls, documented                                                     |
+| GitHub Pages base-path regression                                | Low        | High   | Workflow sets `GITHUB_ACTIONS`; deep-link test in release checklist                                       |
+| Content drift from Constitution                                  | Medium     | High   | Content review checklist; source mapping table                                                            |
+| Contact details published by mistake                             | Low        | High   | `.env.local` ignored; configuration documented                                                            |
+| Browser storage unavailable                                      | Low        | Low    | Copy fallback; UI states message was not persisted                                                        |
 
 ---
 
 ## 11. Future work
 
 - Event detail pages and an `.ics` calendar feed once dates are supplied.
-- Official photo and video galleries.
+- Written media-consent register, captions/transcripts for clips, and more audio
+  recordings with credits once supplied.
 - A verified officer directory.
 - French translation.
 - A lightweight CMS or GitHub-based content editor for non-technical editors.
@@ -723,6 +778,7 @@ A release is acceptable when:
 | `/ministry`        | Our Ministry     | Yes       |
 | `/membership`      | Membership       | Yes       |
 | `/events`          | Events & Gallery | Yes       |
+| `/music`           | Music Library    | Yes       |
 | `/invite`          | Invite SAFAC     | Yes       |
 | `/contact`         | Contact          | Yes       |
 | `/constitution`    | Constitution     | Yes       |
@@ -746,18 +802,20 @@ A release is acceptable when:
 
 ### 12.3 Content source map
 
-| Site claim                                                    | Source                                               |
-| ------------------------------------------------------------- | ---------------------------------------------------- |
-| Official name, abbreviation, motto, salutation                | Constitution Articles I–II                           |
-| Five aims                                                     | Constitution Article III                             |
-| Membership categories, observation period, fees, alumni terms | Constitution Article IV                              |
-| Executive offices and duties                                  | Constitution Articles VI–VII                         |
-| Terms, elections, General Assembly, quorum                    | Constitution Articles V, VIII, IX                    |
-| Rehearsal days and times                                      | Constitution Article XXI                             |
-| Invitation fee range and transport                            | Constitution Articles XVIII–XIX                      |
-| Parish and town                                               | Design copy supplied by the choir                    |
-| Ministry descriptions                                         | Approved design copy, consistent with the aims       |
-| Values and vision                                             | Editorial interpretation; vision explicitly labelled |
+| Site claim                                                    | Source                                                                                                                 |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Official name, abbreviation, motto, salutation                | Constitution Articles I–II                                                                                             |
+| Five aims                                                     | Constitution Article III                                                                                               |
+| Membership categories, observation period, fees, alumni terms | Constitution Article IV                                                                                                |
+| Executive offices and duties                                  | Constitution Articles VI–VII                                                                                           |
+| Terms, elections, General Assembly, quorum                    | Constitution Articles V, VIII, IX                                                                                      |
+| Rehearsal days and times                                      | Constitution Article XXI                                                                                               |
+| Invitation fee range and transport                            | Constitution Articles XVIII–XIX                                                                                        |
+| Parish and town                                               | Design copy supplied by the choir                                                                                      |
+| Ministry descriptions                                         | Approved design copy, consistent with the aims                                                                         |
+| Values and vision                                             | Editorial interpretation; vision explicitly labelled                                                                   |
+| Photographs and videos                                        | Supplied by the choir (Dec 2026); captions describe visible content only                                               |
+| Song PDFs, audio and sheet-music image                        | Supplied song collection; 165 deduplicated PDFs; private/unrelated files excluded; details in `docs/media-manifest.md` |
 
 ### 12.4 Change control
 

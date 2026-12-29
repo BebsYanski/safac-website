@@ -9,8 +9,38 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Added
 
-- `docs/PROGRESS.md`: delivery status, remaining work, and the full photograph,
-  video, audio, document, text and decision request for the choir.
+- **Music Library** (`/music`, linked from the header, footer and home page):
+  searchable A–Z catalogue of 165 deduplicated sheet-music and songbook PDFs
+  with live result count, paginated display and accessible file links; an audio
+  player for `Seigneur de la Danse` (1:47); and the `I Believe in God` sheet-music
+  image by Tony Dieme (Key E).
+- **Video gallery** on Events & Gallery with three click-to-play excerpts from
+  the Christmas uniform launch footage (H.264/AAC MP4, 960×540, faststart, WebP
+  posters, native controls, metadata-only preload, no autoplay).
+- **Real photo library**: 23 optimised WebP photographs from the supplied media,
+  including 22 gallery photos across four categories (Christmas Uniform Launch,
+  Anniversary Celebration, Choir & Church, Greetings), a new hero image and a
+  social sharing image built from a real choir photograph.
+- `src/content/songs.ts`, `src/content/videos.ts`, `src/lib/media.ts` and 7
+  Vitest unit tests for song search/filtering and media formatting.
+- ADR-0009 recording the self-hosted media strategy and curation rules.
+- `docs/CONTENT.md` §7: media curation record, including private/unrelated
+  document exclusions, duplicate removal and the withheld Talk with Doctor
+  Wantim Mabel clips.
+
+### Changed
+
+- Replaced all nine AI-generated placeholder photographs and removed the
+  illustrative-image disclosure component and lightbox/footer notices; all
+  imagery now comes from supplied SAFAC media.
+- Gallery categories and captions now describe the real supplied photographs;
+  Events & Gallery and all page hero/editorial imagery use the real photos.
+- Updated social sharing image, page copy, progress/handover docs and test/QA
+  documentation for the media library.
+
+### Removed
+
+- The nine placeholder WebP files from `src/assets/images/`.
 
 ### Fixed
 

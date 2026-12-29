@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 
 import { UpcomingEvents } from '../components/events/UpcomingEvents'
 import { Button } from '../components/ui/Button'
-import { ImageDisclosure } from '../components/ui/Notice'
 import { RehearsalCard } from '../components/ui/RehearsalNote'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -11,9 +10,17 @@ import { EVENTS } from '../content/events'
 import { ACTIVITIES, AIMS, IDENTITY_THREADS, ROMAN_NUMERALS } from '../content/home'
 import { IMG, type ImageKey } from '../content/images'
 import { SITE } from '../content/site'
+import { SONGS } from '../content/songs'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
-const galleryPreview: ImageKey[] = ['celebration', 'rehearsal', 'performance', 'outreach', 'retreat', 'welcome']
+const galleryPreview: ImageKey[] = [
+  'uniformGroupOutdoor',
+  'celebration',
+  'performance',
+  'uniformIndoorWide',
+  'outreach',
+  'welcome',
+]
 
 export function HomePage() {
   useDocumentMeta({
@@ -200,7 +207,23 @@ export function HomePage() {
             )
           })}
         </div>
-        <ImageDisclosure className="mt-4" />
+      </section>
+
+      <section className="border-y border-line bg-ivory-100">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center md:justify-between md:py-20">
+          <div className="max-w-2xl">
+            <SectionHeading
+              kicker="Music library"
+              title="Songs from our choir."
+              intro={`Browse ${SONGS.length} sheet-music PDFs, songbooks and an audio recording shared with the choir.`}
+            />
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button variant="navy" to="/music">
+              Explore the music library <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
       </section>
 
       <section className="bg-ivory-100">
@@ -273,7 +296,6 @@ export function HomePage() {
                 )
               })}
             </div>
-            <ImageDisclosure className="mt-3" />
           </div>
         </div>
       </section>

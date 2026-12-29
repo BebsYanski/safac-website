@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 
 import { CONTACT, DOCUMENTS, NAV, SITE } from '../../content/site'
 import { Emblem } from '../ui/Emblem'
-import { ImageDisclosure } from '../ui/Notice'
 import { Placeholder } from '../ui/Placeholder'
 
 const socialConfig = [
@@ -131,7 +130,6 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-6 font-serif text-sm italic text-ivory-50/70">“{SITE.salutation}.”</p>
-        <ImageDisclosure dark className="mt-4" />
       </div>
     </footer>
   )

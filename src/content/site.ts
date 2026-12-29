@@ -19,7 +19,7 @@ function envDigits(value: string | undefined): string | null {
   return digits ? digits : null
 }
 
-export type PageKey = 'home' | 'about' | 'ministry' | 'membership' | 'events' | 'invite' | 'contact'
+export type PageKey = 'home' | 'about' | 'ministry' | 'membership' | 'events' | 'music' | 'invite' | 'contact'
 
 export const SITE = {
   name: 'St. Francis of Assisi Choir, Buea Town',
@@ -37,6 +37,7 @@ export const NAV: ReadonlyArray<{ key: PageKey; label: string; to: string }> = [
   { key: 'ministry', label: 'Our Ministry', to: '/ministry' },
   { key: 'membership', label: 'Membership', to: '/membership' },
   { key: 'events', label: 'Events & Gallery', to: '/events' },
+  { key: 'music', label: 'Music', to: '/music' },
   { key: 'invite', label: 'Invite SAFAC', to: '/invite' },
   { key: 'contact', label: 'Contact', to: '/contact' },
 ]
@@ -61,6 +62,11 @@ export const SOCIALS = [
 export const FORM_ENDPOINT = envString(env.VITE_FORM_ENDPOINT)
 
 export const BASE_PATH = import.meta.env.BASE_URL
+
+/** Resolve a path inside `public/` against the configured Vite base URL. */
+export function assetUrl(path: string): string {
+  return `${BASE_PATH}${path.replace(/^\/+/, '')}`
+}
 
 export const SITE_URL = (
   envString(env.VITE_SITE_URL) ??

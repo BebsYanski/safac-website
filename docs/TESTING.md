@@ -28,11 +28,14 @@ CI runs `npm ci`, lint, typecheck, test and build on every push and pull request
 
 Location: `src/lib/*.test.ts`. Environment: Node (no DOM needed).
 
-| File                    | Covers                                                                                                            |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `validation.test.ts`    | Email and phone formats, local-date conversion, today-or-later, required/minLength, error ordering                |
-| `events.test.ts`        | Date/title sorting without mutation, upcoming and past filtering, noon parsing, en-GB formatting, day/month badge |
-| `submitInquiry.test.ts` | Reference format, transcript header, field ordering, empty-field omission                                         |
+| File                    | Covers                                                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `validation.test.ts`    | Email and phone formats, local-date conversion, today-or-later, required/minLength, error ordering                                       |
+| `events.test.ts`        | Date/title sorting without mutation, upcoming and past filtering, noon parsing, en-GB formatting, day/month badge                        |
+| `submitInquiry.test.ts` | Reference format, transcript header, field ordering, empty-field omission                                                                |
+| `media.test.ts`         | Song search normalisation (case, accents, apostrophes), multi-term AND matching, empty/no-match cases, file-size and duration formatting |
+
+**Current total:** 28 tests across four files.
 
 ### Conventions
 
@@ -60,7 +63,11 @@ describe('isEmail', () => {
 ## 3. Static checks
 
 - **TypeScript** catches malformed content (an event missing `venue`, a photo
-  referencing an unknown image key) at build time.
+  referencing an unknown image key, a song missing `pages`/`bytes` or a video
+  missing a poster) at build time.
+- **Asset references** in `src/content/songs.ts`, `videos.ts` and `images.ts`
+  are checked by the manual asset-integrity script MT-16 and by the browser QA
+  pass.
 - **ESLint** includes the React Hooks rules, including the rule against
   synchronous `setState` in effects.
 - **Prettier** enforces formatting; do not hand-format.
@@ -83,22 +90,24 @@ Navigating to another page closes it.
 
 ### MT-02 — Deep links
 
-Visit each of `/about`, `/ministry`, `/membership#alumni`, `/events`, `/invite`,
-`/contact`, `/constitution`, `/privacy` directly.
+Visit each of `/about`, `/ministry`, `/membership#alumni`, `/events`, `/music`,
+`/invite`, `/contact`, `/constitution`, `/privacy` directly.
 
 **Expected:** each renders the correct page on the deployed host; the hash lands
-on the alumni card.
+on the alumni card; `/music` returns 200 and loads the audio player, sheet image
+and first 24 PDF titles.
 
 ### MT-03 — Gallery and lightbox
 
 1. Open Events & Gallery.
-2. Select the “Rehearsals” filter.
-3. Open the first photo.
-4. Press →, then ←, then Escape.
+2. Select the “Anniversary Celebration” filter (10 photos).
+3. Open the first photo, press →, then ←, then Escape.
+4. Switch to “All” and verify all 22 photos across the four categories load.
 
-**Expected:** only rehearsal photos are shown; the lightbox opens with focus on
-Close; arrow keys cycle within the filtered set; Escape closes and returns focus
-to the thumbnail; Tab stays inside the dialog.
+**Expected:** only anniversary photos are shown; the lightbox opens with focus on
+Close, shows position “1 / 10”, category and caption; arrow keys cycle within
+the filtered set; Escape closes and returns focus to the thumbnail; Tab stays
+inside the dialog; no illustrative-image disclosure appears.
 
 ### MT-04 — Form validation
 
@@ -168,9 +177,9 @@ five-step and four-step grids wrap cleanly; gallery filters and long button
 labels wrap on narrow screens; the lightbox controls stay usable at 320 px; the
 mosaic and footer stack cleanly.
 
-Open the mobile menu, a gallery lightbox, form validation errors, all widened
-disclosure panels and the 404 page at 320 px and 375 px, and repeat the overflow
-check in those states.
+Open the mobile menu, a gallery lightbox, the music search/results at 280 px,
+video cards, form validation errors, all widened disclosure panels and the 404
+page at 320 px and 375 px, and repeat the overflow check in those states.
 
 ### MT-13 — Constitution
 
@@ -178,6 +187,51 @@ Open the footer link and the `/constitution` buttons.
 
 **Expected:** the PDF downloads/opens; all 22 article summaries expand; the page
 states that the PDF is authoritative.
+
+### MT-14 — Music Library, search and audio
+
+1. Open `/music` from the header, footer and home page.
+2. Confirm the page shows the audio player, sheet-music image and first 24 title
+   cards, with “165 PDF titles” and the A–Z status line.
+3. Click “Show 24 more” and confirm 48 cards.
+4. Search `sanctus`; search `popes gloria`; search `zzzz nomatch`; clear search.
+5. Open any PDF card with keyboard and mouse.
+6. Play/pause the audio and use its download link.
+
+**Expected:** show-more adds 24 cards; `sanctus` returns 12 results and the
+`aria-live` status announces the count; `popes gloria` matches
+“Pope's Mass - Gloria” despite case/apostrophe; no-match shows the empty state;
+clearing restores all titles and initial 24 cards; PDF links open in a new tab
+with `rel="noreferrer noopener"` and return `application/pdf`; the audio loads
+with `preload="metadata"`, shows 1:47, plays, and downloads. No console errors.
+
+### MT-15 — Video gallery
+
+1. Scroll to “Hear the choir.” on Events & Gallery.
+2. Confirm three video cards, titles, durations and posters appear.
+3. Confirm the page does not autoplay or preload the full clips.
+4. Play each clip; seek; pause; use the download link in an unsupported browser
+   fallback if desired.
+5. Resize to 280 px and 375 px.
+
+**Expected:** all three clips play with sound/skip controls, native controls and
+no autoplay; `preload="metadata"`; the no-captions note is visible; cards stack
+without horizontal overflow. The withheld Doctor Wantim Mabel footage is absent.
+
+### MT-16 — Media integrity and exclusions
+
+1. Run `npm run build`.
+2. Check that all 165 PDFs, 1 MP3, 3 MP4s and 3 WebP posters referenced in
+   `src/content/` exist under `dist/media/`.
+3. Check that `media-source/` is untracked (`git check-ignore media-source`).
+4. Confirm excluded items (Company-Rules, Daniella assessment, Almanack,
+   Yannick contract, Cameroon Hymnal DOCX, Doctor Wantim Mabel clips) are absent
+   from `public/` and `dist/`.
+
+**Expected:** every referenced file returns HTTP 200 with the correct MIME type
+(`application/pdf`, `audio/mpeg`, `video/mp4`, `image/webp`) and byte ranges for
+audio/video; no raw or excluded file is committed or built; no `ImageDisclosure`
+or “illustrative” wording remains in `src/`.
 
 ---
 
@@ -201,11 +255,15 @@ dist/index.html
 dist/404.html
 dist/about/index.html
 dist/membership/index.html
+dist/music/index.html
 dist/sitemap.xml
 dist/robots.txt            # contains the absolute sitemap URL
 dist/documents/safac-constitution.pdf
 dist/og-image.jpg
 dist/site.webmanifest
+dist/media/songs/          # 165 PDFs + i-believe-in-god-sheet.webp
+dist/media/audio/          # seigneur-de-la-danse.mp3
+dist/media/videos/         # 3 MP4s + 3 WebP posters
 ```
 
 Then `npm run preview` and check:
@@ -213,18 +271,40 @@ Then `npm run preview` and check:
 - `/` renders with fonts and images.
 - `/membership#alumni` scrolls to the alumni card.
 - `/unknown` renders the 404.
-- `/about` and `/membership#alumni` return 200 and render the correct page.
-- The JS console has no errors or failed requests.
+- `/about`, `/music` and `/membership#alumni` return 200 and render the correct page.
+- The JS console has no errors or failed requests (aborted range probes for
+  audio/video metadata are harmless).
+
+---
+
+### Recorded browser QA — 29 December 2026
+
+A headless Chromium pass (patchright) against `npm run preview` covered:
+
+- all ten routes at 280, 320, 375, 414, 768, 1024, 1280, 1440, 1920 and 2560 px:
+  no horizontal overflow, no broken images, one `h1` per route, no unnamed links
+  or unlabelled inputs, no missing `alt`, no heading-level skips;
+- gallery filter (10 anniversary photos), lightbox open/close on Escape;
+- video playback metadata (30 s, 960×540) and poster loads;
+- music search (`sanctus` → 12, apostrophe-insensitive `popes gloria`,
+  no-match empty state, clear), show-more (24 → 48), audio metadata/playback
+  (107.3 s) and sheet image;
+- mobile menu at 375 px reveals the Music link;
+- no console errors and no failed asset requests other than deliberate media
+  metadata range aborts.
+
+Refresh this record after media or layout changes.
 
 ---
 
 ## 7. Known gaps
 
-- No E2E browser automation.
+- No committed E2E browser automation (the QA above was run ad hoc).
 - No visual regression snapshots.
 - No automated accessibility assertions.
 - Form-endpoint behaviour is verified manually because it depends on build-time
   configuration and a third party.
+- Video captions are not available because no transcript was supplied.
 
 These are documented trade-offs, not oversights. If the site grows a CMS,
 accounts or payments, add Playwright and axe before that change ships.

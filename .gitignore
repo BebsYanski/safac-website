@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Raw media source uploads (kept locally, not published directly)
+media-source/

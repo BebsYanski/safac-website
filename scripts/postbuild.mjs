@@ -21,6 +21,7 @@ const routes = [
   '/ministry',
   '/membership',
   '/events',
+  '/music',
   '/invite',
   '/contact',
   '/constitution',

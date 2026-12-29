@@ -14,25 +14,31 @@ get in touch — without a server, a database or a paid platform.
 [![CI](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/ci.yml)
 [![Deploy](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/BebsYanski/safac-website/actions/workflows/deploy.yml)
 
-**Project status:** live preview; contact channels, official imagery, logo and
-form delivery are still being supplied by the choir. See
-[`docs/PROGRESS.md`](docs/PROGRESS.md) for the full handover and asset request.
+**Project status:** live preview with supplied photographs, videos, an audio
+recording and a 165-title music library integrated. Contact channels, the
+official logo, form delivery and written media-consent confirmation are still
+needed from the choir. See [`docs/PROGRESS.md`](docs/PROGRESS.md) for the full
+handover and asset request.
 
 ---
 
 ## Highlights
 
-- **Nine routes**, one shared layout, client-side navigation and a branded 404.
+- **Ten routes**, one shared layout, client-side navigation and a branded 404.
 - **Content grounded in the Constitution**, with every fee, policy and rehearsal
   time traceable to an article.
 - **Three inquiry forms** with shared validation and a delivery pipeline that
   never claims a message was sent unless a backend confirmed it.
 - **Publishable Constitution**: full PDF plus plain-language summaries of all 22
   articles.
-- **Events and a filterable gallery** with keyboard-accessible lightbox, plus
-  honest empty states when nothing is announced.
-- **Self-hosted assets**: fonts and WebP imagery ship with the site; no runtime
-  font or image CDN.
+- **Events, a filterable photo gallery and a video gallery** — 22 curated
+  SAFAC photos across four categories, keyboard-accessible lightbox, and three
+  click-to-play clips with native controls and posters. Events keep honest
+  empty states when nothing is announced.
+- **Music Library** at `/music`: searchable A–Z catalogue of 165 sheet-music
+  and songbook PDFs, a 1:47 audio recording and a sheet-music image.
+- **Self-hosted assets**: fonts, WebP imagery, MP4 video, MP3 audio and PDFs
+  ship with the site; no runtime font, media or image CDN.
 - **Accessible by design**: skip link, landmarks, focus management, reduced
   motion, labelled controls and announced status messages.
 - **Static and safe**: no secrets, no analytics, no cookies, deployable to any
@@ -94,11 +100,15 @@ src/
 │   ├── forms/         # fields, notices, the three inquiry forms
 │   ├── gallery/       # filterable gallery + lightbox
 │   ├── layout/        # shell, header, footer, scroll, error boundary
+│   ├── video/         # click-to-play video gallery
 │   └── ui/            # Button, PageHero, SectionHeading, Notice, …
-├── content/           # typed content: identity, fees, events, Constitution
+├── content/           # typed content: identity, fees, events, songs, videos, media
 ├── hooks/             # inquiry form state, document meta, scroll lock
-├── lib/               # validation, event dates, submission, clipboard
+├── lib/               # validation, event dates, submission, song search/formatting
 ├── pages/             # one component per route
+public/
+├── media/             # self-hosted songs, audio and video (+ poster images)
+└── documents/         # published Constitution PDF
 ├── styles/index.css   # Tailwind 4 theme + base styles
 ├── App.tsx            # route table
 └── main.tsx           # fonts, router, root render
@@ -156,13 +166,24 @@ during the rebuild; the changes are listed in `docs/AUDIT.md` §3.
 Officer names, the founding year, membership counts and event dates are **not**
 published because the choir has not supplied verified values.
 
-### Illustrative imagery
+### Photographs and media
 
-The photographs in `src/assets/images/` are AI-generated placeholders from the
-original design. **They do not depict SAFAC members or events.** Every surface
-that shows them carries a disclosure. Replace them with official photographs
-before presenting the site as a documentary record of the choir. See
-`NOTICE.md`.
+The nine AI-generated placeholders from the original design have been removed.
+`src/assets/images/` now holds 23 WebP photographs optimised from the media
+supplied by the choir (22 gallery photos plus a dedicated hero image), and the
+social sharing image is built from a real choir photograph. The Events page
+embeds three short clips from the Christmas uniform launch footage; `/music`
+publishes 165 deduplicated song PDFs, one audio recording and one sheet-music
+image. Alt text and captions describe only what is visible and never identify
+members.
+
+Raw uploads are kept outside Git in the gitignored `media-source/` folder; only
+the curated, optimised outputs under `src/assets/images/` and `public/media/`
+are committed. Private, unrelated or unverified files were excluded — see
+`docs/CONTENT.md` §7 for the curation record and the exclusions (including the
+Talk with Doctor Wantim Mabel clips). Written consent from identifiable members
+and rights confirmation from the choir are still recommended before promotion.
+See `NOTICE.md`.
 
 ---
 
@@ -179,19 +200,20 @@ Full instructions, custom domains, other static hosts and troubleshooting:
 
 ## Documentation
 
-| Document                                         | Contents                                                                   |
-| ------------------------------------------------ | -------------------------------------------------------------------------- |
-| [`docs/PROGRESS.md`](docs/PROGRESS.md)           | What is done, what remains, and every asset/decision needed from the choir |
-| [`docs/SRS.md`](docs/SRS.md)                     | Full software requirements specification, traceability and acceptance      |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)   | System design, data flow, component taxonomy, extension guides             |
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Colour, type, layout, motion, components, voice                            |
-| [`docs/AUDIT.md`](docs/AUDIT.md)                 | What the Magic Patterns export contained and what changed                  |
-| [`docs/CONTENT.md`](docs/CONTENT.md)             | Content sources, editorial rules, placeholder register                     |
-| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)       | Hosting, configuration, form backends, release checklist                   |
-| [`docs/TESTING.md`](docs/TESTING.md)             | Automated tests and manual QA scripts                                      |
-| [`docs/SECURITY.md`](docs/SECURITY.md)           | Threat model, disclosure, hardening                                        |
-| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)   | Workflow, standards, review checklist                                      |
-| [`docs/adr/`](docs/adr/)                         | Architecture Decision Records 0001–0008                                    |
+| Document                                           | Contents                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------- |
+| [`docs/PROGRESS.md`](docs/PROGRESS.md)             | What is done, what remains, and every asset/decision needed from the choir |
+| [`docs/SRS.md`](docs/SRS.md)                       | Full software requirements specification, traceability and acceptance      |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)     | System design, data flow, component taxonomy, extension guides             |
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)   | Colour, type, layout, motion, components, voice                            |
+| [`docs/AUDIT.md`](docs/AUDIT.md)                   | What the Magic Patterns export contained and what changed                  |
+| [`docs/CONTENT.md`](docs/CONTENT.md)               | Content sources, editorial rules, placeholder register                     |
+| [`docs/media-manifest.md`](docs/media-manifest.md) | Published media outputs mapped to supplied sources and exclusions          |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)         | Hosting, configuration, form backends, release checklist                   |
+| [`docs/TESTING.md`](docs/TESTING.md)               | Automated tests (28) and manual QA scripts (MT-01–MT-16)                   |
+| [`docs/SECURITY.md`](docs/SECURITY.md)             | Threat model, disclosure, hardening                                        |
+| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)     | Workflow, standards, review checklist                                      |
+| [`docs/adr/`](docs/adr/)                           | Architecture Decision Records 0001–0009                                    |
 
 ---
 
@@ -217,8 +239,9 @@ issue.
 ## Licence
 
 - **Source code:** MIT — see [`LICENSE`](LICENSE).
-- **SAFAC name, Constitution, emblem and organisational content:** all rights
-  reserved — see [`NOTICE.md`](NOTICE.md).
+- **SAFAC name, Constitution, emblem, organisational content, supplied
+  photographs, videos, audio and song files:** all rights reserved by SAFAC
+  and the respective creators/rights holders — see [`NOTICE.md`](NOTICE.md).
 - **Fonts:** SIL Open Font License 1.1, via Fontsource.
 
 ---

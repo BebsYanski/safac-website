@@ -1,13 +1,10 @@
-import { PlayCircle } from 'lucide-react'
-
 import { UpcomingEvents } from '../components/events/UpcomingEvents'
 import { Gallery } from '../components/gallery/Gallery'
 import { Button } from '../components/ui/Button'
-import { ImageDisclosure } from '../components/ui/Notice'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHeading } from '../components/ui/SectionHeading'
+import { VideoGallery } from '../components/video/VideoGallery'
 import { EVENTS } from '../content/events'
-import { VIDEO_CATEGORIES } from '../content/gallery'
 import { IMG } from '../content/images'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { formatEventDate, getUpcomingEvents } from '../lib/events'
@@ -88,7 +85,6 @@ export function EventsPage() {
             </div>
           </div>
         </div>
-        <ImageDisclosure className="mt-6" />
       </section>
 
       <section className="border-t border-line bg-ivory-100">
@@ -107,20 +103,9 @@ export function EventsPage() {
         <SectionHeading
           kicker="Video gallery"
           title="Hear the choir."
-          intro="Recordings of SAFAC at the liturgy and in performance will be published here."
+          intro="Short clips from the Christmas uniform launch, recorded inside the church."
         />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {VIDEO_CATEGORIES.map((category) => (
-            <div
-              key={category}
-              className="flex aspect-video flex-col items-center justify-center rounded-sm border border-dashed border-navy-900/20 bg-ivory-100 text-center"
-            >
-              <PlayCircle size={30} className="text-navy-900/30" aria-hidden="true" />
-              <p className="mt-3 text-sm font-medium text-navy-900">{category}</p>
-              <p className="text-xs text-muted">Video coming soon</p>
-            </div>
-          ))}
-        </div>
+        <VideoGallery />
         <div className="mt-8 flex flex-wrap gap-3">
           <Button variant="navy" to="/invite">
             Invite SAFAC to your event
